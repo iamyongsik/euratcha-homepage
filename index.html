@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="(주)으랏차 간판·사인·인테리어 그래픽 포트폴리오" />
+  <title>(주)으랏차 | 공간에 인상을 세우다</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="header">
+    <a class="brand" href="#top" aria-label="으랏차 홈"><span class="brand-mark">으</span><span>EURATCHA</span></a>
+    <button class="menu-button" aria-label="메뉴 열기" aria-expanded="false">☰</button>
+    <nav class="nav">
+      <a href="#works">시공사례</a><a href="#services">작업분야</a><a href="#about">회사소개</a><a href="#contact">견적문의</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">SIGN · SPACE · BRAND</p>
+        <h1>공간의 첫인상을<br><em>디자인합니다.</em></h1>
+        <p class="hero-text">간판부터 썬팅, 배너, 로고와 인테리어 그래픽까지.<br>브랜드가 가장 잘 보이는 순간을 만듭니다.</p>
+        <div class="hero-actions"><a class="button primary" href="#works">시공사례 보기</a><a class="button ghost" href="#contact">견적 문의하기</a></div>
+      </div>
+      <div class="hero-art" aria-hidden="true"><span>01</span><b>MAKE<br>IT<br>VISIBLE.</b></div>
+    </section>
+
+    <section class="section" id="works">
+      <div class="section-head"><div><p class="eyebrow">SELECTED WORKS</p><h2>시공사례</h2></div><p>상호의 개성과 현장의 조건을 읽고<br>가장 효과적인 결과를 설계합니다.</p></div>
+      <div class="filters" role="group" aria-label="시공사례 분류">
+        <button class="active" data-filter="all">전체</button><button data-filter="sign">간판</button><button data-filter="window">썬팅</button><button data-filter="graphic">배너·그래픽</button><button data-filter="interior">인테리어</button>
+      </div>
+      <div class="work-grid">
+        <article class="work-card work-a" data-category="sign"><div class="work-image"><span>01</span></div><div><p>CHANNEL SIGN</p><h3>프레드커피</h3><small>전광 알루미늄 채널 · 외부 사인</small></div></article>
+        <article class="work-card work-b" data-category="interior"><div class="work-image"><span>02</span></div><div><p>SPACE GRAPHIC</p><h3>자은카페</h3><small>브랜드 그래픽 · 공간 연출</small></div></article>
+        <article class="work-card work-c" data-category="window"><div class="work-image"><span>03</span></div><div><p>WINDOW SIGN</p><h3>스튜디오새벽</h3><small>유리창 썬팅 · 조명 사인</small></div></article>
+        <article class="work-card work-d" data-category="graphic"><div class="work-image"><span>04</span></div><div><p>PRINT GRAPHIC</p><h3>꼬꼬미옥</h3><small>배너 · 현수막 · 홍보물</small></div></article>
+      </div>
+    </section>
+
+    <section class="services" id="services">
+      <div class="section-head light"><div><p class="eyebrow">WHAT WE DO</p><h2>작업분야</h2></div></div>
+      <div class="service-list">
+        <article><span>01</span><h3>간판·사인</h3><p>채널, 플렉스, 갈바 프레임과 조명 사인</p></article>
+        <article><span>02</span><h3>썬팅·윈도 그래픽</h3><p>매장 유리창을 활용한 주목도 높은 광고</p></article>
+        <article><span>03</span><h3>배너·출력물</h3><p>현수막, 배너, 포스터와 대형 출력</p></article>
+        <article><span>04</span><h3>로고·공간 그래픽</h3><p>브랜드의 인상을 완성하는 통합 디자인</p></article>
+      </div>
+    </section>
+
+    <section class="about section" id="about"><p class="eyebrow">ABOUT EURATCHA</p><h2>좋은 간판은<br>공간과 장사를 함께 이해합니다.</h2><p>으랏차는 기획, 디자인, 제작, 시공까지 한 흐름으로 책임집니다. 보기 좋은 결과를 넘어 오래 쓰이고 제대로 기억되는 광고물을 만듭니다.</p></section>
+
+    <section class="contact" id="contact">
+      <div><p class="eyebrow">START A PROJECT</p><h2>어떤 공간을<br>만들고 계신가요?</h2></div>
+      <form action="mailto:euratcha@naver.com" method="post" enctype="text/plain">
+        <label>이름·상호<input name="name" required placeholder="성함 또는 상호명"></label>
+        <label>연락처<input name="phone" required placeholder="010-0000-0000"></label>
+        <label>문의 내용<textarea name="message" rows="5" required placeholder="설치 장소, 크기, 원하는 작업을 알려주세요."></textarea></label>
+        <button class="button primary" type="submit">견적문의 보내기</button>
+        <a class="qa-link" href="mailto:euratcha@naver.com?subject=으랏차 홈페이지 Q%26A">Q&amp;A 작성하기 →</a>
+      </form>
+    </section>
+  </main>
+
+  <footer><strong>EURATCHA</strong><p>(주)으랏차 · 간판 · 썬팅 · 배너 · 로고 · 인테리어 그래픽</p><a href="mailto:euratcha@naver.com">euratcha@naver.com</a><small>© 2026 EURATCHA. ALL RIGHTS RESERVED.</small></footer>
+  <script src="script.js"></script>
+</body>
+</html>
