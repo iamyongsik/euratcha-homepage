@@ -22,7 +22,6 @@
 <meta name="format-detection" content="telephone=no">
 <link rel="icon" href="{{ url('favicon.svg') }}" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{{ asset('img/logo.png') }}">
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 {% block preload %}{% endblock %}
 <link rel="stylesheet" href="{{ asset('css/main.css') }}">
 {% block head %}{% endblock %}
@@ -57,8 +56,9 @@
       <span class="logo-sub">Design<br>Sign &amp; Pop</span>
     </a>
     <nav class="main-nav" aria-label="주요 메뉴">
+      {% set navmap = {'works': '시공사례', 'about': '회사소개', 'inquiry': '견적문의'} %}
       {% for label, href in nav %}
-      <a href="{{ url(href) }}" {% if href.split('/')[0] == page or (page == 'home' and href == '') %}aria-current="page"{% endif %}>{{ label }}</a>
+      <a href="{{ url(href) }}" {% if navmap.get(page) == label %}aria-current="page"{% endif %}>{{ label }}</a>
       {% endfor %}
     </nav>
     <div class="header-actions">

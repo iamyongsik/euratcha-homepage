@@ -262,7 +262,6 @@ def main():
           "  Referrer-Policy: strict-origin-when-cross-origin\n"
           "  Permissions-Policy: geolocation=(), microphone=(), camera=()\n\n"
           "/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n")
-    write("CNAME", "euratcha.co.kr\n")
 
     for line in logs:
         print(line)

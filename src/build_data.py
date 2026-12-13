@@ -163,6 +163,8 @@ SUSHI = [  # 대표사진 9장 — 순서대로 사진 번호를 붙인다
     ("reception.jpg", "카운터 로고 사인", ["실내사인"]),
 ]
 
+COVER = {'sushiro': 's2', 'fredcoffee': 'w10', 'anmok': 'w18', 'jjonghaejang': 'w38', 'segye': 'w39', 'mulgogijari': 'w26', 'jaeun': 'w3', 'rumibook': 'w23', 'wonbulgyo': 'w43'}
+
 ORDER = ["sushiro", "fredcoffee", "anmok", "jjonghaejang", "segye",
          "mulgogijari", "jaeun", "rumibook", "wonbulgyo"]
 
@@ -248,8 +250,8 @@ def main():
             for t in (r.get("tags") or []):
                 if t not in GENERIC_TAGS and len(tags) < 10:
                     tags.append(t)
-        cover = next(ph["id"] for ph in photos if ph["featured"]) if any(
-            ph["featured"] for ph in photos) else photos[0]["id"]
+        cover = COVER.get(slug) or photos[0]["id"]
+        assert any(ph["id"] == cover for ph in photos), slug
 
         project = dict(
             slug=slug, name=p["name"], region=p["region"], industry=p["industry"],

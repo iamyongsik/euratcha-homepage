@@ -49,7 +49,9 @@ BASE=/euratcha-homepage/ python3 src/build.py
 정적 파일만 있으면 어디든 올라갑니다. 도메인 DNS는 후이즈(whois.co.kr, `iamyongsik`)에서 관리합니다.
 
 - **Netlify** (권장): 사이트 폴더를 끌어다 놓으면 끝. Netlify DNS 네임서버로 바꾸면 도메인 연결·SSL 자동.
-- **GitHub Pages**: 저장소 설정 → Pages → Deploy from a branch (main / root). `CNAME` 파일이 이미 들어 있습니다.
+- **GitHub Pages**: 저장소 설정 → Pages → Source: Deploy from a branch → `main` / root.
+  커스텀 도메인을 붙일 때 저장소에 `CNAME` 파일(`euratcha.co.kr`)을 추가하고 DNS를 맞춥니다.
+  (지금은 미리보기 주소가 github.io로 유지되도록 `CNAME` 파일을 넣지 않았습니다)
 - 전환 시 후이즈에 다시 넣어야 하는 기존 레코드:
   `MX 10 mw-002.cafe24.com` / `TXT v=spf1 ip4:203.245.44.42 ~all` / `mail.euratcha.co.kr`(기존 값 확인 필요)
   — 옛 사이트로 가던 `www` CNAME(`custom-domains.chatgpt.site`)은 새 호스트로 바꿉니다.
