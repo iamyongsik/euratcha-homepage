@@ -1,0 +1,82 @@
+{% extends "base.html.j2" %}
+{% block content %}
+<section class="page-head">
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="위치">
+      <a href="{{ url('') }}">홈</a><span>/</span><a href="{{ url('works/') }}">시공사례</a><span>/</span><span>{{ p.name }}</span>
+    </nav>
+    <h1>{{ p.name }}</h1>
+    <p>{{ p.summary }}</p>
+    <div class="detail-tags mt-s">
+      <span class="tag">{{ p.industry }}</span>
+      {% if p.region %}<span class="tag">{{ p.region }}</span>{% endif %}
+      {% for it in p['items'] %}<span class="tag">{{ it }}</span>{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="wrap">
+    <figure class="detail-media reveal" style="margin:0">
+      <picture>
+        <source type="image/webp" srcset="{{ cover.l_webp }}">
+        <img src="{{ cover.l_jpg }}" width="{{ cover.lg_w }}" height="{{ cover.lg_h }}"
+             alt="{{ cover.alt }}" loading="eager" decoding="async">
+      </picture>
+    </figure>
+
+    <div class="about-split mt-l">
+      <div class="about-text">
+        <span class="eyebrow">{{ p.tagline }}</span>
+        {% for para in p.story %}<p class="reveal">{{ para }}</p>{% endfor %}
+        <div class="detail-tags mt-s">
+          {% for t in p.tags %}<span class="tag">{{ t }}</span>{% endfor %}
+        </div>
+      </div>
+      <div>
+        <dl class="detail-facts">
+          <div><dt>상호</dt><dd>{{ p.name }}</dd></div>
+          <div><dt>업종</dt><dd>{{ p.industry }}</dd></div>
+          {% if p.region %}<div><dt>지역</dt><dd>{{ p.region }}</dd></div>{% endif %}
+          <div><dt>시공항목</dt><dd>{{ p['items']|join(' · ') }}</dd></div>
+          <div><dt>공개 사진</dt><dd>{{ p.photos|length }}컷</dd></div>
+        </dl>
+        <div class="mt-m"><a class="btn block" href="{{ url('inquiry/') }}?ref={{ p.name|urlencode }}">이 현장처럼 견적 문의</a></div>
+        <div class="mt-s"><a class="link-arrow" href="tel:{{ site.tel|replace('-','') }}">전화 {{ site.tel }} →</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt line">
+  <div class="wrap">
+    <div class="section-head row">
+      <div>
+        <span class="eyebrow">Photos</span>
+        <h2>현장 사진 {{ p.photos|length }}컷</h2>
+      </div>
+      <a class="link-arrow" href="{{ url('works/') }}?industry={{ p.industry|urlencode }}">같은 업종 사례 →</a>
+    </div>
+    <div class="gallery-grid dense">
+      {% for c in cards %}
+      <a class="card" href="{{ c.href }}">
+        <picture>
+          <source type="image/webp" srcset="{{ c.t_webp }}">
+          <img src="{{ c.t_jpg }}" width="{{ c.thumb_w }}" height="{{ c.thumb_h }}"
+               alt="{{ c.alt }}" loading="lazy" decoding="async">
+        </picture>
+        <span class="view">VIEW +</span>
+        <span class="card-body">
+          <span class="store">{{ c.caption }}</span>
+          <span class="meta">{{ c['items']|join(' · ') }}</span>
+        </span>
+      </a>
+      {% endfor %}
+    </div>
+    <nav class="pager">
+      {% if prev_p %}<a href="{{ url('works/' ~ prev_p.slug ~ '/') }}"><span>이전 현장</span>{{ prev_p.name }}</a>{% else %}<span></span>{% endif %}
+      {% if next_p %}<a class="next" href="{{ url('works/' ~ next_p.slug ~ '/') }}"><span>다음 현장</span>{{ next_p.name }}</a>{% endif %}
+    </nav>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,2203 @@
+{
+ "site": {
+  "name": "(주)으랏차",
+  "name_en": "EURATCHA",
+  "ceo": "김용식",
+  "biz_no": "413-81-07533",
+  "addr": "인천광역시 서구 백범로 630번길 16 가좌G타워 301~2호",
+  "addr_short": "인천 서구 가좌동 · 가좌G타워",
+  "tel": "032-464-8984",
+  "fax": "032-469-8984",
+  "mobile": "010-8596-0482",
+  "blog": "https://blog.naver.com/euratcha",
+  "area": "인천 · 수도권",
+  "tagline": "간판 하나로, 매장의 첫인상이 달라집니다"
+ },
+ "taxonomy": {
+  "industries": [
+   "음식점·주점",
+   "카페·베이커리",
+   "학원·교육",
+   "병원·의원",
+   "뷰티·미용",
+   "프랜차이즈·기업",
+   "판매·소매",
+   "기타(종교·공공)"
+  ],
+  "items": [
+   "LED채널간판",
+   "돌출·지주간판",
+   "스카시·갈바·레이저",
+   "실내사인",
+   "유리썬팅·시트",
+   "현수막·실사출력",
+   "네온·조명사인"
+  ]
+ },
+ "stats": {
+  "projects": 9,
+  "photos": 51,
+  "industries": 4
+ },
+ "projects": [
+  {
+   "slug": "sushiro",
+   "name": "스시로만",
+   "region": "",
+   "industry": "음식점·주점",
+   "tagline": "외부 간판부터 카운터 사인까지, 매장 하나를 한 번에",
+   "summary": "건물 전면 채널간판과 도로 쪽 돌출간판, 출입문 유리 시트, 내부 벽면 사인·라이트박스·카운터 로고까지 함께 맞춘 현장입니다.",
+   "story": [
+    "건물 정면과 도로 쪽 돌출간판을 같은 로고·같은 색으로 묶어, 밖에서 본 인상이 안으로 들어와도 끊기지 않게 했습니다.",
+    "출입문에는 영업시간 안내를 유리 시트로 얹고, 카운터 뒤와 벽면에는 조명을 넣은 사인을 두었습니다.",
+    "낮보다 밤에 손님이 많은 매장이라, 점등했을 때의 밝기를 기준으로 마감을 잡았습니다."
+   ],
+   "tags": [
+    "#채널간판",
+    "#돌출간판",
+    "#실내사인",
+    "#유리시트",
+    "#일식"
+   ],
+   "items": [
+    "LED채널간판",
+    "돌출·지주간판",
+    "실내사인",
+    "유리썬팅·시트",
+    "네온·조명사인"
+   ],
+   "cover": "s1",
+   "photos": [
+    {
+     "id": "s1",
+     "src": "backups/euratcha_20261214/live/works/blade.jpg",
+     "caption": "돌출간판 · 도로 쪽",
+     "items": [
+      "돌출·지주간판"
+     ],
+     "w": 1153,
+     "h": 2048,
+     "date": "2026-07",
+     "featured": true,
+     "thumb_w": 405,
+     "thumb_h": 720,
+     "lg_w": 901,
+     "lg_h": 1600
+    },
+    {
+     "id": "s2",
+     "src": "backups/euratcha_20261214/live/works/exterior-main.jpg",
+     "caption": "건물 정면 채널간판",
+     "items": [
+      "LED채널간판"
+     ],
+     "w": 1224,
+     "h": 1632,
+     "date": "2026-07",
+     "featured": true,
+     "thumb_w": 540,
+     "thumb_h": 720,
+     "lg_w": 1200,
+     "lg_h": 1600
+    },
+    {
+     "id": "s3",
+     "src": "backups/euratcha_20261214/live/works/exterior-side.jpg",
+     "caption": "거리 방향 외부 전경",
+     "items": [
+      "LED채널간판"
+     ],
+     "w": 1224,
+     "h": 1632,
+     "date": "2026-07",
+     "featured": false,
+     "thumb_w": 540,
+     "thumb_h": 720,
+     "lg_w": 1200,
+     "lg_h": 1600
+    },
+    {
+     "id": "s4",
+     "src": "backups/euratcha_20261214/live/works/exterior-front.jpg",
+     "caption": "입구 전경",
+     "items": [
+      "LED채널간판"
+     ],
+     "w": 1632,
+     "h": 1224,
+     "date": "2026-07",
+     "featured": false,
+     "thumb_w": 720,
+     "thumb_h": 540,
+     "lg_w": 1600,
+     "lg_h": 1200
+    },
+    {
+     "id": "s5",
+     "src": "backups/euratcha_20261214/live/works/glass.jpg",
+     "caption": "출입문 유리 시트",
+     "items": [
+      "유리썬팅·시트"
+     ],
+     "w": 1153,
+     "h": 2048,
+     "date": "2026-07",
+     "featured": false,
+     "thumb_w": 405,
+     "thumb_h": 720,
+     "lg_w": 901,
+     "lg_h": 1600
+    },
+    {
+     "id": "s6",
+     "src": "backups/euratcha_20261214/live/works/interior-wide.jpg",
+     "caption": "실내 벽면 사인",
+     "items": [
+      "실내사인"
+     ],
+     "w": 2048,
+     "h": 1153,
+     "date": "2026-07",
+     "featured": true,
+     "thumb_w": 720,
+     "thumb_h": 405,
+     "lg_w": 1600,
+     "lg_h": 901
+    },
+    {
+     "id": "s7",
+     "src": "backups/euratcha_20261214/live/works/lightbox.jpg",
+     "caption": "실내 라이트박스",
+     "items": [
+      "실내사인",
+      "네온·조명사인"
+     ],
+     "w": 1153,
+     "h": 2048,
+     "date": "2026-07",
+     "featured": false,
+     "thumb_w": 405,
+     "thumb_h": 720,
+     "lg_w": 901,
+     "lg_h": 1600
+    },
+    {
+     "id": "s8",
+     "src": "backups/euratcha_20261214/live/works/noren.jpg",
+     "caption": "출입구 노렌 사인",
+     "items": [
+      "실내사인"
+     ],
+     "w": 1153,
+     "h": 2048,
+     "date": "2026-07",
+     "featured": false,
+     "thumb_w": 405,
+     "thumb_h": 720,
+     "lg_w": 901,
+     "lg_h": 1600
+    },
+    {
+     "id": "s9",
+     "src": "backups/euratcha_20261214/live/works/reception.jpg",
+     "caption": "카운터 로고 사인",
+     "items": [
+      "실내사인"
+     ],
+     "w": 2048,
+     "h": 1153,
+     "date": "2026-07",
+     "featured": false,
+     "thumb_w": 720,
+     "thumb_h": 405,
+     "lg_w": 1600,
+     "lg_h": 901
+    }
+   ]
+  },
+  {
+   "slug": "fredcoffee",
+   "name": "프레드커피 판교점",
+   "region": "성남 판교",
+   "industry": "카페·베이커리",
+   "tagline": "이음새를 줄인 일체형 채널간판",
+   "summary": "외부 전면에 일체형 채널간판을 올리고, 카운터·벽면·출입문 안쪽 사인까지 매장 톤에 맞춰 정리했습니다.",
+   "story": [
+    "일반 채널간판은 글자마다 테두리가 생겨 전면이 잘게 나뉘어 보입니다. 이 현장은 후레임과 문자를 한 몸으로 만든 일체형으로 시공해 전면이 깔끔하게 보입니다.",
+    "실내는 밝은 벽과 우드 톤이 주를 이뤄, 사인도 같은 재료의 결을 따라갔습니다.",
+    "카운터 앞 심볼은 조명을 켜면 매장 안에서 시선을 한 번 끌어 주는 역할을 합니다."
+   ],
+   "tags": [
+    "#일체형채널",
+    "#채널간판",
+    "#내외부사인",
+    "#카페",
+    "#실내문자스카시",
+    "#아크릴문자스카시"
+   ],
+   "items": [
+    "LED채널간판",
+    "스카시·갈바·레이저",
+    "실내사인"
+   ],
+   "cover": "w12",
+   "photos": [
+    {
+     "id": "w16",
+     "src": "backups/euratcha_20261214/live/gallery/16.jpg",
+     "caption": "실내 벽면 사인",
+     "items": [
+      "스카시·갈바·레이저",
+      "실내사인"
+     ],
+     "w": 1200,
+     "h": 676,
+     "date": "2026-07",
+     "featured": false,
+     "thumb_w": 720,
+     "thumb_h": 406,
+     "lg_w": 1200,
+     "lg_h": 676
+    },
+    {
+     "id": "w15",
+     "src": "backups/euratcha_20261214/live/gallery/15.jpg",
+     "caption": "출입문 유리 사인",
+     "items": [
+      "LED채널간판"
+     ],
+     "w": 1200,
+     "h": 676,
+     "date": "2026-07",
+     "featured": false,
+     "thumb_w": 720,
+     "thumb_h": 406,
+     "lg_w": 1200,
+     "lg_h": 676
+    },
+    {
+     "id": "w14",
+     "src": "backups/euratcha_20261214/live/gallery/14.jpg",
+     "caption": "카운터",
+     "items": [
+      "LED채널간판"
+     ],
+     "w": 1200,
+     "h": 676,
+     "date": "2026-07",
+     "featured": false,
+     "thumb_w": 720,
+     "thumb_h": 406,
+     "lg_w": 1200,
+     "lg_h": 676
+    },
+    {
+     "id": "w13",
+     "src": "backups/euratcha_20261214/live/gallery/13.jpg",
+     "caption": "카운터 심볼 사인",
+     "items": [
+      "LED채널간판",
+      "실내사인"
+     ],
+     "w": 1200,
+     "h": 676,
+     "date": "2026-07",
+     "featured": false,
+     "thumb_w": 720,
+     "thumb_h": 406,
+     "lg_w": 1200,
+     "lg_h": 676
+    },
+    {
+     "id": "w12",
+     "src": "backups/euratcha_20261214/live/gallery/12.jpg",
+     "caption": "실내 로고 사인",
+     "items": [
+      "LED채널간판"
+     ],
+     "w": 1200,
+     "h": 676,
+     "date": "2026-07",
+     "featured": true,
+     "thumb_w": 720,
+     "thumb_h": 406,
+     "lg_w": 1200,
+     "lg_h": 676
+    },
+    {
+     "id": "w11",
+     "src": "backups/euratcha_20261214/live/gallery/11.jpg",
+     "caption": "돌출 사인",
+     "items": [
+      "LED채널간판"
+     ],
+     "w": 676,
+     "h": 1200,
+     "date": "2026-07",
+     "featured": false,
+     "thumb_w": 406,
+     "thumb_h": 720,
+     "lg_w": 676,
+     "lg_h": 1200
+    },
+    {
+     "id": "w10",
+     "src": "backups/euratcha_20261214/live/gallery/10.jpg",
+     "caption": "야간 점등",
+     "items": [
+      "LED채널간판"
+     ],
+     "w": 1200,
+     "h": 676,
+     "date": "2026-07",
+     "featured": false,
+     "thumb_w": 720,
+     "thumb_h": 406,
+     "lg_w": 1200,
+     "lg_h": 676
+    },
+    {
+     "id": "w9",
+     "src": "backups/euratcha_20261214/live/gallery/9.jpg",
+     "caption": "외부 전면",
+     "items": [
+      "LED채널간판"
+     ],
+     "w": 1200,
+     "h": 676,
+     "date": "2026-07",
+     "featured": false,
+     "thumb_w": 720,
+     "thumb_h": 406,
+     "lg_w": 1200,
+     "lg_h": 676
+    },
+    {
+     "id": "w8",
+     "src": "backups/euratcha_20261214/live/gallery/8.jpg",
+     "caption": "외부 전면 · 야간",
+     "items": [
+      "LED채널간판"
+     ],
+     "w": 1200,
+     "h": 676,
+     "date": "2026-07",
+     "featured": false,
+     "thumb_w": 720,
+     "thumb_h": 406,
+     "lg_w": 1200,
+     "lg_h": 676
+    },
+    {
+     "id": "w7",
+     "src": "backups/euratcha_20261214/live/gallery/7.jpg",
+     "caption": "실내 — Hey, Fred! 사인",
+     "items": [
+      "LED채널간판"
+     ],
+     "w": 1200,
+     "h": 676,
+     "date": "2026-07",
+     "featured": false,
+     "thumb_w": 720,
+     "thumb_h": 406,
+     "lg_w": 1200,
+     "lg_h": 676
+    }
+   ]
+  },
+  {
+   "slug": "anmok",
+   "name": "anmok 안목",
+   "region": "",
+   "industry": "카페·베이커리",
+   "tagline": "기존 갈바 후레임을 살려 문자만 새로",
+   "summary": "기존 갈바 후레임을 그대로 재사용하고, 발봉 스카시 문자를 새로 제작해 붙였습니다.",
+   "story": [
+    "기존 후레임을 재생해 쓰는 작업은 새로 만드는 것보다 손이 훨씬 많이 갑니다. 녹과 휨을 하나하나 정리하고, 문자를 붙일 면을 다시 잡아야 하기 때문입니다.",
+    "그래도 후레임을 살리면 건물에 이미 뚫려 있는 자리와 배선을 그대로 쓸 수 있어 외벽 손상 없이 마무리됩니다.",
+    "이 현장도 그 방식으로 문자만 새로 올렸습니다."
+   ],
+   "tags": [
+    "#스카시",
+    "#갈바후레임",
+    "#문자간판",
+    "#카페"
+   ],
+   "items": [
+    "스카시·갈바·레이저"
+   ],
+   "cover": "w21",
+   "photos": [
+    {
+     "id": "w21",
+     "src": "backups/euratcha_20261214/live/gallery/21.jpg",
+     "caption": "출입구",
+     "items": [
+      "스카시·갈바·레이저"
+     ],
+     "w": 900,
+     "h": 1200,
+     "date": "2026-07",
+     "featured": false,
+     "thumb_w": 540,
+     "thumb_h": 720,
+     "lg_w": 900,
+     "lg_h": 1200
+    },
+    {
+     "id": "w20",
+     "src": "backups/euratcha_20261214/live/gallery/20.jpg",
+     "caption": "건물 정면",
+     "items": [
+      "스카시·갈바·레이저"
+     ],
+     "w": 900,
+     "h": 1200,
+     "date": "2026-07",
+     "featured": false,
+     "thumb_w": 540,
+     "thumb_h": 720,
+     "lg_w": 900,
+     "lg_h": 1200
+    },
+    {
+     "id": "w19",
+     "src": "backups/euratcha_20261214/live/gallery/19.jpg",
+     "caption": "측면 사인",
+     "items": [
+      "스카시·갈바·레이저"
+     ],
+     "w": 1200,
+     "h": 900,
+     "date": "2026-07",
+     "featured": false,
+     "thumb_w": 720,
+     "thumb_h": 540,
+     "lg_w": 1200,
+     "lg_h": 900
+    },
+    {
+     "id": "w18",
+     "src": "backups/euratcha_20261214/live/gallery/18.jpg",
+     "caption": "후레임과 문자",
+     "items": [
+      "스카시·갈바·레이저"
+     ],
+     "w": 1200,
+     "h": 900,
+     "date": "2026-07",
+     "featured": false,
+     "thumb_w": 720,
+     "thumb_h": 540,
+     "lg_w": 1200,
+     "lg_h": 900
+    },
+    {
+     "id": "w17",
+     "src": "backups/euratcha_20261214/live/gallery/17.jpg",
+     "caption": "건물 외부 전경",
+     "items": [
+      "스카시·갈바·레이저"
+     ],
+     "w": 1200,
+     "h": 676,
+     "date": "2026-07",
+     "featured": false,
+     "thumb_w": 720,
+     "thumb_h": 406,
+     "lg_w": 1200,
+     "lg_h": 676
+    }
+   ]
+  },
+  {
+   "slug": "jjonghaejang",
+   "name": "뼈다구집 정해장 순대국 성북삼선점",
+   "region": "서울 성북",
+   "industry": "음식점·주점",
+   "tagline": "레트로 돌출간판으로 골목에서 먼저 보이게",
+   "summary": "정면 스카시 간판과 레트로 돌출 포인트간판, 내부 메뉴 사인, 출입문 썬팅까지 함께 시공했습니다.",
+   "story": [
+    "삼선동 골목은 간판이 많아 정면 간판만으로는 눈에 잘 띄지 않습니다. 그래서 도로 쪽으로 내미는 돌출간판을 레트로 타입으로 올리고 전구색 조명으로 따뜻하게 잡았습니다.",
+    "가게 안쪽은 메뉴가 잘 보이도록 정리하고, 출입문에는 썬팅을 넣어 안과 밖의 시선을 조절했습니다.",
+    "국밥집 특유의 정겨운 인상을 해치지 않도록, 재료의 질감을 살리는 쪽으로 마감했습니다."
+   ],
+   "tags": [
+    "#레트로돌출간판",
+    "#포인트간판",
+    "#스카시",
+    "#순대국",
+    "#내부사인",
+    "#스카시간판",
+    "#매립투광기",
+    "#포인트간판",
+    "#레트로돌출간판",
+    "#정해장"
+   ],
+   "items": [
+    "돌출·지주간판",
+    "스카시·갈바·레이저",
+    "실내사인",
+    "유리썬팅·시트"
+   ],
+   "cover": "w38",
+   "photos": [
+    {
+     "id": "w38",
+     "src": "backups/euratcha_20261214/live/gallery/38.jpg",
+     "caption": "건물 외부 전경",
+     "items": [
+      "스카시·갈바·레이저",
+      "실내사인"
+     ],
+     "w": 2560,
+     "h": 1920,
+     "date": "2026-07",
+     "featured": false,
+     "thumb_w": 720,
+     "thumb_h": 540,
+     "lg_w": 1600,
+     "lg_h": 1200
+    },
+    {
+     "id": "w37",
+     "src": "backups/euratcha_20261214/live/gallery/37.jpg",
+     "caption": "상가 전경",
+     "items": [
+      "돌출·지주간판",
+      "스카시·갈바·레이저",
+      "실내사인"
+     ],
+     "w": 2560,
+     "h": 1920,
+     "date": "2026-07",
+     "featured": false,
+     "thumb_w": 720,
+     "thumb_h": 540,
+     "lg_w": 1600,
+     "lg_h": 1200
+    },
+    {
+     "id": "w36",
+     "src": "backups/euratcha_20261214/live/gallery/36.jpg",
+     "caption": "야간 점등",
+     "items": [
+      "스카시·갈바·레이저",
+      "실내사인",
+      "유리썬팅·시트"
+     ],
+     "w": 1920,
+     "h": 2560,
+     "date": "2026-07",
+     "featured": false,
+     "thumb_w": 540,
+     "thumb_h": 720,
+     "lg_w": 1200,
+     "lg_h": 1600
+    },
+    {
+     "id": "w35",
+     "src": "backups/euratcha_20261214/live/gallery/35.jpg",
+     "caption": "창면 안내 배너",
+     "items": [
+      "스카시·갈바·레이저",
+      "실내사인"
+     ],
+     "w": 2560,
+     "h": 1441,
+     "date": "2026-07",
+     "featured": false,
+     "thumb_w": 720,
+     "thumb_h": 405,
+     "lg_w": 1600,
+     "lg_h": 901
+    },
+    {
+     "id": "w34",
+     "src": "backups/euratcha_20261214/live/gallery/34.jpg",
+     "caption": "거리에서 본 간판",
+     "items": [
+      "스카시·갈바·레이저",
+      "실내사인"
+     ],
+     "w": 1441,
+     "h": 2560,
+     "date": "2026-07",
+     "featured": false,
+     "thumb_w": 405,
+     "thumb_h": 720,
+     "lg_w": 901,
+     "lg_h": 1600
+    },
+    {
+     "id": "w33",
+     "src": "backups/euratcha_20261214/live/gallery/33.jpg",
+     "caption": "레트로 돌출 포인트간판",
+     "items": [
+      "스카시·갈바·레이저",
+      "실내사인"
+     ],
+     "w": 1441,
+     "h": 2560,
+     "date": "2026-07",
+     "featured": false,
+     "thumb_w": 405,
+     "thumb_h": 720,
+     "lg_w": 901,
+     "lg_h": 1600
+    },
+    {
+     "id": "w32",
+     "src": "backups/euratcha_20261214/live/gallery/32.jpg",
+     "caption": "돌출간판",
+     "items": [
+      "스카시·갈바·레이저",
+      "실내사인"
+     ],
+     "w": 1441,
+     "h": 2560,
+     "date": "2026-07",
+     "featured": false,
+     "thumb_w": 405,
+     "thumb_h": 720,
+     "lg_w": 901,
+     "lg_h": 1600
+    },
+    {
+     "id": "w31",
+     "src": "backups/euratcha_20261214/live/gallery/31.jpg",
+     "caption": "매장 내부 메뉴 사인",
+     "items": [
+      "스카시·갈바·레이저",
+      "실내사인"
+     ],
+     "w": 2560,
+     "h": 1441,
+     "date": "2026-07",
+     "featured": false,
+     "thumb_w": 720,
+     "thumb_h": 405,
+     "lg_w": 1600,
+     "lg_h": 901
+    },
+    {
+     "id": "w30",
+     "src": "backups/euratcha_20261214/live/gallery/30.jpg",
+     "caption": "레트로 돌출간판",
+     "items": [
+      "스카시·갈바·레이저",
+      "실내사인"
+     ],
+     "w": 1441,
+     "h": 2560,
+     "date": "2026-07",
+     "featured": false,
+     "thumb_w": 405,
+     "thumb_h": 720,
+     "lg_w": 901,
+     "lg_h": 1600
+    }
+   ]
+  },
+  {
+   "slug": "segye",
+   "name": "세계맥주 펍",
+   "region": "인천",
+   "industry": "음식점·주점",
+   "tagline": "층 안내부터 실내 사인까지, 발길 따라",
+   "summary": "채널간판과 2층 입구 표찰·계단 표찰 등 내부 사인, 실내 대형 라이트박스를 시공했습니다.",
+   "story": [
+    "2층에 있는 주점은 1층에서 올라올 손님을 불러야 합니다. 입구 표찰과 계단 표찰을 같은 디자인으로 이어, 길에서 계단까지 한 번도 길을 잃지 않게 했습니다.",
+    "내부에는 매장 분위기를 그대로 담은 대형 라이트박스를 두어, 들어선 순간 가게 성격이 전해지도록 했습니다.",
+    "조명이 어두운 펍이라 사인은 밝기보다 색이 살아나는 쪽으로 맞췄습니다."
+   ],
+   "tags": [
+    "#채널간판",
+    "#돌출간판",
+    "#입구표찰",
+    "#라이트박스",
+    "#주점",
+    "#계단표찰",
+    "#2층입구간판",
+    "#주점",
+    "#인천",
+    "#채널간판"
+   ],
+   "items": [
+    "LED채널간판",
+    "실내사인",
+    "네온·조명사인"
+   ],
+   "cover": "w41",
+   "photos": [
+    {
+     "id": "w41",
+     "src": "backups/euratcha_20261214/live/gallery/41.jpg",
+     "caption": "계단 표찰",
+     "items": [
+      "LED채널간판",
+      "실내사인"
+     ],
+     "w": 1224,
+     "h": 1632,
+     "date": "2026-07",
+     "featured": false,
+     "thumb_w": 540,
+     "thumb_h": 720,
+     "lg_w": 1200,
+     "lg_h": 1600
+    },
+    {
+     "id": "w40",
+     "src": "backups/euratcha_20261214/live/gallery/40.jpg",
+     "caption": "2층 입구 표찰",
+     "items": [
+      "LED채널간판",
+      "실내사인"
+     ],
+     "w": 2560,
+     "h": 1920,
+     "date": "2026-07",
+     "featured": false,
+     "thumb_w": 720,
+     "thumb_h": 540,
+     "lg_w": 1600,
+     "lg_h": 1200
+    },
+    {
+     "id": "w39",
+     "src": "backups/euratcha_20261214/live/gallery/39.jpg",
+     "caption": "내부 대형 라이트박스",
+     "items": [
+      "LED채널간판",
+      "실내사인",
+      "네온·조명사인"
+     ],
+     "w": 2560,
+     "h": 1920,
+     "date": "2026-07",
+     "featured": false,
+     "thumb_w": 720,
+     "thumb_h": 540,
+     "lg_w": 1600,
+     "lg_h": 1200
+    }
+   ]
+  },
+  {
+   "slug": "mulgogijari",
+   "name": "물고기자리 횟집 석남점",
+   "region": "인천 석남",
+   "industry": "음식점·주점",
+   "tagline": "오래된 간판은 부분 보수, 창은 새로",
+   "summary": "노후한 전면 채널간판을 부분 보수하고, 유리창에는 물고기 그래픽 시트와 띠장 실사를 시공했습니다.",
+   "story": [
+    "전체를 새로 바꾸면 가장 깔끔하지만, 이때는 부분 보수로 정리한 현장입니다. 점등이 되지 않는 부분과 들뜬 면을 먼저 손봐서 멀리서 보이는 인상부터 살렸습니다.",
+    "유리창에는 매장 이름에 맞춘 물고기 그래픽 시트를 넣고, 하단에는 띠장 실사로 눈높이 정보를 정리했습니다.",
+    "간판을 다 바꾸지 않아도 매장 인상이 달라지는 방법입니다."
+   ],
+   "tags": [
+    "#채널간판",
+    "#유리창썬팅",
+    "#띠장실사",
+    "#부분보수",
+    "#횟집",
+    "#물고기자리횟집",
+    "#유리창썬팅",
+    "#띠장실사",
+    "#물고기자리횟집",
+    "#유리창썬팅"
+   ],
+   "items": [
+    "LED채널간판",
+    "유리썬팅·시트",
+    "현수막·실사출력"
+   ],
+   "cover": "w29",
+   "photos": [
+    {
+     "id": "w29",
+     "src": "backups/euratcha_20261214/live/gallery/29.jpg",
+     "caption": "하단 띠장 실사",
+     "items": [
+      "유리썬팅·시트",
+      "현수막·실사출력"
+     ],
+     "w": 1632,
+     "h": 1224,
+     "date": "2026-07",
+     "featured": false,
+     "thumb_w": 720,
+     "thumb_h": 540,
+     "lg_w": 1600,
+     "lg_h": 1200
+    },
+    {
+     "id": "w28",
+     "src": "backups/euratcha_20261214/live/gallery/28.jpg",
+     "caption": "유리창 그래픽 시트",
+     "items": [
+      "유리썬팅·시트",
+      "현수막·실사출력"
+     ],
+     "w": 1632,
+     "h": 1224,
+     "date": "2026-07",
+     "featured": false,
+     "thumb_w": 720,
+     "thumb_h": 540,
+     "lg_w": 1600,
+     "lg_h": 1200
+    },
+    {
+     "id": "w27",
+     "src": "backups/euratcha_20261214/live/gallery/27.jpg",
+     "caption": "채널간판 · 야간",
+     "items": [
+      "LED채널간판"
+     ],
+     "w": 2560,
+     "h": 1920,
+     "date": "2026-07",
+     "featured": false,
+     "thumb_w": 720,
+     "thumb_h": 540,
+     "lg_w": 1600,
+     "lg_h": 1200
+    },
+    {
+     "id": "w26",
+     "src": "backups/euratcha_20261214/live/gallery/26.jpg",
+     "caption": "입면 LED 스트링",
+     "items": [
+      "LED채널간판"
+     ],
+     "w": 2560,
+     "h": 1920,
+     "date": "2026-07",
+     "featured": false,
+     "thumb_w": 720,
+     "thumb_h": 540,
+     "lg_w": 1600,
+     "lg_h": 1200
+    },
+    {
+     "id": "w25",
+     "src": "backups/euratcha_20261214/live/gallery/25.jpg",
+     "caption": "기존 간판 — 보수 전",
+     "items": [
+      "LED채널간판"
+     ],
+     "w": 2560,
+     "h": 1441,
+     "date": "2026-07",
+     "featured": false,
+     "thumb_w": 720,
+     "thumb_h": 405,
+     "lg_w": 1600,
+     "lg_h": 901
+    }
+   ]
+  },
+  {
+   "slug": "jaeun",
+   "name": "자은카페",
+   "region": "",
+   "industry": "카페·베이커리",
+   "tagline": "차분한 매장 톤에 맞춘 전면 채널간판",
+   "summary": "매장 전면 채널간판과 내부 벽면·카운터 사인을 한 톤으로 맞춘 현장입니다.",
+   "story": [
+    "카페 전면은 채널간판 하나로 인상이 정해집니다. 글자 크기와 조명 밝기를 매장 앞 도로 폭에 맞춰 잡았습니다.",
+    "안쪽은 나무와 패브릭이 많은 공간이라, 사인도 눈에 튀기보다 은은하게 붙는 쪽으로 마감했습니다.",
+    "밖에서 본 색과 안에서 본 색이 따로 놀지 않도록 같은 계열로 맞췄습니다."
+   ],
+   "tags": [
+    "#채널간판",
+    "#카페",
+    "#실내사인"
+   ],
+   "items": [
+    "LED채널간판"
+   ],
+   "cover": "w4",
+   "photos": [
+    {
+     "id": "w5",
+     "src": "backups/euratcha_20261214/live/gallery/5.jpg",
+     "caption": "실내 벽면 사인",
+     "items": [
+      "LED채널간판"
+     ],
+     "w": 1411,
+     "h": 1058,
+     "date": "2026-07",
+     "featured": false,
+     "thumb_w": 720,
+     "thumb_h": 540,
+     "lg_w": 1411,
+     "lg_h": 1058
+    },
+    {
+     "id": "w4",
+     "src": "backups/euratcha_20261214/live/gallery/4.jpg",
+     "caption": "카운터 사인",
+     "items": [
+      "LED채널간판"
+     ],
+     "w": 2560,
+     "h": 1441,
+     "date": "2026-07",
+     "featured": true,
+     "thumb_w": 720,
+     "thumb_h": 405,
+     "lg_w": 1600,
+     "lg_h": 901
+    },
+    {
+     "id": "w3",
+     "src": "backups/euratcha_20261214/live/gallery/3.jpg",
+     "caption": "매장 외부 전경",
+     "items": [
+      "LED채널간판"
+     ],
+     "w": 1382,
+     "h": 1037,
+     "date": "2026-07",
+     "featured": true,
+     "thumb_w": 720,
+     "thumb_h": 540,
+     "lg_w": 1382,
+     "lg_h": 1037
+    }
+   ]
+  },
+  {
+   "slug": "rumibook",
+   "name": "루미북독서논술",
+   "region": "",
+   "industry": "학원·교육",
+   "tagline": "학원 전면 채널간판과 실내 안내 사인",
+   "summary": "학원 전면 채널간판을 설치하고, 실내 안내 사인을 함께 맞췄습니다.",
+   "story": [
+    "학원 간판은 학부모가 차에서 내려 아이를 데려다주는 동선에서 먼저 보입니다. 그래서 전면 채널간판은 글자를 크게, 색은 매장 안쪽과 같은 계열로 잡았습니다.",
+    "실내는 사인 하나로 공간이 정돈되어 보이도록 벽면에 붙이는 방식으로 마감했습니다.",
+    "이 현장은 시공 사진이 적어, 디자인 시안을 함께 올려 두었습니다."
+   ],
+   "tags": [
+    "#채널간판",
+    "#학원",
+    "#실내사인",
+    "#실내문자스카시"
+   ],
+   "items": [
+    "LED채널간판",
+    "스카시·갈바·레이저",
+    "실내사인"
+   ],
+   "cover": "w24",
+   "photos": [
+    {
+     "id": "w24",
+     "src": "backups/euratcha_20261214/live/gallery/24.jpg",
+     "caption": "디자인 시안 (시공 전)",
+     "items": [
+      "LED채널간판"
+     ],
+     "w": 834,
+     "h": 863,
+     "date": "2026-07",
+     "featured": false,
+     "thumb_w": 696,
+     "thumb_h": 720,
+     "lg_w": 834,
+     "lg_h": 863
+    },
+    {
+     "id": "w23",
+     "src": "backups/euratcha_20261214/live/gallery/23.jpg",
+     "caption": "매장 전면 채널간판",
+     "items": [
+      "LED채널간판"
+     ],
+     "w": 1200,
+     "h": 900,
+     "date": "2026-07",
+     "featured": false,
+     "thumb_w": 720,
+     "thumb_h": 540,
+     "lg_w": 1200,
+     "lg_h": 900
+    },
+    {
+     "id": "w22",
+     "src": "backups/euratcha_20261214/live/gallery/22.jpg",
+     "caption": "실내 사인",
+     "items": [
+      "스카시·갈바·레이저",
+      "실내사인"
+     ],
+     "w": 1034,
+     "h": 919,
+     "date": "2026-07",
+     "featured": false,
+     "thumb_w": 720,
+     "thumb_h": 640,
+     "lg_w": 1034,
+     "lg_h": 919
+    }
+   ]
+  },
+  {
+   "slug": "wonbulgyo",
+   "name": "원불교 부평교당",
+   "region": "인천 부평",
+   "industry": "기타(종교·공공)",
+   "tagline": "곡면 텐션 현수막 프레임과 화단 지주간판",
+   "summary": "건물 외벽의 곡면 텐션 현수막 프레임과 화단 조명 지주간판을 제작·설치했습니다.",
+   "story": [
+    "외벽이 곡면이라 평면 프레임으로는 붙지 않습니다. 곡률에 맞춰 프레임을 따로 만들고 텐션 현수막을 걸었습니다.",
+    "화단 쪽에는 조명을 넣은 지주간판을 세워, 낮에는 안내판으로 밤에는 은은한 불빛으로 보이게 했습니다.",
+    "주변 수목과 어울리도록 지주간판의 높이와 색을 낮게 잡았습니다."
+   ],
+   "tags": [
+    "#텐션현수막",
+    "#곡면프레임",
+    "#지주간판",
+    "#조명간판",
+    "#백색문자시트컷팅",
+    "#갈바타공지주간판",
+    "#원불교",
+    "#곡면형",
+    "#텐션",
+    "#현수막"
+   ],
+   "items": [
+    "돌출·지주간판",
+    "스카시·갈바·레이저",
+    "유리썬팅·시트",
+    "현수막·실사출력"
+   ],
+   "cover": "w45",
+   "photos": [
+    {
+     "id": "w45",
+     "src": "backups/euratcha_20261214/live/gallery/45.jpg",
+     "caption": "교당 화단 전경",
+     "items": [
+      "돌출·지주간판",
+      "스카시·갈바·레이저",
+      "유리썬팅·시트",
+      "현수막·실사출력"
+     ],
+     "w": 1441,
+     "h": 2560,
+     "date": "2026-07",
+     "featured": true,
+     "thumb_w": 405,
+     "thumb_h": 720,
+     "lg_w": 901,
+     "lg_h": 1600
+    },
+    {
+     "id": "w44",
+     "src": "backups/euratcha_20261214/live/gallery/44.jpg",
+     "caption": "화단 지주간판",
+     "items": [
+      "돌출·지주간판",
+      "현수막·실사출력"
+     ],
+     "w": 2560,
+     "h": 1441,
+     "date": "2026-07",
+     "featured": true,
+     "thumb_w": 720,
+     "thumb_h": 405,
+     "lg_w": 1600,
+     "lg_h": 901
+    },
+    {
+     "id": "w43",
+     "src": "backups/euratcha_20261214/live/gallery/43.jpg",
+     "caption": "조명 지주간판",
+     "items": [
+      "돌출·지주간판",
+      "스카시·갈바·레이저"
+     ],
+     "w": 1441,
+     "h": 2560,
+     "date": "2026-07",
+     "featured": false,
+     "thumb_w": 405,
+     "thumb_h": 720,
+     "lg_w": 901,
+     "lg_h": 1600
+    },
+    {
+     "id": "w42",
+     "src": "backups/euratcha_20261214/live/gallery/42.jpg",
+     "caption": "곡면 텐션 현수막 프레임",
+     "items": [
+      "현수막·실사출력"
+     ],
+     "w": 2560,
+     "h": 1441,
+     "date": "2026-07",
+     "featured": false,
+     "thumb_w": 720,
+     "thumb_h": 405,
+     "lg_w": 1600,
+     "lg_h": 901
+    }
+   ]
+  }
+ ],
+ "photos": [
+  {
+   "id": "s9",
+   "src": "backups/euratcha_20261214/live/works/reception.jpg",
+   "caption": "카운터 로고 사인",
+   "items": [
+    "실내사인"
+   ],
+   "w": 2048,
+   "h": 1153,
+   "date": "2026-07",
+   "featured": false,
+   "store": "스시로만",
+   "slug": "sushiro",
+   "industry": "음식점·주점",
+   "summary": "건물 전면 채널간판과 도로 쪽 돌출간판, 출입문 유리 시트, 내부 벽면 사인·라이트박스·카운터 로고까지 함께 맞춘 현장입니다.",
+   "thumb_w": 720,
+   "thumb_h": 405,
+   "lg_w": 1600,
+   "lg_h": 901
+  },
+  {
+   "id": "s8",
+   "src": "backups/euratcha_20261214/live/works/noren.jpg",
+   "caption": "출입구 노렌 사인",
+   "items": [
+    "실내사인"
+   ],
+   "w": 1153,
+   "h": 2048,
+   "date": "2026-07",
+   "featured": false,
+   "store": "스시로만",
+   "slug": "sushiro",
+   "industry": "음식점·주점",
+   "summary": "건물 전면 채널간판과 도로 쪽 돌출간판, 출입문 유리 시트, 내부 벽면 사인·라이트박스·카운터 로고까지 함께 맞춘 현장입니다.",
+   "thumb_w": 405,
+   "thumb_h": 720,
+   "lg_w": 901,
+   "lg_h": 1600
+  },
+  {
+   "id": "s7",
+   "src": "backups/euratcha_20261214/live/works/lightbox.jpg",
+   "caption": "실내 라이트박스",
+   "items": [
+    "실내사인",
+    "네온·조명사인"
+   ],
+   "w": 1153,
+   "h": 2048,
+   "date": "2026-07",
+   "featured": false,
+   "store": "스시로만",
+   "slug": "sushiro",
+   "industry": "음식점·주점",
+   "summary": "건물 전면 채널간판과 도로 쪽 돌출간판, 출입문 유리 시트, 내부 벽면 사인·라이트박스·카운터 로고까지 함께 맞춘 현장입니다.",
+   "thumb_w": 405,
+   "thumb_h": 720,
+   "lg_w": 901,
+   "lg_h": 1600
+  },
+  {
+   "id": "s6",
+   "src": "backups/euratcha_20261214/live/works/interior-wide.jpg",
+   "caption": "실내 벽면 사인",
+   "items": [
+    "실내사인"
+   ],
+   "w": 2048,
+   "h": 1153,
+   "date": "2026-07",
+   "featured": true,
+   "store": "스시로만",
+   "slug": "sushiro",
+   "industry": "음식점·주점",
+   "summary": "건물 전면 채널간판과 도로 쪽 돌출간판, 출입문 유리 시트, 내부 벽면 사인·라이트박스·카운터 로고까지 함께 맞춘 현장입니다.",
+   "thumb_w": 720,
+   "thumb_h": 405,
+   "lg_w": 1600,
+   "lg_h": 901
+  },
+  {
+   "id": "s5",
+   "src": "backups/euratcha_20261214/live/works/glass.jpg",
+   "caption": "출입문 유리 시트",
+   "items": [
+    "유리썬팅·시트"
+   ],
+   "w": 1153,
+   "h": 2048,
+   "date": "2026-07",
+   "featured": false,
+   "store": "스시로만",
+   "slug": "sushiro",
+   "industry": "음식점·주점",
+   "summary": "건물 전면 채널간판과 도로 쪽 돌출간판, 출입문 유리 시트, 내부 벽면 사인·라이트박스·카운터 로고까지 함께 맞춘 현장입니다.",
+   "thumb_w": 405,
+   "thumb_h": 720,
+   "lg_w": 901,
+   "lg_h": 1600
+  },
+  {
+   "id": "s4",
+   "src": "backups/euratcha_20261214/live/works/exterior-front.jpg",
+   "caption": "입구 전경",
+   "items": [
+    "LED채널간판"
+   ],
+   "w": 1632,
+   "h": 1224,
+   "date": "2026-07",
+   "featured": false,
+   "store": "스시로만",
+   "slug": "sushiro",
+   "industry": "음식점·주점",
+   "summary": "건물 전면 채널간판과 도로 쪽 돌출간판, 출입문 유리 시트, 내부 벽면 사인·라이트박스·카운터 로고까지 함께 맞춘 현장입니다.",
+   "thumb_w": 720,
+   "thumb_h": 540,
+   "lg_w": 1600,
+   "lg_h": 1200
+  },
+  {
+   "id": "s3",
+   "src": "backups/euratcha_20261214/live/works/exterior-side.jpg",
+   "caption": "거리 방향 외부 전경",
+   "items": [
+    "LED채널간판"
+   ],
+   "w": 1224,
+   "h": 1632,
+   "date": "2026-07",
+   "featured": false,
+   "store": "스시로만",
+   "slug": "sushiro",
+   "industry": "음식점·주점",
+   "summary": "건물 전면 채널간판과 도로 쪽 돌출간판, 출입문 유리 시트, 내부 벽면 사인·라이트박스·카운터 로고까지 함께 맞춘 현장입니다.",
+   "thumb_w": 540,
+   "thumb_h": 720,
+   "lg_w": 1200,
+   "lg_h": 1600
+  },
+  {
+   "id": "s2",
+   "src": "backups/euratcha_20261214/live/works/exterior-main.jpg",
+   "caption": "건물 정면 채널간판",
+   "items": [
+    "LED채널간판"
+   ],
+   "w": 1224,
+   "h": 1632,
+   "date": "2026-07",
+   "featured": true,
+   "store": "스시로만",
+   "slug": "sushiro",
+   "industry": "음식점·주점",
+   "summary": "건물 전면 채널간판과 도로 쪽 돌출간판, 출입문 유리 시트, 내부 벽면 사인·라이트박스·카운터 로고까지 함께 맞춘 현장입니다.",
+   "thumb_w": 540,
+   "thumb_h": 720,
+   "lg_w": 1200,
+   "lg_h": 1600
+  },
+  {
+   "id": "s1",
+   "src": "backups/euratcha_20261214/live/works/blade.jpg",
+   "caption": "돌출간판 · 도로 쪽",
+   "items": [
+    "돌출·지주간판"
+   ],
+   "w": 1153,
+   "h": 2048,
+   "date": "2026-07",
+   "featured": true,
+   "store": "스시로만",
+   "slug": "sushiro",
+   "industry": "음식점·주점",
+   "summary": "건물 전면 채널간판과 도로 쪽 돌출간판, 출입문 유리 시트, 내부 벽면 사인·라이트박스·카운터 로고까지 함께 맞춘 현장입니다.",
+   "thumb_w": 405,
+   "thumb_h": 720,
+   "lg_w": 901,
+   "lg_h": 1600
+  },
+  {
+   "id": "w45",
+   "src": "backups/euratcha_20261214/live/gallery/45.jpg",
+   "caption": "교당 화단 전경",
+   "items": [
+    "돌출·지주간판",
+    "스카시·갈바·레이저",
+    "유리썬팅·시트",
+    "현수막·실사출력"
+   ],
+   "w": 1441,
+   "h": 2560,
+   "date": "2026-07",
+   "featured": true,
+   "store": "원불교 부평교당",
+   "slug": "wonbulgyo",
+   "industry": "기타(종교·공공)",
+   "summary": "건물 외벽의 곡면 텐션 현수막 프레임과 화단 조명 지주간판을 제작·설치했습니다.",
+   "thumb_w": 405,
+   "thumb_h": 720,
+   "lg_w": 901,
+   "lg_h": 1600
+  },
+  {
+   "id": "w44",
+   "src": "backups/euratcha_20261214/live/gallery/44.jpg",
+   "caption": "화단 지주간판",
+   "items": [
+    "돌출·지주간판",
+    "현수막·실사출력"
+   ],
+   "w": 2560,
+   "h": 1441,
+   "date": "2026-07",
+   "featured": true,
+   "store": "원불교 부평교당",
+   "slug": "wonbulgyo",
+   "industry": "기타(종교·공공)",
+   "summary": "건물 외벽의 곡면 텐션 현수막 프레임과 화단 조명 지주간판을 제작·설치했습니다.",
+   "thumb_w": 720,
+   "thumb_h": 405,
+   "lg_w": 1600,
+   "lg_h": 901
+  },
+  {
+   "id": "w43",
+   "src": "backups/euratcha_20261214/live/gallery/43.jpg",
+   "caption": "조명 지주간판",
+   "items": [
+    "돌출·지주간판",
+    "스카시·갈바·레이저"
+   ],
+   "w": 1441,
+   "h": 2560,
+   "date": "2026-07",
+   "featured": false,
+   "store": "원불교 부평교당",
+   "slug": "wonbulgyo",
+   "industry": "기타(종교·공공)",
+   "summary": "건물 외벽의 곡면 텐션 현수막 프레임과 화단 조명 지주간판을 제작·설치했습니다.",
+   "thumb_w": 405,
+   "thumb_h": 720,
+   "lg_w": 901,
+   "lg_h": 1600
+  },
+  {
+   "id": "w42",
+   "src": "backups/euratcha_20261214/live/gallery/42.jpg",
+   "caption": "곡면 텐션 현수막 프레임",
+   "items": [
+    "현수막·실사출력"
+   ],
+   "w": 2560,
+   "h": 1441,
+   "date": "2026-07",
+   "featured": false,
+   "store": "원불교 부평교당",
+   "slug": "wonbulgyo",
+   "industry": "기타(종교·공공)",
+   "summary": "건물 외벽의 곡면 텐션 현수막 프레임과 화단 조명 지주간판을 제작·설치했습니다.",
+   "thumb_w": 720,
+   "thumb_h": 405,
+   "lg_w": 1600,
+   "lg_h": 901
+  },
+  {
+   "id": "w41",
+   "src": "backups/euratcha_20261214/live/gallery/41.jpg",
+   "caption": "계단 표찰",
+   "items": [
+    "LED채널간판",
+    "실내사인"
+   ],
+   "w": 1224,
+   "h": 1632,
+   "date": "2026-07",
+   "featured": false,
+   "store": "세계맥주 펍",
+   "slug": "segye",
+   "industry": "음식점·주점",
+   "summary": "채널간판과 2층 입구 표찰·계단 표찰 등 내부 사인, 실내 대형 라이트박스를 시공했습니다.",
+   "thumb_w": 540,
+   "thumb_h": 720,
+   "lg_w": 1200,
+   "lg_h": 1600
+  },
+  {
+   "id": "w40",
+   "src": "backups/euratcha_20261214/live/gallery/40.jpg",
+   "caption": "2층 입구 표찰",
+   "items": [
+    "LED채널간판",
+    "실내사인"
+   ],
+   "w": 2560,
+   "h": 1920,
+   "date": "2026-07",
+   "featured": false,
+   "store": "세계맥주 펍",
+   "slug": "segye",
+   "industry": "음식점·주점",
+   "summary": "채널간판과 2층 입구 표찰·계단 표찰 등 내부 사인, 실내 대형 라이트박스를 시공했습니다.",
+   "thumb_w": 720,
+   "thumb_h": 540,
+   "lg_w": 1600,
+   "lg_h": 1200
+  },
+  {
+   "id": "w39",
+   "src": "backups/euratcha_20261214/live/gallery/39.jpg",
+   "caption": "내부 대형 라이트박스",
+   "items": [
+    "LED채널간판",
+    "실내사인",
+    "네온·조명사인"
+   ],
+   "w": 2560,
+   "h": 1920,
+   "date": "2026-07",
+   "featured": false,
+   "store": "세계맥주 펍",
+   "slug": "segye",
+   "industry": "음식점·주점",
+   "summary": "채널간판과 2층 입구 표찰·계단 표찰 등 내부 사인, 실내 대형 라이트박스를 시공했습니다.",
+   "thumb_w": 720,
+   "thumb_h": 540,
+   "lg_w": 1600,
+   "lg_h": 1200
+  },
+  {
+   "id": "w38",
+   "src": "backups/euratcha_20261214/live/gallery/38.jpg",
+   "caption": "건물 외부 전경",
+   "items": [
+    "스카시·갈바·레이저",
+    "실내사인"
+   ],
+   "w": 2560,
+   "h": 1920,
+   "date": "2026-07",
+   "featured": false,
+   "store": "뼈다구집 정해장 순대국 성북삼선점",
+   "slug": "jjonghaejang",
+   "industry": "음식점·주점",
+   "summary": "정면 스카시 간판과 레트로 돌출 포인트간판, 내부 메뉴 사인, 출입문 썬팅까지 함께 시공했습니다.",
+   "thumb_w": 720,
+   "thumb_h": 540,
+   "lg_w": 1600,
+   "lg_h": 1200
+  },
+  {
+   "id": "w37",
+   "src": "backups/euratcha_20261214/live/gallery/37.jpg",
+   "caption": "상가 전경",
+   "items": [
+    "돌출·지주간판",
+    "스카시·갈바·레이저",
+    "실내사인"
+   ],
+   "w": 2560,
+   "h": 1920,
+   "date": "2026-07",
+   "featured": false,
+   "store": "뼈다구집 정해장 순대국 성북삼선점",
+   "slug": "jjonghaejang",
+   "industry": "음식점·주점",
+   "summary": "정면 스카시 간판과 레트로 돌출 포인트간판, 내부 메뉴 사인, 출입문 썬팅까지 함께 시공했습니다.",
+   "thumb_w": 720,
+   "thumb_h": 540,
+   "lg_w": 1600,
+   "lg_h": 1200
+  },
+  {
+   "id": "w36",
+   "src": "backups/euratcha_20261214/live/gallery/36.jpg",
+   "caption": "야간 점등",
+   "items": [
+    "스카시·갈바·레이저",
+    "실내사인",
+    "유리썬팅·시트"
+   ],
+   "w": 1920,
+   "h": 2560,
+   "date": "2026-07",
+   "featured": false,
+   "store": "뼈다구집 정해장 순대국 성북삼선점",
+   "slug": "jjonghaejang",
+   "industry": "음식점·주점",
+   "summary": "정면 스카시 간판과 레트로 돌출 포인트간판, 내부 메뉴 사인, 출입문 썬팅까지 함께 시공했습니다.",
+   "thumb_w": 540,
+   "thumb_h": 720,
+   "lg_w": 1200,
+   "lg_h": 1600
+  },
+  {
+   "id": "w35",
+   "src": "backups/euratcha_20261214/live/gallery/35.jpg",
+   "caption": "창면 안내 배너",
+   "items": [
+    "스카시·갈바·레이저",
+    "실내사인"
+   ],
+   "w": 2560,
+   "h": 1441,
+   "date": "2026-07",
+   "featured": false,
+   "store": "뼈다구집 정해장 순대국 성북삼선점",
+   "slug": "jjonghaejang",
+   "industry": "음식점·주점",
+   "summary": "정면 스카시 간판과 레트로 돌출 포인트간판, 내부 메뉴 사인, 출입문 썬팅까지 함께 시공했습니다.",
+   "thumb_w": 720,
+   "thumb_h": 405,
+   "lg_w": 1600,
+   "lg_h": 901
+  },
+  {
+   "id": "w34",
+   "src": "backups/euratcha_20261214/live/gallery/34.jpg",
+   "caption": "거리에서 본 간판",
+   "items": [
+    "스카시·갈바·레이저",
+    "실내사인"
+   ],
+   "w": 1441,
+   "h": 2560,
+   "date": "2026-07",
+   "featured": false,
+   "store": "뼈다구집 정해장 순대국 성북삼선점",
+   "slug": "jjonghaejang",
+   "industry": "음식점·주점",
+   "summary": "정면 스카시 간판과 레트로 돌출 포인트간판, 내부 메뉴 사인, 출입문 썬팅까지 함께 시공했습니다.",
+   "thumb_w": 405,
+   "thumb_h": 720,
+   "lg_w": 901,
+   "lg_h": 1600
+  },
+  {
+   "id": "w33",
+   "src": "backups/euratcha_20261214/live/gallery/33.jpg",
+   "caption": "레트로 돌출 포인트간판",
+   "items": [
+    "스카시·갈바·레이저",
+    "실내사인"
+   ],
+   "w": 1441,
+   "h": 2560,
+   "date": "2026-07",
+   "featured": false,
+   "store": "뼈다구집 정해장 순대국 성북삼선점",
+   "slug": "jjonghaejang",
+   "industry": "음식점·주점",
+   "summary": "정면 스카시 간판과 레트로 돌출 포인트간판, 내부 메뉴 사인, 출입문 썬팅까지 함께 시공했습니다.",
+   "thumb_w": 405,
+   "thumb_h": 720,
+   "lg_w": 901,
+   "lg_h": 1600
+  },
+  {
+   "id": "w32",
+   "src": "backups/euratcha_20261214/live/gallery/32.jpg",
+   "caption": "돌출간판",
+   "items": [
+    "스카시·갈바·레이저",
+    "실내사인"
+   ],
+   "w": 1441,
+   "h": 2560,
+   "date": "2026-07",
+   "featured": false,
+   "store": "뼈다구집 정해장 순대국 성북삼선점",
+   "slug": "jjonghaejang",
+   "industry": "음식점·주점",
+   "summary": "정면 스카시 간판과 레트로 돌출 포인트간판, 내부 메뉴 사인, 출입문 썬팅까지 함께 시공했습니다.",
+   "thumb_w": 405,
+   "thumb_h": 720,
+   "lg_w": 901,
+   "lg_h": 1600
+  },
+  {
+   "id": "w31",
+   "src": "backups/euratcha_20261214/live/gallery/31.jpg",
+   "caption": "매장 내부 메뉴 사인",
+   "items": [
+    "스카시·갈바·레이저",
+    "실내사인"
+   ],
+   "w": 2560,
+   "h": 1441,
+   "date": "2026-07",
+   "featured": false,
+   "store": "뼈다구집 정해장 순대국 성북삼선점",
+   "slug": "jjonghaejang",
+   "industry": "음식점·주점",
+   "summary": "정면 스카시 간판과 레트로 돌출 포인트간판, 내부 메뉴 사인, 출입문 썬팅까지 함께 시공했습니다.",
+   "thumb_w": 720,
+   "thumb_h": 405,
+   "lg_w": 1600,
+   "lg_h": 901
+  },
+  {
+   "id": "w30",
+   "src": "backups/euratcha_20261214/live/gallery/30.jpg",
+   "caption": "레트로 돌출간판",
+   "items": [
+    "스카시·갈바·레이저",
+    "실내사인"
+   ],
+   "w": 1441,
+   "h": 2560,
+   "date": "2026-07",
+   "featured": false,
+   "store": "뼈다구집 정해장 순대국 성북삼선점",
+   "slug": "jjonghaejang",
+   "industry": "음식점·주점",
+   "summary": "정면 스카시 간판과 레트로 돌출 포인트간판, 내부 메뉴 사인, 출입문 썬팅까지 함께 시공했습니다.",
+   "thumb_w": 405,
+   "thumb_h": 720,
+   "lg_w": 901,
+   "lg_h": 1600
+  },
+  {
+   "id": "w29",
+   "src": "backups/euratcha_20261214/live/gallery/29.jpg",
+   "caption": "하단 띠장 실사",
+   "items": [
+    "유리썬팅·시트",
+    "현수막·실사출력"
+   ],
+   "w": 1632,
+   "h": 1224,
+   "date": "2026-07",
+   "featured": false,
+   "store": "물고기자리 횟집 석남점",
+   "slug": "mulgogijari",
+   "industry": "음식점·주점",
+   "summary": "노후한 전면 채널간판을 부분 보수하고, 유리창에는 물고기 그래픽 시트와 띠장 실사를 시공했습니다.",
+   "thumb_w": 720,
+   "thumb_h": 540,
+   "lg_w": 1600,
+   "lg_h": 1200
+  },
+  {
+   "id": "w28",
+   "src": "backups/euratcha_20261214/live/gallery/28.jpg",
+   "caption": "유리창 그래픽 시트",
+   "items": [
+    "유리썬팅·시트",
+    "현수막·실사출력"
+   ],
+   "w": 1632,
+   "h": 1224,
+   "date": "2026-07",
+   "featured": false,
+   "store": "물고기자리 횟집 석남점",
+   "slug": "mulgogijari",
+   "industry": "음식점·주점",
+   "summary": "노후한 전면 채널간판을 부분 보수하고, 유리창에는 물고기 그래픽 시트와 띠장 실사를 시공했습니다.",
+   "thumb_w": 720,
+   "thumb_h": 540,
+   "lg_w": 1600,
+   "lg_h": 1200
+  },
+  {
+   "id": "w27",
+   "src": "backups/euratcha_20261214/live/gallery/27.jpg",
+   "caption": "채널간판 · 야간",
+   "items": [
+    "LED채널간판"
+   ],
+   "w": 2560,
+   "h": 1920,
+   "date": "2026-07",
+   "featured": false,
+   "store": "물고기자리 횟집 석남점",
+   "slug": "mulgogijari",
+   "industry": "음식점·주점",
+   "summary": "노후한 전면 채널간판을 부분 보수하고, 유리창에는 물고기 그래픽 시트와 띠장 실사를 시공했습니다.",
+   "thumb_w": 720,
+   "thumb_h": 540,
+   "lg_w": 1600,
+   "lg_h": 1200
+  },
+  {
+   "id": "w26",
+   "src": "backups/euratcha_20261214/live/gallery/26.jpg",
+   "caption": "입면 LED 스트링",
+   "items": [
+    "LED채널간판"
+   ],
+   "w": 2560,
+   "h": 1920,
+   "date": "2026-07",
+   "featured": false,
+   "store": "물고기자리 횟집 석남점",
+   "slug": "mulgogijari",
+   "industry": "음식점·주점",
+   "summary": "노후한 전면 채널간판을 부분 보수하고, 유리창에는 물고기 그래픽 시트와 띠장 실사를 시공했습니다.",
+   "thumb_w": 720,
+   "thumb_h": 540,
+   "lg_w": 1600,
+   "lg_h": 1200
+  },
+  {
+   "id": "w25",
+   "src": "backups/euratcha_20261214/live/gallery/25.jpg",
+   "caption": "기존 간판 — 보수 전",
+   "items": [
+    "LED채널간판"
+   ],
+   "w": 2560,
+   "h": 1441,
+   "date": "2026-07",
+   "featured": false,
+   "store": "물고기자리 횟집 석남점",
+   "slug": "mulgogijari",
+   "industry": "음식점·주점",
+   "summary": "노후한 전면 채널간판을 부분 보수하고, 유리창에는 물고기 그래픽 시트와 띠장 실사를 시공했습니다.",
+   "thumb_w": 720,
+   "thumb_h": 405,
+   "lg_w": 1600,
+   "lg_h": 901
+  },
+  {
+   "id": "w24",
+   "src": "backups/euratcha_20261214/live/gallery/24.jpg",
+   "caption": "디자인 시안 (시공 전)",
+   "items": [
+    "LED채널간판"
+   ],
+   "w": 834,
+   "h": 863,
+   "date": "2026-07",
+   "featured": false,
+   "store": "루미북독서논술",
+   "slug": "rumibook",
+   "industry": "학원·교육",
+   "summary": "학원 전면 채널간판을 설치하고, 실내 안내 사인을 함께 맞췄습니다.",
+   "thumb_w": 696,
+   "thumb_h": 720,
+   "lg_w": 834,
+   "lg_h": 863
+  },
+  {
+   "id": "w23",
+   "src": "backups/euratcha_20261214/live/gallery/23.jpg",
+   "caption": "매장 전면 채널간판",
+   "items": [
+    "LED채널간판"
+   ],
+   "w": 1200,
+   "h": 900,
+   "date": "2026-07",
+   "featured": false,
+   "store": "루미북독서논술",
+   "slug": "rumibook",
+   "industry": "학원·교육",
+   "summary": "학원 전면 채널간판을 설치하고, 실내 안내 사인을 함께 맞췄습니다.",
+   "thumb_w": 720,
+   "thumb_h": 540,
+   "lg_w": 1200,
+   "lg_h": 900
+  },
+  {
+   "id": "w22",
+   "src": "backups/euratcha_20261214/live/gallery/22.jpg",
+   "caption": "실내 사인",
+   "items": [
+    "스카시·갈바·레이저",
+    "실내사인"
+   ],
+   "w": 1034,
+   "h": 919,
+   "date": "2026-07",
+   "featured": false,
+   "store": "루미북독서논술",
+   "slug": "rumibook",
+   "industry": "학원·교육",
+   "summary": "학원 전면 채널간판을 설치하고, 실내 안내 사인을 함께 맞췄습니다.",
+   "thumb_w": 720,
+   "thumb_h": 640,
+   "lg_w": 1034,
+   "lg_h": 919
+  },
+  {
+   "id": "w21",
+   "src": "backups/euratcha_20261214/live/gallery/21.jpg",
+   "caption": "출입구",
+   "items": [
+    "스카시·갈바·레이저"
+   ],
+   "w": 900,
+   "h": 1200,
+   "date": "2026-07",
+   "featured": false,
+   "store": "anmok 안목",
+   "slug": "anmok",
+   "industry": "카페·베이커리",
+   "summary": "기존 갈바 후레임을 그대로 재사용하고, 발봉 스카시 문자를 새로 제작해 붙였습니다.",
+   "thumb_w": 540,
+   "thumb_h": 720,
+   "lg_w": 900,
+   "lg_h": 1200
+  },
+  {
+   "id": "w20",
+   "src": "backups/euratcha_20261214/live/gallery/20.jpg",
+   "caption": "건물 정면",
+   "items": [
+    "스카시·갈바·레이저"
+   ],
+   "w": 900,
+   "h": 1200,
+   "date": "2026-07",
+   "featured": false,
+   "store": "anmok 안목",
+   "slug": "anmok",
+   "industry": "카페·베이커리",
+   "summary": "기존 갈바 후레임을 그대로 재사용하고, 발봉 스카시 문자를 새로 제작해 붙였습니다.",
+   "thumb_w": 540,
+   "thumb_h": 720,
+   "lg_w": 900,
+   "lg_h": 1200
+  },
+  {
+   "id": "w19",
+   "src": "backups/euratcha_20261214/live/gallery/19.jpg",
+   "caption": "측면 사인",
+   "items": [
+    "스카시·갈바·레이저"
+   ],
+   "w": 1200,
+   "h": 900,
+   "date": "2026-07",
+   "featured": false,
+   "store": "anmok 안목",
+   "slug": "anmok",
+   "industry": "카페·베이커리",
+   "summary": "기존 갈바 후레임을 그대로 재사용하고, 발봉 스카시 문자를 새로 제작해 붙였습니다.",
+   "thumb_w": 720,
+   "thumb_h": 540,
+   "lg_w": 1200,
+   "lg_h": 900
+  },
+  {
+   "id": "w18",
+   "src": "backups/euratcha_20261214/live/gallery/18.jpg",
+   "caption": "후레임과 문자",
+   "items": [
+    "스카시·갈바·레이저"
+   ],
+   "w": 1200,
+   "h": 900,
+   "date": "2026-07",
+   "featured": false,
+   "store": "anmok 안목",
+   "slug": "anmok",
+   "industry": "카페·베이커리",
+   "summary": "기존 갈바 후레임을 그대로 재사용하고, 발봉 스카시 문자를 새로 제작해 붙였습니다.",
+   "thumb_w": 720,
+   "thumb_h": 540,
+   "lg_w": 1200,
+   "lg_h": 900
+  },
+  {
+   "id": "w17",
+   "src": "backups/euratcha_20261214/live/gallery/17.jpg",
+   "caption": "건물 외부 전경",
+   "items": [
+    "스카시·갈바·레이저"
+   ],
+   "w": 1200,
+   "h": 676,
+   "date": "2026-07",
+   "featured": false,
+   "store": "anmok 안목",
+   "slug": "anmok",
+   "industry": "카페·베이커리",
+   "summary": "기존 갈바 후레임을 그대로 재사용하고, 발봉 스카시 문자를 새로 제작해 붙였습니다.",
+   "thumb_w": 720,
+   "thumb_h": 406,
+   "lg_w": 1200,
+   "lg_h": 676
+  },
+  {
+   "id": "w16",
+   "src": "backups/euratcha_20261214/live/gallery/16.jpg",
+   "caption": "실내 벽면 사인",
+   "items": [
+    "스카시·갈바·레이저",
+    "실내사인"
+   ],
+   "w": 1200,
+   "h": 676,
+   "date": "2026-07",
+   "featured": false,
+   "store": "프레드커피 판교점",
+   "slug": "fredcoffee",
+   "industry": "카페·베이커리",
+   "summary": "외부 전면에 일체형 채널간판을 올리고, 카운터·벽면·출입문 안쪽 사인까지 매장 톤에 맞춰 정리했습니다.",
+   "thumb_w": 720,
+   "thumb_h": 406,
+   "lg_w": 1200,
+   "lg_h": 676
+  },
+  {
+   "id": "w15",
+   "src": "backups/euratcha_20261214/live/gallery/15.jpg",
+   "caption": "출입문 유리 사인",
+   "items": [
+    "LED채널간판"
+   ],
+   "w": 1200,
+   "h": 676,
+   "date": "2026-07",
+   "featured": false,
+   "store": "프레드커피 판교점",
+   "slug": "fredcoffee",
+   "industry": "카페·베이커리",
+   "summary": "외부 전면에 일체형 채널간판을 올리고, 카운터·벽면·출입문 안쪽 사인까지 매장 톤에 맞춰 정리했습니다.",
+   "thumb_w": 720,
+   "thumb_h": 406,
+   "lg_w": 1200,
+   "lg_h": 676
+  },
+  {
+   "id": "w14",
+   "src": "backups/euratcha_20261214/live/gallery/14.jpg",
+   "caption": "카운터",
+   "items": [
+    "LED채널간판"
+   ],
+   "w": 1200,
+   "h": 676,
+   "date": "2026-07",
+   "featured": false,
+   "store": "프레드커피 판교점",
+   "slug": "fredcoffee",
+   "industry": "카페·베이커리",
+   "summary": "외부 전면에 일체형 채널간판을 올리고, 카운터·벽면·출입문 안쪽 사인까지 매장 톤에 맞춰 정리했습니다.",
+   "thumb_w": 720,
+   "thumb_h": 406,
+   "lg_w": 1200,
+   "lg_h": 676
+  },
+  {
+   "id": "w13",
+   "src": "backups/euratcha_20261214/live/gallery/13.jpg",
+   "caption": "카운터 심볼 사인",
+   "items": [
+    "LED채널간판",
+    "실내사인"
+   ],
+   "w": 1200,
+   "h": 676,
+   "date": "2026-07",
+   "featured": false,
+   "store": "프레드커피 판교점",
+   "slug": "fredcoffee",
+   "industry": "카페·베이커리",
+   "summary": "외부 전면에 일체형 채널간판을 올리고, 카운터·벽면·출입문 안쪽 사인까지 매장 톤에 맞춰 정리했습니다.",
+   "thumb_w": 720,
+   "thumb_h": 406,
+   "lg_w": 1200,
+   "lg_h": 676
+  },
+  {
+   "id": "w12",
+   "src": "backups/euratcha_20261214/live/gallery/12.jpg",
+   "caption": "실내 로고 사인",
+   "items": [
+    "LED채널간판"
+   ],
+   "w": 1200,
+   "h": 676,
+   "date": "2026-07",
+   "featured": true,
+   "store": "프레드커피 판교점",
+   "slug": "fredcoffee",
+   "industry": "카페·베이커리",
+   "summary": "외부 전면에 일체형 채널간판을 올리고, 카운터·벽면·출입문 안쪽 사인까지 매장 톤에 맞춰 정리했습니다.",
+   "thumb_w": 720,
+   "thumb_h": 406,
+   "lg_w": 1200,
+   "lg_h": 676
+  },
+  {
+   "id": "w11",
+   "src": "backups/euratcha_20261214/live/gallery/11.jpg",
+   "caption": "돌출 사인",
+   "items": [
+    "LED채널간판"
+   ],
+   "w": 676,
+   "h": 1200,
+   "date": "2026-07",
+   "featured": false,
+   "store": "프레드커피 판교점",
+   "slug": "fredcoffee",
+   "industry": "카페·베이커리",
+   "summary": "외부 전면에 일체형 채널간판을 올리고, 카운터·벽면·출입문 안쪽 사인까지 매장 톤에 맞춰 정리했습니다.",
+   "thumb_w": 406,
+   "thumb_h": 720,
+   "lg_w": 676,
+   "lg_h": 1200
+  },
+  {
+   "id": "w10",
+   "src": "backups/euratcha_20261214/live/gallery/10.jpg",
+   "caption": "야간 점등",
+   "items": [
+    "LED채널간판"
+   ],
+   "w": 1200,
+   "h": 676,
+   "date": "2026-07",
+   "featured": false,
+   "store": "프레드커피 판교점",
+   "slug": "fredcoffee",
+   "industry": "카페·베이커리",
+   "summary": "외부 전면에 일체형 채널간판을 올리고, 카운터·벽면·출입문 안쪽 사인까지 매장 톤에 맞춰 정리했습니다.",
+   "thumb_w": 720,
+   "thumb_h": 406,
+   "lg_w": 1200,
+   "lg_h": 676
+  },
+  {
+   "id": "w9",
+   "src": "backups/euratcha_20261214/live/gallery/9.jpg",
+   "caption": "외부 전면",
+   "items": [
+    "LED채널간판"
+   ],
+   "w": 1200,
+   "h": 676,
+   "date": "2026-07",
+   "featured": false,
+   "store": "프레드커피 판교점",
+   "slug": "fredcoffee",
+   "industry": "카페·베이커리",
+   "summary": "외부 전면에 일체형 채널간판을 올리고, 카운터·벽면·출입문 안쪽 사인까지 매장 톤에 맞춰 정리했습니다.",
+   "thumb_w": 720,
+   "thumb_h": 406,
+   "lg_w": 1200,
+   "lg_h": 676
+  },
+  {
+   "id": "w8",
+   "src": "backups/euratcha_20261214/live/gallery/8.jpg",
+   "caption": "외부 전면 · 야간",
+   "items": [
+    "LED채널간판"
+   ],
+   "w": 1200,
+   "h": 676,
+   "date": "2026-07",
+   "featured": false,
+   "store": "프레드커피 판교점",
+   "slug": "fredcoffee",
+   "industry": "카페·베이커리",
+   "summary": "외부 전면에 일체형 채널간판을 올리고, 카운터·벽면·출입문 안쪽 사인까지 매장 톤에 맞춰 정리했습니다.",
+   "thumb_w": 720,
+   "thumb_h": 406,
+   "lg_w": 1200,
+   "lg_h": 676
+  },
+  {
+   "id": "w7",
+   "src": "backups/euratcha_20261214/live/gallery/7.jpg",
+   "caption": "실내 — Hey, Fred! 사인",
+   "items": [
+    "LED채널간판"
+   ],
+   "w": 1200,
+   "h": 676,
+   "date": "2026-07",
+   "featured": false,
+   "store": "프레드커피 판교점",
+   "slug": "fredcoffee",
+   "industry": "카페·베이커리",
+   "summary": "외부 전면에 일체형 채널간판을 올리고, 카운터·벽면·출입문 안쪽 사인까지 매장 톤에 맞춰 정리했습니다.",
+   "thumb_w": 720,
+   "thumb_h": 406,
+   "lg_w": 1200,
+   "lg_h": 676
+  },
+  {
+   "id": "w5",
+   "src": "backups/euratcha_20261214/live/gallery/5.jpg",
+   "caption": "실내 벽면 사인",
+   "items": [
+    "LED채널간판"
+   ],
+   "w": 1411,
+   "h": 1058,
+   "date": "2026-07",
+   "featured": false,
+   "store": "자은카페",
+   "slug": "jaeun",
+   "industry": "카페·베이커리",
+   "summary": "매장 전면 채널간판과 내부 벽면·카운터 사인을 한 톤으로 맞춘 현장입니다.",
+   "thumb_w": 720,
+   "thumb_h": 540,
+   "lg_w": 1411,
+   "lg_h": 1058
+  },
+  {
+   "id": "w4",
+   "src": "backups/euratcha_20261214/live/gallery/4.jpg",
+   "caption": "카운터 사인",
+   "items": [
+    "LED채널간판"
+   ],
+   "w": 2560,
+   "h": 1441,
+   "date": "2026-07",
+   "featured": true,
+   "store": "자은카페",
+   "slug": "jaeun",
+   "industry": "카페·베이커리",
+   "summary": "매장 전면 채널간판과 내부 벽면·카운터 사인을 한 톤으로 맞춘 현장입니다.",
+   "thumb_w": 720,
+   "thumb_h": 405,
+   "lg_w": 1600,
+   "lg_h": 901
+  },
+  {
+   "id": "w3",
+   "src": "backups/euratcha_20261214/live/gallery/3.jpg",
+   "caption": "매장 외부 전경",
+   "items": [
+    "LED채널간판"
+   ],
+   "w": 1382,
+   "h": 1037,
+   "date": "2026-07",
+   "featured": true,
+   "store": "자은카페",
+   "slug": "jaeun",
+   "industry": "카페·베이커리",
+   "summary": "매장 전면 채널간판과 내부 벽면·카운터 사인을 한 톤으로 맞춘 현장입니다.",
+   "thumb_w": 720,
+   "thumb_h": 540,
+   "lg_w": 1382,
+   "lg_h": 1037
+  }
+ ]
+}

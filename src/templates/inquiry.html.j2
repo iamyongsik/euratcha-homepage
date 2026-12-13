@@ -1,0 +1,98 @@
+{% extends "base.html.j2" %}
+{% block content %}
+<section class="page-head">
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="위치"><a href="{{ url('') }}">홈</a><span>/</span><span>견적문의</span></nav>
+    <h1>견적문의</h1>
+    <p>현장 사진과 연락처를 남겨주시면 확인 후 연락드립니다. 필요한 경우 방문 실측 후 견적을 드립니다.</p>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="wrap inquiry-layout">
+    <form class="form-card" id="inquiry-form" method="post" enctype="multipart/form-data" action="{{ inquiry_action }}" novalidate>
+      {% for k, v in inquiry_hidden.items() %}
+      <input type="hidden" name="{{ k }}" value="{{ v }}">
+      {% endfor %}
+      <div class="form-msg" id="form-msg" role="status"></div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="f-name">이름 / 상호 <span class="req">필수</span></label>
+          <input type="text" id="f-name" name="이름·상호" required maxlength="60" placeholder="예) 김용식 / 정해장 순대국">
+        </div>
+        <div class="field">
+          <label for="f-tel">연락처 <span class="req">필수</span></label>
+          <input type="tel" id="f-tel" name="연락처" required maxlength="30" inputmode="tel" placeholder="010-0000-0000">
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="f-area">시공 지역</label>
+          <input type="text" id="f-area" name="시공지역" maxlength="60" placeholder="예) 인천 서구, 부평">
+        </div>
+        <div class="field">
+          <label for="f-title">작업명 · 견적 제목</label>
+          <input type="text" id="f-title" name="작업명" maxlength="80" placeholder="예) 카페 전면 채널간판 교체">
+        </div>
+      </div>
+
+      <div class="field radio-row">
+        <label>문의 분야</label>
+        <div class="opts" id="f-field-opts">
+          {% for opt in ['간판·채널간판', '유리썬팅·시트', '현수막·출력', '로고·그래픽 디자인', '기타'] %}
+          <label><input type="radio" name="문의분야" value="{{ opt }}" {% if loop.first %}checked{% endif %}><span>{{ opt }}</span></label>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="f-body">원하는 작업 내용 <span class="req">필수</span></label>
+        <textarea id="f-body" name="문의내용" required maxlength="2000"
+          placeholder="매장 위치와 지금 간판 상태, 원하시는 분위기를 적어 주세요. 사진이 있으면 아래에 올려 주시면 더 정확합니다."></textarea>
+        <span class="hint">글이 길지 않아도 됩니다. 지금 쓰고 있는 간판 이야기만 적어 주셔도 충분합니다.</span>
+      </div>
+
+      <div class="field">
+        <label for="f-files">사진 첨부 <span class="hint">최대 5장</span></label>
+        <label class="upload" for="f-files">
+          <input type="file" id="f-files" name="첨부사진" accept="image/*" multiple>
+          <strong>사진 선택 / 촬영</strong>
+          <span>매장 전면, 지금 간판, 참고하고 싶은 사진</span>
+        </label>
+        <div class="preview-list" id="preview-list"></div>
+      </div>
+
+      <div class="field">
+        <label class="consent">
+          <input type="checkbox" id="f-consent" required>
+          <span>보내주신 내용과 사진은 견적 상담 목적으로만 사용합니다. 상담이 끝난 뒤에는 요청하시면 삭제합니다. (개인정보 수집·이용 동의)</span>
+        </label>
+      </div>
+
+      <button class="btn block" type="submit" id="submit-btn">견적 문의 보내기</button>
+      <p class="tiny muted mt-s">보내기가 안 되면 <a href="tel:{{ site.tel|replace('-','') }}">{{ site.tel }}</a> 로 전화 주시거나
+        <a href="sms:{{ site.mobile|replace('-','') }}">{{ site.mobile }}</a> 로 사진을 보내주세요.</p>
+    </form>
+
+    <aside class="contact-card">
+      <h3>전화가 더 빠릅니다</h3>
+      <a class="big-tel" href="tel:{{ site.tel|replace('-','') }}">{{ site.tel }}</a>
+      <div class="rows">
+        <span>휴대전화 <b><a href="tel:{{ site.mobile|replace('-','') }}">{{ site.mobile }}</a></b></span>
+        <span>문자·카톡 사진 <b><a href="sms:{{ site.mobile|replace('-','') }}">{{ site.mobile }}</a></b></span>
+        <span>상담 지역 <b>{{ site.area }}</b></span>
+        <span>방문 상담 <b>전화로 시간을 맞춰 둡니다</b></span>
+      </div>
+      <hr>
+      <p class="tiny muted">사진 한 장이면 대부분의 상담이 가능합니다. 지금 간판이 잘 안 보이게 찍혀도 괜찮습니다.</p>
+      <a class="link-arrow" href="{{ url('works/') }}">시공사례 먼저 보기 →</a>
+    </aside>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ asset('js/inquiry.js') }}" defer></script>
+{% endblock %}

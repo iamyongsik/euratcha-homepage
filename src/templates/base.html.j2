@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }}</title>
+{% if description %}<meta name="description" content="{{ description }}">{% endif %}
+{% if preview %}<meta name="robots" content="noindex, nofollow">{% else %}<meta name="robots" content="index, follow">{% endif %}
+<link rel="canonical" href="{{ site_url }}/{{ page_path|default('') }}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ site.name }}">
+<meta property="og:title" content="{{ title }}">
+<meta property="og:description" content="{{ description }}">
+<meta property="og:url" content="{{ site_url }}/{{ page_path|default('') }}">
+{% if og_image %}<meta property="og:image" content="{{ og_image }}">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">{% endif %}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ title }}">
+<meta name="twitter:description" content="{{ description }}">
+{% if og_image %}<meta name="twitter:image" content="{{ og_image }}">{% endif %}
+<meta name="theme-color" content="#0c0d0f">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="{{ url('favicon.svg') }}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ asset('img/logo.png') }}">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+{% block preload %}{% endblock %}
+<link rel="stylesheet" href="{{ asset('css/main.css') }}">
+{% block head %}{% endblock %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "{{ site.name }}",
+  "alternateName": "으랏차 간판·광고",
+  "description": "인천 간판·광고 전문. 디자인 간판, 채널간판, 썬팅, 현수막, 네온사인을 기획부터 제작·시공까지 직접 합니다.",
+  "url": "{{ site_url }}/",
+  "image": "{{ og_image }}",
+  "telephone": "{{ site.tel }}",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "백범로 630번길 16 가좌G타워 301~2호",
+    "addressLocality": "인천광역시 서구",
+    "addressCountry": "KR"
+  },
+  "areaServed": "인천광역시 및 수도권",
+  "sameAs": ["{{ site.blog }}"]
+}
+</script>
+</head>
+<body class="{{ page }}-page">
+<a class="skip" href="#main">본문 바로가기</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="{{ url('') }}" aria-label="{{ site.name }} 홈">
+      <img src="{{ asset('img/logo.png') }}" alt="{{ site.name }} 으랏차" width="480" height="176">
+      <span class="logo-sub">Design<br>Sign &amp; Pop</span>
+    </a>
+    <nav class="main-nav" aria-label="주요 메뉴">
+      {% for label, href in nav %}
+      <a href="{{ url(href) }}" {% if href.split('/')[0] == page or (page == 'home' and href == '') %}aria-current="page"{% endif %}>{{ label }}</a>
+      {% endfor %}
+    </nav>
+    <div class="header-actions">
+      <a class="header-tel" href="tel:{{ site.tel|replace('-','') }}"><span>대표</span>{{ site.tel }}</a>
+      <a class="btn sm" href="{{ url('inquiry/') }}">무료 견적문의</a>
+      <button class="menu-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobile-menu"><i></i></button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobile-menu">
+  {% for label, href in nav %}
+  <a href="{{ url(href) }}">{{ label }}</a>
+  {% endfor %}
+  <div class="mm-foot">
+    <a class="btn block" href="tel:{{ site.tel|replace('-','') }}">전화 {{ site.tel }}</a>
+    <a class="btn ghost block" href="sms:{{ site.mobile|replace('-','') }}">문자로 사진 보내기</a>
+  </div>
+</div>
+
+<main id="main">
+{% block content %}{% endblock %}
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-logo">
+        <img src="{{ asset('img/logo.png') }}" alt="{{ site.name }}" width="480" height="176">
+        <p>인천 간판·광고 전문. 디자인 간판, 채널간판, 썬팅, 현수막, 네온사인을<br>
+        기획부터 디자인·제작·시공까지 직접 합니다.</p>
+      </div>
+      <div class="footer-col">
+        <h4>바로가기</h4>
+        {% for label, href in nav %}<a href="{{ url(href) }}">{{ label }}</a>{% endfor %}
+      </div>
+      <div class="footer-col">
+        <h4>연락처</h4>
+        <a href="tel:{{ site.tel|replace('-','') }}">T. {{ site.tel }}</a>
+        <a href="tel:{{ site.mobile|replace('-','') }}">M. {{ site.mobile }}</a>
+        <a href="sms:{{ site.mobile|replace('-','') }}">문자로 사진 보내기</a>
+        <a href="{{ site.blog }}" target="_blank" rel="noopener">네이버 블로그</a>
+      </div>
+    </div>
+    <div class="footer-info">
+      <span><b>상호</b> {{ site.name }}</span>
+      <span><b>대표</b> {{ site.ceo }}</span>
+      <span><b>사업자등록번호</b> {{ site.biz_no }}</span>
+      <span><b>주소</b> {{ site.addr }}</span>
+      <span><b>T</b> {{ site.tel }}</span>
+      <span><b>F</b> {{ site.fax }}</span>
+    </div>
+    <div class="footer-bottom">
+      <span>© {{ today[:4] }} {{ site.name_en }}. ALL RIGHTS RESERVED.</span>
+      <span><a href="{{ url('admin/') }}" rel="nofollow">관리자</a></span>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-bar">
+  <a href="tel:{{ site.tel|replace('-','') }}">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+    전화 상담
+  </a>
+  <a class="primary" href="{{ url('inquiry/') }}">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v12H5.2L4 18V4Z"/></svg>
+    빠른 견적
+  </a>
+</div>
+
+<script src="{{ asset('js/main.js') }}" defer></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,213 @@
+{% extends "base.html.j2" %}
+{% block preload %}
+<link rel="preload" as="image" href="{{ asset('img/hero-1.webp') }}" type="image/webp" fetchpriority="high">
+{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="hero-media" aria-hidden="true">
+    <div class="hero-slide is-active" style="background-image:url('{{ asset('img/hero-1.jpg') }}')"></div>
+    <div class="hero-slide" style="background-image:url('{{ asset('img/hero-2.jpg') }}')"></div>
+    <div class="hero-slide" style="background-image:url('{{ asset('img/hero-3.jpg') }}')"></div>
+  </div>
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <span class="eyebrow">Design · Sign · Pop</span>
+      <h1>간판 하나로,<br>매장의 첫인상이 <em>달라집니다</em></h1>
+      <p class="hero-sub">기획부터 디자인·제작·시공까지. 인천·수도권 매장 간판을 직접 시공합니다.
+        현장 사진 한 장이면 상담이 시작됩니다.</p>
+      <div class="hero-cta">
+        <a class="btn" href="{{ url('inquiry/') }}">무료 견적 문의</a>
+        <a class="btn ghost hero-tel" href="tel:{{ site.tel|replace('-','') }}">{{ site.tel }}</a>
+      </div>
+      <div class="hero-strip">
+        <div><strong>{{ site.addr_short }}</strong><span>사무실 · 작업실</span></div>
+        <div><strong>인천 · 수도권 현장 대응</strong><span>방문 실측 후 견적</span></div>
+        <div><strong>기획 · 디자인 · 제작 · 시공</strong><span>한 곳에서</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll" aria-hidden="true">Scroll</div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    {% for _ in range(2) %}
+      {% for it in taxo['items'] %}<span><b>{{ it }}</b></span><span>·</span>{% endfor %}
+      <span><b>인천 · 수도권</b></span><span>·</span>
+    {% endfor %}
+  </div>
+</div>
+
+<section class="stats">
+  <div class="wrap">
+    <div class="stats-grid">
+      <div class="stat"><b>{{ stats.projects }}<i>곳</i></b><span>공개한 시공 현장</span></div>
+      <div class="stat"><b>{{ stats.photos }}<i>컷</i></b><span>현장 사진</span></div>
+      <div class="stat"><b>{{ taxo['items']|length }}<i>가지</i></b><span>시공 항목</span></div>
+      <div class="stat"><b>{{ stats.industries }}<i>개 업종</i></b><span>시공 경험</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="recent">
+  <div class="wrap">
+    <div class="section-head row">
+      <div>
+        <span class="eyebrow">Portfolio</span>
+        <h2 class="reveal">직접 시공한 현장입니다</h2>
+        <p class="reveal">매장마다 다른 조건에 맞춰 만들었습니다. 사진을 누르면 크게 볼 수 있습니다.</p>
+      </div>
+      <a class="link-arrow reveal" href="{{ url('works/') }}">사진 {{ stats.photos }}컷 전체 보기 →</a>
+    </div>
+    <div class="gallery-grid">
+      {% for c in home_cards %}
+      <a class="card reveal" href="{{ c.href }}" data-photo="{{ c.id }}">
+        <picture>
+          <source type="image/webp" srcset="{{ c.t_webp }}">
+          <img src="{{ c.t_jpg }}" width="{{ c.thumb_w }}" height="{{ c.thumb_h }}"
+               alt="{{ c.alt }}" loading="{{ 'eager' if loop.index <= 3 else 'lazy' }}" decoding="async">
+        </picture>
+        <span class="view">VIEW +</span>
+        <span class="card-body">
+          <span class="store">{{ c.store }}</span>
+          <span class="meta">{{ c.industry }}<span class="dot"></span>{{ c.caption }}</span>
+        </span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section alt line" id="items">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">What we do</span>
+      <h2 class="reveal">시공 항목</h2>
+      <p class="reveal">작은 표찰부터 대형 채널간판까지. 필요한 것만 골라 맡기셔도 됩니다.</p>
+    </div>
+    <div class="item-grid">
+      {% for it in item_cards %}
+      <a class="item-card reveal" href="{{ url('works/') }}?item={{ it.name|urlencode }}">
+        <picture>
+          <source type="image/webp" srcset="{{ it.photo.t_webp }}">
+          <img src="{{ it.photo.t_jpg }}" alt="{{ it.name }} 시공 사진" loading="lazy" decoding="async">
+        </picture>
+        <h3>{{ it.name }}</h3>
+        <p>{{ it.desc }}</p>
+        <span class="go">사례 {{ it.count }}컷 보기 →</span>
+      </a>
+      {% endfor %}
+      <a class="item-card reveal" href="{{ url('inquiry/') }}">
+        <picture>
+          <source type="image/webp" srcset="{{ asset('img/hero-2.webp') }}">
+          <img src="{{ asset('img/hero-2.jpg') }}" alt="간판 교체 상담" loading="lazy" decoding="async">
+        </picture>
+        <h3>간판 교체 · 보수</h3>
+        <p>낡은 간판을 그대로 살릴지, 새로 할지부터 상담합니다.</p>
+        <span class="go">상담 신청 →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="industries">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">By industry</span>
+      <h2 class="reveal">업종별 시공</h2>
+      <p class="reveal">업종마다 손님이 보는 자리와 시간이 다릅니다. 그 자리에 맞춰 제안합니다.</p>
+    </div>
+    <div class="industry-list">
+      {% for ind in industries %}
+      <div class="industry-row reveal">
+        <h3>{{ ind.name }}</h3>
+        <p>{{ ind.photos }}컷 · 현장 {{ ind.count }}곳</p>
+        <a class="link-arrow" href="{{ url('works/') }}?industry={{ ind.name|urlencode }}">사례 보기 →</a>
+      </div>
+      {% endfor %}
+      <div class="industry-row reveal">
+        <h3>병원 · 뷰티 · 판매 · 사무실</h3>
+        <p>업종에 맞는 간판·사인 상담 가능</p>
+        <a class="link-arrow" href="{{ url('inquiry/') }}">견적 문의 →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt line" id="process">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Process</span>
+      <h2 class="reveal">진행 과정</h2>
+      <p class="reveal">어디까지 진행됐는지 늘 알 수 있게, 단계마다 확인하고 넘어갑니다.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><span class="num">01</span><h3>상담 · 현장 실측</h3>
+        <p>연락 주시면 매장 상황과 원하시는 방향을 먼저 듣습니다. 필요한 경우 현장에 나가 실측합니다.</p></div>
+      <div class="step reveal"><span class="num">02</span><h3>디자인 시안</h3>
+        <p>실측한 치수와 매장 톤에 맞춰 시안을 만듭니다. 이 단계에서 조정합니다.</p></div>
+      <div class="step reveal"><span class="num">03</span><h3>제작</h3>
+        <p>확정된 시안으로 자재와 조명을 골라 제작합니다. 일정은 자재 수급에 따라 달라집니다.</p></div>
+      <div class="step reveal"><span class="num">04</span><h3>시공 · 마감 확인</h3>
+        <p>영업에 지장이 없도록 시간을 맞춰 시공하고, 점등과 마감을 함께 확인합니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section line">
+  <div class="wrap about-split">
+    <div class="about-text">
+      <span class="eyebrow">About</span>
+      <h2 class="reveal">{{ site.name }}는 인천 서구에서<br>간판과 광고물을 만듭니다</h2>
+      <p class="reveal">매장의 성격과 상권을 먼저 보고, 어떤 방법이 맞는지 제안합니다.</p>
+      <p class="reveal">작은 표찰부터 대형 채널간판까지 한 번에 맡기실 수 있고, 디자인·제작·시공을 나누지 않고 직접 진행합니다.</p>
+      <p class="reveal">사진은 모두 으랏차가 시공한 현장입니다.</p>
+      <div class="mt-s"><a class="link-arrow" href="{{ url('about/') }}">회사소개 · 오시는 길 →</a></div>
+    </div>
+    <figure class="about-media reveal">
+      <picture>
+        <source type="image/webp" srcset="{{ asset('img/hero-2.webp') }}">
+        <img src="{{ asset('img/hero-2.jpg') }}" alt="세계맥주 펍 내부 대형 라이트박스 시공 사진"
+             width="1920" height="1080" loading="lazy" decoding="async">
+      </picture>
+      <figcaption>세계맥주 펍 · 내부 대형 라이트박스</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section alt line">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">FAQ</span>
+      <h2 class="reveal">자주 묻는 것</h2>
+    </div>
+    <div class="faq">
+      <details><summary>견적은 어떻게 받나요?</summary>
+        <div class="a">현장 사진과 연락처를 남겨주시면 확인 후 연락드리고, 필요한 경우 방문 실측 후 견적을 드립니다.</div></details>
+      <details><summary>비용은 어느 정도인가요?</summary>
+        <div class="a">간판 종류·크기·자재·조명·설치 조건에 따라 달라집니다. 같은 매장이라도 층고와 전기 조건에 따라 달라지므로 실측 후 정확히 안내드립니다.</div></details>
+      <details><summary>기간은 얼마나 걸리나요?</summary>
+        <div class="a">디자인 확정과 자재 수급에 따라 달라집니다. 일정이 급하시면 문의하실 때 말씀해 주세요.</div></details>
+      <details><summary>디자인 수정이 가능한가요?</summary>
+        <div class="a">시안 단계에서 조정합니다. 매장 사진과 원하시는 분위기를 함께 알려주시면 빠릅니다.</div></details>
+      <details><summary>시공 후 문제가 생기면 어떻게 하나요?</summary>
+        <div class="a">시공한 현장은 연락 주시면 확인 후 대응합니다. 점등이 안 되거나 마감이 들뜬 경우 사진을 보내주시면 상태를 먼저 확인합니다.</div></details>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="wrap cta-inner">
+    <div>
+      <h2 class="reveal">새 간판, 언제 시작하시겠어요?</h2>
+      <p class="reveal">매장 사진 한 장이면 충분합니다. 상호와 업종을 몰라도 됩니다.</p>
+    </div>
+    <div class="cta-actions reveal">
+      <a class="btn" href="{{ url('inquiry/') }}">무료 견적 문의</a>
+      <a class="btn ghost" href="tel:{{ site.tel|replace('-','') }}">전화 {{ site.tel }}</a>
+      <a class="btn ghost" href="sms:{{ site.mobile|replace('-','') }}">문자로 사진 보내기</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

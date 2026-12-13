@@ -1,0 +1,60 @@
+{% extends "base.html.j2" %}
+{% block content %}
+<section class="section tight" style="padding-top:calc(var(--header-h) + 26px)">
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="위치">
+      <a href="{{ url('') }}">홈</a><span>/</span><a href="{{ url('works/') }}">시공사례</a><span>/</span>
+      <a href="{{ ph.store_href }}">{{ ph.store }}</a><span>/</span><span>{{ ph.caption }}</span>
+    </nav>
+
+    <div class="detail mt-m">
+      <figure class="detail-media" style="margin:0">
+        <picture>
+          <source type="image/webp" srcset="{{ ph.l_webp }}">
+          <img src="{{ ph.l_jpg }}" width="{{ ph.lg_w }}" height="{{ ph.lg_h }}"
+               alt="{{ ph.alt }}" loading="eager" decoding="async">
+        </picture>
+      </figure>
+      <div class="detail-body">
+        <span class="eyebrow">{{ project.industry }}</span>
+        <h2>{{ ph.store }}</h2>
+        <p class="muted">{{ ph.caption }}</p>
+        <dl class="detail-facts">
+          <div><dt>상호</dt><dd>{{ ph.store }}</dd></div>
+          <div><dt>업종</dt><dd>{{ project.industry }}</dd></div>
+          {% if project.region %}<div><dt>지역</dt><dd>{{ project.region }}</dd></div>{% endif %}
+          <div><dt>시공항목</dt><dd>{{ ph['items']|join(' · ') }}</dd></div>
+          <div><dt>이 현장 사진</dt><dd>{{ project.photos|length }}컷</dd></div>
+        </dl>
+        <div class="story-block">
+          {% for para in project.story[:2] %}<p>{{ para }}</p>{% endfor %}
+        </div>
+        <div class="detail-tags">
+          {% for t in project.tags %}<!-- --><span class="tag">{{ t }}</span>{% endfor %}
+        </div>
+        <a class="btn block" href="{{ url('inquiry/') }}?ref={{ ph.store|urlencode }}">이 시공으로 견적 문의</a>
+        <a class="link-arrow" href="{{ ph.store_href }}">현장 사진 모두 보기 →</a>
+      </div>
+    </div>
+
+    <div class="mt-l">
+      <h3 class="tiny muted" style="letter-spacing:.14em;margin-bottom:10px">이 현장의 다른 사진</h3>
+      <div class="thumb-row">
+        {% for s in siblings %}
+        <a href="{{ s.href }}" {% if s.id == ph.id %}style="border-color:var(--accent)"{% endif %} title="{{ s.caption }}">
+          <picture>
+            <source type="image/webp" srcset="{{ s.t_webp }}">
+            <img src="{{ s.t_jpg }}" alt="{{ s.alt }}" loading="lazy" decoding="async">
+          </picture>
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+
+    <nav class="pager">
+      {% if prev_ph %}<a href="{{ prev_ph.href }}"><span>이전 사진</span>{{ prev_ph.caption }}</a>{% else %}<span></span>{% endif %}
+      {% if next_ph %}<a class="next" href="{{ next_ph.href }}"><span>다음 사진</span>{{ next_ph.caption }}</a>{% endif %}
+    </nav>
+  </div>
+</section>
+{% endblock %}

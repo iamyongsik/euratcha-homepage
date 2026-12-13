@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>관리자 | (주)으랏차</title>
+<meta name="robots" content="index, follow"><link rel="canonical" href="https://euratcha.co.kr/admin/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="(주)으랏차">
+<meta property="og:title" content="관리자 | (주)으랏차">
+<meta property="og:description" content="">
+<meta property="og:url" content="https://euratcha.co.kr/admin/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="관리자 | (주)으랏차">
+<meta name="twitter:description" content="">
+<meta name="theme-color" content="#0c0d0f">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/logo.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="/assets/css/main.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "(주)으랏차",
+  "alternateName": "으랏차 간판·광고",
+  "description": "인천 간판·광고 전문. 디자인 간판, 채널간판, 썬팅, 현수막, 네온사인을 기획부터 제작·시공까지 직접 합니다.",
+  "url": "https://euratcha.co.kr/",
+  "image": "",
+  "telephone": "032-464-8984",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "백범로 630번길 16 가좌G타워 301~2호",
+    "addressLocality": "인천광역시 서구",
+    "addressCountry": "KR"
+  },
+  "areaServed": "인천광역시 및 수도권",
+  "sameAs": ["https://blog.naver.com/euratcha"]
+}
+</script>
+</head>
+<body class="admin-page">
+<a class="skip" href="#main">본문 바로가기</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="/" aria-label="(주)으랏차 홈">
+      <img src="/assets/img/logo.png" alt="(주)으랏차 으랏차" width="480" height="176">
+      <span class="logo-sub">Design<br>Sign &amp; Pop</span>
+    </a>
+    <nav class="main-nav" aria-label="주요 메뉴">
+      <a href="/works/" >시공사례</a>
+      <a href="/works/#items" >시공항목</a>
+      <a href="/works/#industries" >업종별</a>
+      <a href="/about/" >회사소개</a>
+      <a href="/inquiry/" >견적문의</a>
+    </nav>
+    <div class="header-actions">
+      <a class="header-tel" href="tel:0324648984"><span>대표</span>032-464-8984</a>
+      <a class="btn sm" href="/inquiry/">무료 견적문의</a>
+      <button class="menu-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobile-menu"><i></i></button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobile-menu">
+  <a href="/works/">시공사례</a>
+  <a href="/works/#items">시공항목</a>
+  <a href="/works/#industries">업종별</a>
+  <a href="/about/">회사소개</a>
+  <a href="/inquiry/">견적문의</a>
+  <div class="mm-foot">
+    <a class="btn block" href="tel:0324648984">전화 032-464-8984</a>
+    <a class="btn ghost block" href="sms:01085960482">문자로 사진 보내기</a>
+  </div>
+</div>
+
+<main id="main">
+<section class="page-head">
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="위치"><a href="/">홈</a><span>/</span><span>관리자</span></nav>
+    <h1>관리자 · 사진 등록</h1>
+    <p>대표님·직원용 화면입니다. 새 시공사진을 올리시면 사무실 메일로 접수되고, 확인 후 갤러리에 올라갑니다.</p>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="wrap admin-wrap" style="padding-top:0">
+    <div class="admin-tabs">
+      <button class="chip" type="button" data-tab="upload" aria-pressed="true">새 시공사진 등록</button>
+      <button class="chip" type="button" data-tab="inbox" aria-pressed="false">문의 확인</button>
+      <button class="chip" type="button" data-tab="help" aria-pressed="false">사진 올리는 방법</button>
+    </div>
+
+    <div class="admin-panel" id="panel-upload">
+      <form id="admin-upload" method="post" enctype="multipart/form-data" action="https://formsubmit.co/euratcha@naver.com">
+        <input type="hidden" name="_subject" value="[으랏차] 새 시공사진 등록 요청">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_next" value="https://euratcha.co.kr/inquiry/thanks/">
+        <div class="grid-2">
+          <div class="field">
+            <label for="a-store">상호 <span class="req">필수</span></label>
+            <input type="text" id="a-store" name="상호" required placeholder="예) 프레드커피 판교점">
+          </div>
+          <div class="field">
+            <label for="a-item">시공 항목</label>
+            <input type="text" id="a-item" name="시공항목" placeholder="예) LED채널간판, 실내사인">
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="a-industry">업종</label>
+            <input type="text" id="a-industry" name="업종" placeholder="예) 카페·베이커리">
+          </div>
+          <div class="field">
+            <label for="a-area">지역</label>
+            <input type="text" id="a-area" name="지역" placeholder="예) 인천 부평">
+          </div>
+        </div>
+        <div class="field">
+          <label for="a-desc">설명 (한두 줄)</label>
+          <textarea id="a-desc" name="설명" style="min-height:88px" placeholder="예) 전면 채널간판 교체. 야간 점등 확인 완료."></textarea>
+        </div>
+        <div class="field">
+          <label for="a-files">사진 <span class="hint">최대 10장</span></label>
+          <label class="upload" for="a-files">
+            <input type="file" id="a-files" name="첨부사진" accept="image/*" multiple>
+            <strong>사진 선택 / 촬영</strong>
+            <span>현장 사진을 여러 장 한 번에 골라도 됩니다</span>
+          </label>
+          <div class="preview-list" id="admin-preview"></div>
+        </div>
+        <button class="btn block" type="submit">등록 요청 보내기</button>
+        <p class="admin-note mt-s">보내신 사진은 사무실 메일(<b>euratcha@naver.com</b>)로 접수됩니다. 사진이 많으면 문자·카톡으로 보내셔도 됩니다.</p>
+      </form>
+    </div>
+
+    <div class="admin-panel" id="panel-inbox" hidden>
+      <h3 style="font-size:1.05rem;margin-bottom:10px">손님 문의는 어디로 오나요</h3>
+      <ul class="admin-list">
+        <li class="admin-row"><header><span class="who">견적문의 폼</span></header>
+          <span class="body">사이트의 견적문의 폼으로 접수된 내용과 사진은 <b>euratcha@naver.com</b> 메일로 옵니다. 메일 제목에 [으랏차 견적문의]가 붙습니다.</span></li>
+        <li class="admin-row"><header><span class="who">전화 · 문자</span></header>
+          <span class="body">032-464-8984 / 010-8596-0482 로 직접 오는 문의는 따로 기록하지 않습니다.</span></li>
+      </ul>
+      <p class="admin-note mt-m">※ 접수 자동 알림(문자)은 문자 발송 서비스 키를 연결하면 켤 수 있습니다. 지금은 메일로만 접수됩니다.</p>
+    </div>
+
+    <div class="admin-panel" id="panel-help" hidden>
+      <h3 style="font-size:1.05rem;margin-bottom:10px">사진이 사이트에 올라가기까지</h3>
+      <ol class="admin-list">
+        <li class="admin-row"><span class="body">1. 현장에서 사진을 찍습니다. 전면·측면·야간 점등·내부를 각각 한 장씩 찍으면 좋습니다.</span></li>
+        <li class="admin-row"><span class="body">2. 이 화면의 <b>새 시공사진 등록</b>에서 상호와 사진을 올려 보냅니다. (또는 문자·카톡으로 보내셔도 됩니다)</span></li>
+        <li class="admin-row"><span class="body">3. 사무실에서 사진을 정리해 갤러리에 올립니다. 보통 하루 안에 반영됩니다.</span></li>
+      </ol>
+      <p class="admin-note mt-m">※ 사진은 원본 그대로 보관하고, 사이트에는 보기 좋게 줄인 사본을 씁니다. 잘못 올린 사진은 말씀 주시면 내립니다.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-logo">
+        <img src="/assets/img/logo.png" alt="(주)으랏차" width="480" height="176">
+        <p>인천 간판·광고 전문. 디자인 간판, 채널간판, 썬팅, 현수막, 네온사인을<br>
+        기획부터 디자인·제작·시공까지 직접 합니다.</p>
+      </div>
+      <div class="footer-col">
+        <h4>바로가기</h4>
+<a href="/works/">시공사례</a><a href="/works/#items">시공항목</a><a href="/works/#industries">업종별</a><a href="/about/">회사소개</a><a href="/inquiry/">견적문의</a>      </div>
+      <div class="footer-col">
+        <h4>연락처</h4>
+        <a href="tel:0324648984">T. 032-464-8984</a>
+        <a href="tel:01085960482">M. 010-8596-0482</a>
+        <a href="sms:01085960482">문자로 사진 보내기</a>
+        <a href="https://blog.naver.com/euratcha" target="_blank" rel="noopener">네이버 블로그</a>
+      </div>
+    </div>
+    <div class="footer-info">
+      <span><b>상호</b> (주)으랏차</span>
+      <span><b>대표</b> 김용식</span>
+      <span><b>사업자등록번호</b> 413-81-07533</span>
+      <span><b>주소</b> 인천광역시 서구 백범로 630번길 16 가좌G타워 301~2호</span>
+      <span><b>T</b> 032-464-8984</span>
+      <span><b>F</b> 032-469-8984</span>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 EURATCHA. ALL RIGHTS RESERVED.</span>
+      <span><a href="/admin/" rel="nofollow">관리자</a></span>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-bar">
+  <a href="tel:0324648984">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+    전화 상담
+  </a>
+  <a class="primary" href="/inquiry/">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v12H5.2L4 18V4Z"/></svg>
+    빠른 견적
+  </a>
+</div>
+
+<script src="/assets/js/main.js" defer></script>
+<script src="/assets/js/admin.js" defer></script>
+</body>
+</html>
