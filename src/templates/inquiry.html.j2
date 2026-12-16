@@ -10,11 +10,9 @@
 
 <section class="section tight">
   <div class="wrap inquiry-layout">
-    <form class="form-card" id="inquiry-form" method="post" enctype="multipart/form-data" action="{{ inquiry_action }}" novalidate>
-      {% for k, v in inquiry_hidden.items() %}
-      <input type="hidden" name="{{ k }}" value="{{ v }}">
-      {% endfor %}
-      <div class="form-msg" id="form-msg" role="status"></div>
+    <form class="form-card" id="inquiry-form" method="post" action="{{ inquiry_action }}" data-tel="{{ site.tel }}" novalidate>
+      <input type="text" name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="form-msg" id="form-msg" role="status" aria-live="polite"></div>
 
       <div class="grid-2">
         <div class="field">

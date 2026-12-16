@@ -136,15 +136,22 @@
       </form>
     </div>
 
-    <div class="admin-panel" id="panel-inbox" hidden>
-      <h3 style="font-size:1.05rem;margin-bottom:10px">손님 문의는 어디로 오나요</h3>
-      <ul class="admin-list">
-        <li class="admin-row"><header><span class="who">견적문의 폼</span></header>
-          <span class="body">사이트의 견적문의 폼으로 접수된 내용과 사진은 <b>euratcha@naver.com</b> 메일로 옵니다. 메일 제목에 [으랏차 견적문의]가 붙습니다.</span></li>
-        <li class="admin-row"><header><span class="who">전화 · 문자</span></header>
-          <span class="body">032-464-8984 / 010-8596-0482 로 직접 오는 문의는 따로 기록하지 않습니다.</span></li>
-      </ul>
-      <p class="admin-note mt-m">※ 접수 자동 알림(문자)은 문자 발송 서비스 키를 연결하면 켤 수 있습니다. 지금은 메일로만 접수됩니다.</p>
+    <div class="admin-panel" id="panel-inbox" data-api="https://script.google.com/macros/s/AKfycbxCbvk-XvqxfQU8QfWE_ZFxGhQd-4lrVep39qxxRk3NKPhwHHkFCOZuuwXiJhZnB6L8vw/exec" hidden>
+      <h3 class="inbox-title">견적문의 확인</h3>
+      <p class="inbox-desc">비밀번호 4자리를 넣고 <b>문의 확인</b>을 누르시면, 홈페이지 견적문의로 접수된 최근 문의가 바로 나옵니다.</p>
+      <form class="inbox-gate" id="inbox-form" novalidate>
+        <label class="inbox-label" for="inbox-pw">관리자 비밀번호</label>
+        <input class="inbox-pw" id="inbox-pw" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="4자리 숫자">
+        <button class="btn inbox-btn" type="submit" id="inbox-btn">문의 확인</button>
+      </form>
+      <div class="form-msg" id="inbox-msg" role="status" aria-live="polite"></div>
+      <div class="inbox-meta" id="inbox-meta"></div>
+      <div class="inbox-result" id="inbox-result"></div>
+      <div class="inbox-foot" id="inbox-foot" hidden>
+        <button class="btn ghost sm" type="button" id="inbox-reload">새로고침</button>
+        <p class="admin-note">새 문의가 들어오면 <b>새로고침</b>을 누르면 됩니다. 비밀번호를 바꾸고 싶으시면 말씀해 주세요.</p>
+      </div>
+      <p class="admin-note mt-m">※ 견적문의는 홈페이지 폼으로 들어오면 대표 메일(<b>euratcha@naver.com</b>)로도 알림이 갑니다. 전화·문자 문의는 따로 기록하지 않습니다.</p>
     </div>
 
     <div class="admin-panel" id="panel-help" hidden>

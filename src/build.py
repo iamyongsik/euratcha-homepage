@@ -24,11 +24,13 @@ SITE_URL = os.environ.get("SITE_URL", "https://euratcha.co.kr").rstrip("/")
 PREVIEW = os.environ.get("PREVIEW") == "1"
 # FLAT=1 이면 링크를 'works/' 대신 'works/index.html'로 쓴다(GitHub/jsDelivr 미리보기용).
 FLAT = os.environ.get("FLAT") == "1"
-# 문의·사진등록 접수 엔드포인트.
-#  - 기본값: FormSubmit(가입 없이 메일로 접수). 첫 전송 때 euratcha@naver.com 으로
-#    확인 메일이 가고, 그 메일의 확인 링크를 누르면 이후 접수가 전달된다.
-#  - 서버(Netlify/Cloudflare Functions)를 붙일 때는 INQUIRY_ENDPOINT=/api/inquiry
-INQUIRY_ENDPOINT = os.environ.get("INQUIRY_ENDPOINT", "https://formsubmit.co/euratcha@naver.com")
+# 견적문의 접수 엔드포인트: Google Apps Script 웹앱(스프레드시트 저장 + euratcha@naver.com 알림 메일).
+#  - 서버를 따로 붙일 때는 INQUIRY_ENDPOINT=/api/inquiry
+INQUIRY_ENDPOINT = os.environ.get(
+    "INQUIRY_ENDPOINT",
+    "https://script.google.com/macros/s/AKfycbxCbvk-XvqxfQU8QfWE_ZFxGhQd-4lrVep39qxxRk3NKPhwHHkFCOZuuwXiJhZnB6L8vw/exec")
+# 관리자 화면 '새 시공사진 등록' 접수 엔드포인트: 기존 FormSubmit 그대로.
+UPLOAD_ENDPOINT = os.environ.get("UPLOAD_ENDPOINT", "https://formsubmit.co/euratcha@naver.com")
 MAIL = "euratcha@naver.com"
 
 env = Environment(loader=FileSystemLoader(TPL), autoescape=select_autoescape(["html"]),
@@ -160,12 +162,6 @@ def main():
              webp=asset(f"img/{p['id']}-l.webp"), jpg=asset(f"img/{p['id']}-l.jpg"),
              w=p["lg_w"], h=p["lg_h"])
         for p in PHOTOS], ensure_ascii=False, separators=(",", ":"))
-    inquiry_hidden = {
-        "_subject": "[으랏차 견적문의] 새 문의",
-        "_template": "table",
-        "_captcha": "false",
-        "_next": f"{SITE_URL}/inquiry/thanks/",
-    }
     upload_hidden = {
         "_subject": "[으랏차] 새 시공사진 등록 요청",
         "_template": "table",
@@ -231,13 +227,14 @@ def main():
         page="inquiry", title=f"견적문의 | {SITE['name']} 간판·간판교체 상담",
         description="현장 사진과 연락처를 남겨주시면 확인 후 연락드립니다. 인천·수도권 방문 상담.",
         og_image=absu("assets/img/og.jpg"), page_path="inquiry/",
-        inquiry_action=INQUIRY_ENDPOINT, inquiry_hidden=inquiry_hidden)))
+        inquiry_action=INQUIRY_ENDPOINT)))
     logs.append(write("inquiry/thanks/index.html", env.get_template("thanks.html.j2").render(
         page="inquiry", title=f"문의 접수 완료 | {SITE['name']}", description="",
         og_image="", page_path="inquiry/thanks/")))
     logs.append(write("admin/index.html", env.get_template("admin.html.j2").render(
         page="admin", title=f"관리자 | {SITE['name']}", description="", og_image="",
-        page_path="admin/", inquiry_action=INQUIRY_ENDPOINT, upload_hidden=upload_hidden)))
+        page_path="admin/", inquiry_api=INQUIRY_ENDPOINT, upload_action=UPLOAD_ENDPOINT,
+        upload_hidden=upload_hidden)))
     logs.append(write("404.html", env.get_template("404.html.j2").render(
         page="", title=f"페이지를 찾을 수 없습니다 | {SITE['name']}", description="",
         og_image=absu("assets/img/og.jpg"), page_path="404.html")))

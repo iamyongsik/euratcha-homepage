@@ -104,19 +104,97 @@
     });
   }
 
+  function readPhoto(file) {
+    return new Promise(function (resolve) {
+      var fr = new FileReader();
+      fr.onload = function () {
+        var s = String(fr.result || "");
+        var i = s.indexOf(",");
+        resolve({ name: file.name, type: file.type, data: i >= 0 ? s.slice(i + 1) : s });
+      };
+      fr.onerror = function () { resolve(null); };
+      fr.readAsDataURL(file);
+    });
+  }
+
+  function getSource() {
+    var params = new URLSearchParams(location.search);
+    var ref = params.get("ref");
+    if (ref) return ("ref: " + ref).slice(0, 120);
+    var r = document.referrer || "";
+    if (r) {
+      try {
+        var u = new URL(r);
+        if (u.hostname && u.hostname !== location.hostname) {
+          return (u.hostname + u.pathname).slice(0, 120);
+        }
+      } catch (err) {}
+    }
+    return "직접 방문";
+  }
+
+  var sending = false;
+
   form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (sending) return;
     var name = document.getElementById("f-name").value.trim();
     var tel = document.getElementById("f-tel").value.trim();
     var body = document.getElementById("f-body").value.trim();
     var consent = document.getElementById("f-consent").checked;
 
-    if (!name) { e.preventDefault(); say("이름 또는 상호를 적어주세요."); document.getElementById("f-name").focus(); return; }
-    if (tel.replace(/\D/g, "").length < 8) { e.preventDefault(); say("연락처를 정확히 적어주세요. 예) 010-0000-0000"); document.getElementById("f-tel").focus(); return; }
-    if (body.length < 5) { e.preventDefault(); say("원하시는 작업 내용을 조금만 더 적어주세요."); document.getElementById("f-body").focus(); return; }
-    if (!consent) { e.preventDefault(); say("개인정보 수집·이용에 동의해 주세요."); return; }
+    if (!name) { say("이름 또는 상호를 적어주세요."); document.getElementById("f-name").focus(); return; }
+    if (tel.replace(/\D/g, "").length < 8) { say("연락처를 정확히 적어주세요. 예) 010-0000-0000"); document.getElementById("f-tel").focus(); return; }
+    if (body.length < 5) { say("원하시는 작업 내용을 조금만 더 적어주세요."); document.getElementById("f-body").focus(); return; }
+    if (!consent) { say("개인정보 수집·이용에 동의해 주세요."); return; }
 
+    var checked = form.querySelector('input[name="문의분야"]:checked');
+    var payload = {
+      name: name,
+      tel: tel,
+      area: document.getElementById("f-area").value.trim(),
+      title: document.getElementById("f-title").value.trim(),
+      service: checked ? checked.value : "",
+      message: body,
+      source: getSource(),
+      website: (form.querySelector('input[name="website"]') || {}).value || "",
+      photos: []
+    };
+
+    sending = true;
     btn.disabled = true;
     btn.textContent = "보내는 중…";
-    // 전송은 브라우저가 직접 한다(파일 첨부 때문에 fetch 대신 form post).
+    msg.className = "form-msg";
+
+    Promise.all(current.map(readPhoto)).then(function (photos) {
+      payload.photos = photos.filter(Boolean);
+      return fetch(form.action, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload),
+        redirect: "follow"
+      });
+    }).then(function (res) {
+      return res.text().then(function (text) {
+        var data = null;
+        try { data = JSON.parse(text); } catch (err) {}
+        if (res.ok && data && data.ok) {
+          say("접수되었습니다. 빠르면 연락드리겠습니다.", "ok");
+          form.reset();
+          current = [];
+          if (preview) preview.innerHTML = "";
+          msg.scrollIntoView({ behavior: "smooth", block: "center" });
+        } else {
+          throw new Error((data && data.error) || "send failed");
+        }
+      });
+    }).catch(function () {
+      var telText = form.dataset.tel || "032-464-8984";
+      say("전송에 실패했습니다. 잠시 후 다시 시도해 주시거나 " + telText + " 로 전화 주세요.");
+    }).then(function () {
+      sending = false;
+      btn.disabled = false;
+      btn.textContent = "견적 문의 보내기";
+    });
   });
 })();

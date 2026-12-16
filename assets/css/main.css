@@ -651,6 +651,55 @@ body.menu-open .mobile-menu { opacity: 1; visibility: visible; transform: none; 
 .tag-new { font-size: 10px; font-weight: 800; letter-spacing: 0.1em; background: var(--accent); color: #fff; padding: 2px 7px; border-radius: 999px; }
 .admin-note { font-size: 12.5px; color: var(--muted-2); line-height: 1.8; }
 
+/* 견적문의 확인(관리자) — 대표님이 보기 쉽게 글씨를 큼직하게 */
+.hp-field { position: absolute; left: -9999px; top: 0; width: 1px; height: 1px; overflow: hidden; }
+.inbox-title { font-size: 1.45rem; letter-spacing: -0.03em; }
+.inbox-desc { font-size: 1.05rem; color: var(--muted); line-height: 1.7; margin-top: 8px; }
+.inbox-gate { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 12px; margin-top: 18px; }
+.inbox-gate .inbox-label { width: 100%; font-size: 1.05rem; font-weight: 700; color: var(--text); }
+.inbox-pw {
+  width: 190px; padding: 14px 16px; border-radius: var(--radius-sm);
+  border: 1px solid var(--line-strong); background: var(--ink-2); color: var(--text);
+  font: inherit; font-size: 1.5rem; letter-spacing: 0.25em; outline: none; text-align: center;
+}
+.inbox-pw:focus { border-color: var(--accent); background: #0e0f12; }
+.inbox-btn { min-height: 56px; padding: 0 28px; font-size: 1.15rem; }
+#panel-inbox .form-msg { font-size: 1.1rem; }
+.inbox-meta { margin-top: 18px; font-size: 1rem; color: var(--muted); }
+.inbox-result { margin-top: 10px; overflow-x: auto; }
+.inbox-table { width: 100%; border-collapse: collapse; font-size: 1.1rem; line-height: 1.6; }
+.inbox-table th {
+  text-align: left; font-size: 0.95rem; color: var(--muted-2); font-weight: 700;
+  padding: 10px 12px; border-bottom: 1px solid var(--line-strong); white-space: nowrap;
+}
+.inbox-table td { padding: 14px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.inbox-table td.in-name { font-size: 1.25rem; font-weight: 800; white-space: nowrap; }
+.inbox-table td.in-tel a {
+  font-size: 1.2rem; font-weight: 700; color: var(--accent-soft);
+  white-space: nowrap; font-variant-numeric: tabular-nums; text-decoration: underline;
+}
+.inbox-table td.in-time { color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.inbox-table td.in-body { white-space: pre-wrap; min-width: 260px; color: #e6e3dd; }
+.inbox-table .in-src { display: block; margin-top: 4px; font-size: 0.85rem; color: var(--muted-2); }
+.inbox-empty { font-size: 1.1rem; color: var(--muted); padding: 18px 0; }
+.inbox-foot { margin-top: 18px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.inbox-foot .admin-note { margin: 0; font-size: 0.95rem; }
+@media (max-width: 780px) {
+  .inbox-table thead { display: none; }
+  .inbox-table, .inbox-table tbody, .inbox-table tr, .inbox-table td { display: block; width: 100%; }
+  .inbox-table tr {
+    border: 1px solid var(--line-strong); border-radius: var(--radius-sm);
+    padding: 12px; margin-bottom: 12px; background: var(--ink-2);
+  }
+  .inbox-table td { border: 0; padding: 4px 0; display: flex; gap: 10px; }
+  .inbox-table td::before {
+    content: attr(data-label); flex: none; width: 72px; color: var(--muted-2);
+    font-size: 0.9rem; padding-top: 3px;
+  }
+  .inbox-table td.in-body { display: block; min-width: 0; }
+  .inbox-table td.in-body::before { display: block; margin-bottom: 2px; }
+}
+
 /* ------------------------------------------------------------------ 유틸 */
 .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s var(--ease), transform 0.7s var(--ease); }
 .reveal.in { opacity: 1; transform: none; }
