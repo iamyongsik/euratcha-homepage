@@ -34,15 +34,18 @@ BASE=/euratcha-homepage/ python3 src/build.py
 원본 사진·데이터는 `../backups/euratcha_20261214/live/` 에 그대로 보관되어 있습니다(읽기 전용).
 사진 파이프라인은 원본을 건드리지 않고 사본만 만듭니다.
 
-## 문의 접수 방식
+## 문의·사진 접수 방식
 
-`inquiry/` 폼과 `admin/` 사진등록 폼은 **FormSubmit**(`https://formsubmit.co/euratcha@naver.com`)으로
-전송됩니다. 계정·서버가 필요 없고, 접수 내용과 첨부 사진이 메일로 옵니다.
+`inquiry/` 견적문의 폼과 `admin/` 시공사진 등록 폼 모두 **Google Apps Script 웹앱**(같은 URL)으로 보냅니다.
+소스는 `src/apps-script/Code.gs` · `src/apps-script/appsscript.json` 에 보관합니다(FormSubmit은 쓰지 않습니다).
 
-- **처음 한 번**: 첫 전송 때 `euratcha@naver.com` 으로 확인 메일이 갑니다. 그 메일의 확인 링크를 눌러야
-  이후 접수가 전달됩니다. (확인 전에는 접수가 보관되지 않습니다)
-- 다른 방식으로 바꾸려면: `INQUIRY_ENDPOINT=/api/inquiry python3 src/build.py` 처럼 엔드포인트를 바꿀 수 있습니다.
-- 스팸: 폼에 허니팟/필수값 확인이 들어 있습니다. 접수가 늘면 FormSubmit 쪽 캡차(`_captcha=true`)를 켜면 됩니다.
+- **견적문의**(`doPost`, kind 없음): 시트 `으랏차 견적문의`의 `문의` 탭에 한 줄 저장 + `euratcha@naver.com` 알림 메일.
+- **시공사진 등록**(`doPost`, `kind=photo`): `start`(접수 폴더 만들기) → `upload`(사진 1장씩, 사진별 설명 포함) → `finish`.
+  사진은 구글 드라이브 `으랏차_시공사진_접수` 아래 `날짜-시각_상호` 폴더에 저장되고,
+  시트 `시공사진접수` 탭(사진 파일 링크·사진 목록 JSON 포함)과 폴더 안 `_접수정보.json`에 기록됩니다. 메일은 보내지 않습니다.
+- **관리자 문의 확인**(`doGet?pw=...`): `Code.gs`의 `ADMIN_PW`와 같은 비밀번호일 때 최근 문의 100건을 JSON(또는 JSONP)으로 반환.
+- 다른 엔드포인트로 바꾸려면: `INQUIRY_ENDPOINT=... python3 src/build.py`.
+- 스팸: 폼에 허니팟/필수값 확인이 들어 있습니다.
 
 ## 호스팅 · 도메인
 

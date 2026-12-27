@@ -29,8 +29,7 @@ FLAT = os.environ.get("FLAT") == "1"
 INQUIRY_ENDPOINT = os.environ.get(
     "INQUIRY_ENDPOINT",
     "https://script.google.com/macros/s/AKfycbxCbvk-XvqxfQU8QfWE_ZFxGhQd-4lrVep39qxxRk3NKPhwHHkFCOZuuwXiJhZnB6L8vw/exec")
-# 관리자 화면 '새 시공사진 등록' 접수 엔드포인트: 기존 FormSubmit 그대로.
-UPLOAD_ENDPOINT = os.environ.get("UPLOAD_ENDPOINT", "https://formsubmit.co/euratcha@naver.com")
+# 관리자 화면 '새 시공사진 등록'도 같은 Apps Script 웹앱(kind=photo)으로 사진을 드라이브·시트에 저장한다(메일 발송 없음).
 MAIL = "euratcha@naver.com"
 
 env = Environment(loader=FileSystemLoader(TPL), autoescape=select_autoescape(["html"]),
@@ -164,13 +163,6 @@ def main():
              webp=asset(f"img/{p['id']}-l.webp"), jpg=asset(f"img/{p['id']}-l.jpg"),
              w=p["lg_w"], h=p["lg_h"])
         for p in PHOTOS], ensure_ascii=False, separators=(",", ":"))
-    upload_hidden = {
-        "_subject": "[으랏차] 새 시공사진 등록 요청",
-        "_template": "table",
-        "_captcha": "false",
-        "_next": f"{SITE_URL}/inquiry/thanks/",
-    }
-
     # ---- 홈
     featured = [p for p in PHOTOS if p.get("featured")][:6]
     rest = [p for p in PHOTOS if p not in featured][:6]
@@ -235,8 +227,7 @@ def main():
         og_image="", page_path="inquiry/thanks/")))
     logs.append(write("admin/index.html", env.get_template("admin.html.j2").render(
         page="admin", title=f"관리자 | {SITE['name']}", description="", og_image="",
-        page_path="admin/", inquiry_api=INQUIRY_ENDPOINT, upload_action=UPLOAD_ENDPOINT,
-        upload_hidden=upload_hidden)))
+        page_path="admin/", inquiry_api=INQUIRY_ENDPOINT)))
     logs.append(write("404.html", env.get_template("404.html.j2").render(
         page="", title=f"페이지를 찾을 수 없습니다 | {SITE['name']}", description="",
         og_image=absu("assets/img/og.jpg"), page_path="404.html")))

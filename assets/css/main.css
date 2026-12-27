@@ -723,6 +723,35 @@ body.menu-open .mobile-menu { opacity: 1; visibility: visible; transform: none; 
   .inbox-table td.in-body::before { display: block; margin-bottom: 2px; }
 }
 
+/* 시공사진 등록(관리자) — 사진별 설명 입력 */
+#panel-upload .form-msg { font-size: 1.1rem; }
+.form-msg.info { background: rgba(255, 255, 255, 0.06); border: 1px solid var(--line-strong); color: var(--text); }
+.photo-caps { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; margin-top: 12px; }
+.photo-cap { border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--ink-2); padding: 10px; display: grid; gap: 8px; }
+.photo-cap figure { position: relative; margin: 0; aspect-ratio: 4 / 3; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); }
+.photo-cap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.photo-cap .remove {
+  position: absolute; top: 6px; right: 6px; width: 34px; height: 34px; border-radius: 50%; border: 0;
+  background: rgba(0, 0, 0, 0.72); color: #fff; font-size: 20px; line-height: 1; cursor: pointer;
+  display: grid; place-items: center;
+}
+.photo-cap .cap-no { font-size: 1rem; font-weight: 700; color: var(--text); }
+.photo-cap .cap-input {
+  width: 100%; min-height: 50px; padding: 10px 12px; border-radius: 8px;
+  border: 1px solid var(--line-strong); background: #0e0f12; color: var(--text);
+  font: inherit; font-size: 1.05rem;
+}
+.photo-cap .cap-input:focus { border-color: var(--accent); outline: none; }
+.photo-cap .cap-input::placeholder { color: var(--muted-2); font-size: 0.98rem; }
+.upload-done {
+  border: 1px solid rgba(34, 211, 238, 0.4); background: rgba(34, 211, 238, 0.1);
+  border-radius: var(--radius-sm); padding: 18px; margin-bottom: 14px;
+  display: grid; gap: 8px; justify-items: start;
+}
+.upload-done[hidden] { display: none; }
+.upload-done strong { font-size: 1.35rem; color: #9be8f5; letter-spacing: -0.02em; }
+.upload-done p { margin: 0; font-size: 1.1rem; line-height: 1.6; color: var(--text); }
+
 /* ------------------------------------------------------------------ 유틸 */
 .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s var(--ease), transform 0.7s var(--ease); }
 .reveal.in { opacity: 1; transform: none; }
