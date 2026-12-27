@@ -494,8 +494,11 @@ function photoFinish_(p) {
   });
 }
 
-/** 드라이브 연결 확인용 (스크립트 편집기에서 실행 → Drive 권한 승인) */
+/** 드라이브 연결·권한 확인용 (스크립트 편집기에서 실행 → Drive 권한 승인) */
 function checkPhotoFolder() {
   var f = getPhotoRootFolder_();
-  return f.getName() + ' / ' + f.getUrl();
+  var t = f.createFolder('_권한확인_삭제용_' + Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyyMMdd-HHmmss'));
+  var name = t.getName();
+  t.setTrashed(true);
+  return f.getName() + ' / ' + f.getUrl() + ' / 쓰기확인: ' + name;
 }
