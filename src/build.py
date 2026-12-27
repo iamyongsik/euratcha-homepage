@@ -38,6 +38,8 @@ env = Environment(loader=FileSystemLoader(TPL), autoescape=select_autoescape(["h
 
 data = json.loads(DATA.read_text(encoding="utf-8"))
 SITE = data["site"]
+# 첫 화면 신뢰 배지: 대표님이 직접 확인해 준 사실만 적는다. 빈 문자열은 표시하지 않는다.
+BADGES = [b.strip() for b in SITE.get("badges", []) if isinstance(b, str) and b.strip()]
 PROJECTS = data["projects"]
 PHOTOS = data["photos"]
 STATS = data["stats"]
@@ -88,7 +90,7 @@ def clean_tags(tags):
     return out
 
 
-env.globals.update(url=url, asset=asset, src=src, site=SITE, fmt=fmt,
+env.globals.update(url=url, asset=asset, src=src, site=SITE, fmt=fmt, badges=BADGES,
                    stats=STATS, nav=NAV, taxo=TAXO, projects=PROJECTS, photos=PHOTOS,
                    site_url=SITE_URL, today=date.today().isoformat(), preview=PREVIEW,
                    clean_tags=clean_tags)

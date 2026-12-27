@@ -268,6 +268,29 @@ body.menu-open .mobile-menu { opacity: 1; visibility: visible; transform: none; 
 .stat b i { font-style: normal; font-size: 0.45em; color: var(--accent); margin-left: 3px; }
 .stat span { font-size: 12.5px; color: var(--muted); letter-spacing: 0.02em; }
 
+/* 신뢰 배지(옥외광고업 등록·배상책임보험 등) — 확인된 항목만 데이터에서 표시 */
+.trust-bar {
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
+  gap: 10px 12px;
+  padding: clamp(20px, 3vw, 30px) 0 clamp(18px, 2.6vw, 26px);
+  border-bottom: 1px solid var(--line);
+}
+.trust-badge {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 8px 18px 8px 9px;
+  border: 1px solid var(--line-strong); border-radius: 999px;
+  background: var(--surface);
+  font-size: clamp(0.95rem, 1.5vw, 1.05rem); font-weight: 700;
+  color: var(--text); line-height: 1.3; white-space: nowrap;
+}
+.trust-check {
+  display: grid; place-items: center; flex: none;
+  width: 28px; height: 28px; border-radius: 50%;
+  background: rgba(255, 90, 31, 0.16); color: var(--accent-soft);
+  border: 1px solid rgba(255, 90, 31, 0.38);
+}
+.trust-check svg { width: 15px; height: 15px; }
+
 /* ---------------------------------------------------------------- 섹션 */
 .section { padding: clamp(52px, 8vw, 104px) 0; }
 .section.tight { padding: clamp(36px, 5vw, 64px) 0; }
@@ -766,6 +789,10 @@ body.menu-open .mobile-menu { opacity: 1; visibility: visible; transform: none; 
   .hero-strip div { display: flex; gap: 10px; align-items: baseline; }
   .hero-strip span { font-size: 11.5px; }
   .hero-scroll { display: none; }
+  .trust-bar { gap: 8px; padding: 18px 0 16px; }
+  .trust-badge { padding: 7px 15px 7px 7px; gap: 8px; font-size: 0.95rem; }
+  .trust-check { width: 24px; height: 24px; }
+  .trust-check svg { width: 13px; height: 13px; }
   .item-grid { grid-template-columns: 1fr 1fr; }
   .item-card { min-height: 170px; padding: 14px; }
   .steps { grid-template-columns: 1fr; }

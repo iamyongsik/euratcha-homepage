@@ -41,6 +41,16 @@
 
 <section class="stats">
   <div class="wrap">
+    {% if badges %}
+    <ul class="trust-bar" aria-label="업체 신뢰 정보">
+      {% for b in badges %}
+      <li class="trust-badge">
+        <span class="trust-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+        <span>{{ b }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+    {% endif %}
     <div class="stats-grid">
       <div class="stat"><b>{{ stats.projects }}<i>곳</i></b><span>공개한 시공 현장</span></div>
       <div class="stat"><b>{{ stats.photos }}<i>컷</i></b><span>현장 사진</span></div>
