@@ -3,8 +3,9 @@
  *
  *  doPost
  *   - 문의(기본): 스프레드시트 '문의' 탭에 한 줄 저장 + euratcha@naver.com 알림 메일 발송
- *   - 시공사진(kind:'photo'): action = start → upload(사진 1장씩) → finish
+ *   - 시공사진(kind:'photo'): action = start → upload(사진 1장씩, 사진별 설명 포함) → finish
  *       · 구글 드라이브 '으랏차_시공사진_접수' 아래에 접수별 폴더를 만들어 사진 저장
+ *       · 폴더 안에 _접수정보.json(상호·항목·사진별 설명 목록)도 함께 기록
  *       · 스프레드시트 '시공사진접수' 탭에 한 줄로 기록 (메일 발송 없음)
  *  doGet  : ?pw=비밀번호 가 맞으면 최근 문의 목록을 JSON(또는 JSONP)으로 반환
  */
@@ -18,7 +19,9 @@ var MAX_ROWS = 100;
 var PHOTO_FOLDER_ID = '1Islti3eGoppEG3OiBJ_cpIQnR3IBT9xF';   // 드라이브 '으랏차_시공사진_접수'
 var PHOTO_FOLDER_NAME = '으랏차_시공사진_접수';
 var PHOTO_SHEET_NAME = '시공사진접수';
-var PHOTO_HEADERS = ['접수시각', '상호', '시공항목', '업종', '지역', '설명', '사진수', '상태', '사진 폴더', '사진 파일 링크', '접수번호'];
+var PHOTO_HEADERS = ['접수시각', '상호', '시공항목', '업종', '지역', '설명', '사진수', '상태', '사진 폴더', '사진 파일 링크', '사진 목록(JSON)', '접수번호'];
+var PHOTO_INFO_FILE = '_접수정보.json';
+var PHOTO_CAPTION_MAX = 200;
 var PHOTO_MAX_COUNT = 10;
 var PHOTO_MAX_BYTES = 5 * 1024 * 1024;                        // 사진 한 장 최대 5MB
 var PHOTO_SESSION_PREFIX = 'photo_sess_';
@@ -208,8 +211,9 @@ function getPhotoSheet_() {
     sh.setColumnWidth(1, 140);
     sh.setColumnWidth(2, 180);
     sh.setColumnWidth(9, 260);
-    sh.setColumnWidth(10, 420);
-    sh.setColumnWidth(11, 280);
+    sh.setColumnWidth(10, 460);
+    sh.setColumnWidth(11, 460);
+    sh.setColumnWidth(12, 280);
   }
   return sh;
 }
@@ -268,19 +272,32 @@ function findPhotoRow_(sheet, token) {
   return 0;
 }
 
+function photoList_(meta) {
+  var list = [];
+  for (var k = 1; k <= meta.expected; k++) {
+    var f = meta.files && meta.files[k];
+    if (f) {
+      list.push({
+        index: k,
+        fileName: f.name,
+        caption: str_(f.caption, PHOTO_CAPTION_MAX),
+        fileUrl: f.url,
+        fileId: f.id
+      });
+    }
+  }
+  return list;
+}
+
 function writePhotoRow_(token, meta, status) {
   var sheet = getPhotoSheet_();
   var row = findPhotoRow_(sheet, token);
   if (!row) row = Math.max(sheet.getLastRow() + 1, 2);
-  var files = [];
-  var count = 0;
-  for (var k = 1; k <= meta.expected; k++) {
-    var f = meta.files && meta.files[k];
-    if (f) {
-      count++;
-      files.push((k < 10 ? '0' : '') + k + '  ' + f.url + '  (' + f.name + ')');
-    }
-  }
+  var list = photoList_(meta);
+  var lines = list.map(function (f) {
+    var num = (f.index < 10 ? '0' : '') + f.index;
+    return num + '. ' + f.fileName + (f.caption ? ' — ' + f.caption : '') + '\n    ' + f.fileUrl;
+  });
   sheet.getRange(row, 1).setNumberFormat('@');
   sheet.getRange(row, 1, 1, PHOTO_HEADERS.length).setValues([[
     meta.time,
@@ -289,13 +306,40 @@ function writePhotoRow_(token, meta, status) {
     safeCell_(meta.industry),
     safeCell_(meta.area),
     safeCell_(meta.desc),
-    count,
+    list.length,
     status,
     meta.folderUrl,
-    files.join('\n'),
+    lines.join('\n'),
+    JSON.stringify(list),
     token
   ]]);
+  saveFolderInfo_(meta, status, list);
   return row;
+}
+
+function saveFolderInfo_(meta, status, list) {
+  try {
+    var folder = DriveApp.getFolderById(meta.folderId);
+    var info = {
+      submittedAt: meta.time,
+      store: meta.store,
+      item: meta.item,
+      industry: meta.industry,
+      area: meta.area,
+      description: meta.desc,
+      photoCount: list.length,
+      status: status,
+      folderUrl: meta.folderUrl,
+      photos: list
+    };
+    var text = JSON.stringify(info, null, 2);
+    var it = folder.getFilesByName(PHOTO_INFO_FILE);
+    if (it.hasNext()) {
+      it.next().setContent(text);
+    } else {
+      folder.createFile(Utilities.newBlob(text, 'application/json', PHOTO_INFO_FILE));
+    }
+  } catch (err) {}
 }
 
 function photoStart_(p) {
@@ -331,7 +375,7 @@ function photoStart_(p) {
     desc: str_(p.desc, 1000),
     expected: count,
     folderId: sub.getId(),
-    folderUrl: sub.getUrl(),
+    folderUrl: 'https://drive.google.com/drive/folders/' + sub.getId(),
     files: {},
     finished: false
   };
@@ -394,10 +438,18 @@ function photoUpload_(p) {
   if (old && old.id) {
     try { DriveApp.getFileById(old.id).setTrashed(true); } catch (err) {}
   }
+  var caption = str_(p.caption, PHOTO_CAPTION_MAX);
   var blob = Utilities.newBlob(bytes, type, filename);
   var file = folder.createFile(blob);
+  try { if (caption) file.setDescription(caption); } catch (err) {}
   if (!meta.files) meta.files = {};
-  meta.files[index] = { id: file.getId(), name: filename, url: file.getUrl(), size: bytes.length };
+  meta.files[index] = {
+    id: file.getId(),
+    name: filename,
+    url: 'https://drive.google.com/file/d/' + file.getId() + '/view',
+    size: bytes.length,
+    caption: caption
+  };
   meta.finished = false;
   savePhotoSession_(token, meta);
 
@@ -409,7 +461,8 @@ function photoUpload_(p) {
     ok: true,
     index: index,
     name: filename,
-    url: file.getUrl(),
+    url: meta.files[index].url,
+    caption: caption,
     count: count,
     expected: meta.expected
   });
@@ -421,25 +474,22 @@ function photoFinish_(p) {
   if (!meta) {
     return jsonOut_({ ok: false, error: '접수 시간이 지났습니다. 처음부터 다시 시도해 주세요.' });
   }
-  var files = [];
-  for (var k = 1; k <= meta.expected; k++) {
-    if (meta.files && meta.files[k]) files.push(meta.files[k]);
-  }
-  if (!files.length) {
+  var list = photoList_(meta);
+  if (!list.length) {
     return jsonOut_({ ok: false, error: '저장된 사진이 없습니다.' });
   }
-  var complete = files.length >= meta.expected;
+  var complete = list.length >= meta.expected;
   meta.finished = true;
   savePhotoSession_(token, meta);
-  writePhotoRow_(token, meta, complete ? '완료' : '일부만 저장 (' + files.length + '/' + meta.expected + ')');
+  writePhotoRow_(token, meta, complete ? '완료' : '일부만 저장 (' + list.length + '/' + meta.expected + ')');
   return jsonOut_({
     ok: true,
     complete: complete,
-    count: files.length,
+    count: list.length,
     expected: meta.expected,
     store: meta.store,
     time: meta.time,
     folderUrl: meta.folderUrl,
-    files: files.map(function (f) { return { name: f.name, url: f.url }; })
+    files: list
   });
 }
