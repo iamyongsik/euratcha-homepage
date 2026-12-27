@@ -493,3 +493,9 @@ function photoFinish_(p) {
     files: list
   });
 }
+
+/** 드라이브 연결 확인용 (스크립트 편집기에서 실행 → Drive 권한 승인) */
+function checkPhotoFolder() {
+  var f = getPhotoRootFolder_();
+  return f.getName() + ' / ' + f.getUrl();
+}
