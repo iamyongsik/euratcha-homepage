@@ -31,6 +31,8 @@ INQUIRY_ENDPOINT = os.environ.get(
     "https://script.google.com/macros/s/AKfycbxCbvk-XvqxfQU8QfWE_ZFxGhQd-4lrVep39qxxRk3NKPhwHHkFCOZuuwXiJhZnB6L8vw/exec")
 # 관리자 화면 '새 시공사진 등록'도 같은 Apps Script 웹앱(kind=photo)으로 사진을 드라이브·시트에 저장한다(메일 발송 없음).
 MAIL = "euratcha@naver.com"
+# _headers의 /assets/* 1년 immutable 캐시 때문에 JS·CSS를 바꿀 때는 이 버전 꼬리표를 올린다.
+ASSET_V = "20261228b"
 
 env = Environment(loader=FileSystemLoader(TPL), autoescape=select_autoescape(["html"]),
                   trim_blocks=True, lstrip_blocks=True)
@@ -92,7 +94,7 @@ def clean_tags(tags):
 env.globals.update(url=url, asset=asset, src=src, site=SITE, fmt=fmt, badges=BADGES,
                    stats=STATS, nav=NAV, taxo=TAXO, projects=PROJECTS, photos=PHOTOS,
                    site_url=SITE_URL, today=date.today().isoformat(), preview=PREVIEW,
-                   clean_tags=clean_tags)
+                   clean_tags=clean_tags, inquiry_api=INQUIRY_ENDPOINT, v=ASSET_V)
 
 
 def write(path, text):
@@ -270,7 +272,7 @@ def main():
                   for it in TAXO["items"]]
     item_chips = [x for x in item_chips if x["count"]]
     photos_json = json.dumps([
-        dict(id=p["id"], store=p["store"], caption=p["caption"], industry=p["industry"],
+        dict(id=p["id"], slug=p["slug"], store=p["store"], caption=p["caption"], industry=p["industry"],
              items=p["items"], tags=BY_SLUG[p["slug"]]["tags"], story=BY_SLUG[p["slug"]]["story"],
              href=url(f"works/{p['id']}/"), storeHref=url(f"works/{p['slug']}/"),
              webp=asset(f"img/{p['id']}-l.webp"), jpg=asset(f"img/{p['id']}-l.jpg"),
@@ -284,6 +286,22 @@ def main():
                               BY_SLUG[p["slug"]].get("summary") or ""]).lower())
         for p in PHOTOS], ensure_ascii=False, separators=(",", ":"))
     write("works/photos.json", photos_json)
+    # 관리자 '시공사례 글 수정' 화면용 현장 목록(원문 그대로) — 공개 페이지만의 사실, 비밀번호 없음.
+    meta_json = json.dumps({
+        "projects": [
+            dict(
+                slug=p["slug"], name=p["name"], region=p.get("region") or "",
+                industry=p["industry"], tagline=p.get("tagline") or "",
+                summary=p.get("summary") or "", story=p.get("story") or [],
+                tags=p.get("tags") or [], items=p["items"], date=project_date(p),
+                href=url(f"works/{p['slug']}/"),
+                cover=dict(id=p["cover"], thumb=asset(f"img/{p['cover']}-t.jpg")),
+                photos=[dict(id=x["id"], thumb=asset(f"img/{x['id']}-t.jpg"),
+                             caption=BY_ID[x["id"]]["caption"]) for x in p["photos"]],
+            ) for p in PROJECTS
+        ]
+    }, ensure_ascii=False, separators=(",", ":"))
+    write("works/projects-meta.json", meta_json)
     works_ld = json.dumps({
         "@context": "https://schema.org", "@type": "ItemList",
         "name": f"{SITE['name']} 시공사례", "numberOfItems": len(PROJECTS),
@@ -366,7 +384,8 @@ def main():
         og_image="", page_path="inquiry/thanks/")))
     logs.append(write("admin/index.html", env.get_template("admin.html.j2").render(
         page="admin", title=f"관리자 | {SITE['name']}", description="", og_image="",
-        page_path="admin/", inquiry_api=INQUIRY_ENDPOINT)))
+        page_path="admin/", inquiry_api=INQUIRY_ENDPOINT,
+        projects_meta_url=url("works/projects-meta.json"))))
     logs.append(write("404.html", env.get_template("404.html.j2").render(
         page="", title=f"페이지를 찾을 수 없습니다 | {SITE['name']}", description="",
         og_image=absu("assets/img/og.jpg"), page_path="404.html")))

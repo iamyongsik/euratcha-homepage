@@ -14,10 +14,11 @@
 <meta name="twitter:title" content="관리자 | (주)으랏차">
 <meta name="twitter:description" content="">
 <meta name="theme-color" content="#0c0d0f">
+<meta name="euratcha-api" content="https://script.google.com/macros/s/AKfycbxCbvk-XvqxfQU8QfWE_ZFxGhQd-4lrVep39qxxRk3NKPhwHHkFCOZuuwXiJhZnB6L8vw/exec">
 <meta name="format-detection" content="telephone=no">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/img/logo.png">
-<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="stylesheet" href="/assets/css/main.css?v=20261228b">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -88,6 +89,7 @@
   <div class="wrap admin-wrap" style="padding-top:0">
     <div class="admin-tabs">
       <button class="chip" type="button" data-tab="upload" aria-pressed="true">새 시공사진 등록</button>
+      <button class="chip" type="button" data-tab="texts" aria-pressed="false">시공사례 글 수정</button>
       <button class="chip" type="button" data-tab="inbox" aria-pressed="false">문의 확인</button>
       <button class="chip" type="button" data-tab="help" aria-pressed="false">사진 올리는 방법</button>
     </div>
@@ -157,6 +159,81 @@
       <p class="admin-note mt-m">※ 견적문의는 홈페이지 폼으로 들어오면 대표 메일(<b>euratcha@naver.com</b>)로도 알림이 갑니다. 전화·문자 문의는 따로 기록하지 않습니다.</p>
     </div>
 
+    <div class="admin-panel" id="panel-texts" data-api="https://script.google.com/macros/s/AKfycbxCbvk-XvqxfQU8QfWE_ZFxGhQd-4lrVep39qxxRk3NKPhwHHkFCOZuuwXiJhZnB6L8vw/exec" data-meta-url="/works/projects-meta.json" hidden>
+      <h3 class="inbox-title">시공사례 글 수정</h3>
+      <p class="inbox-desc">홈페이지 시공사례에 나오는 상호·지역·요약·본문·사진 설명을 직접 고칠 수 있습니다. 고친 내용은 <b>저장하기</b>를 누르면 홈페이지에 바로 반영됩니다.</p>
+      <form class="inbox-gate" id="texts-form" novalidate>
+        <label class="inbox-label" for="texts-pw">관리자 비밀번호</label>
+        <input class="inbox-pw" id="texts-pw" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="4자리 숫자">
+        <button class="btn inbox-btn" type="submit" id="texts-btn">글 편집 열기</button>
+      </form>
+      <div class="form-msg" id="texts-msg" role="status" aria-live="polite"></div>
+
+      <div class="to-browser" id="texts-browser" hidden>
+        <div class="to-search-row">
+          <label class="to-search" for="texts-search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input type="search" id="texts-search" placeholder="상호·지역·태그로 찾기" aria-label="시공사례 현장 찾기" autocomplete="off">
+          </label>
+          <span class="to-count" id="texts-count"></span>
+        </div>
+        <div class="to-list" id="texts-list"></div>
+      </div>
+
+      <div class="to-editor" id="texts-editor" hidden>
+        <button class="btn ghost sm to-back" type="button" id="to-back">← 목록으로</button>
+        <div class="to-ed-head">
+          <img id="to-ed-thumb" src="" alt="" width="120" height="90">
+          <div>
+            <h3 id="to-ed-title"></h3>
+            <p id="to-ed-sub"></p>
+          </div>
+        </div>
+        <form id="to-form" novalidate>
+          <div class="grid-2">
+            <div class="field">
+              <label for="to-name">상호</label>
+              <input type="text" id="to-name" maxlength="60" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="to-area">지역</label>
+              <input type="text" id="to-area" maxlength="60" autocomplete="off" placeholder="예) 인천 서구">
+            </div>
+          </div>
+          <div class="field">
+            <label for="to-tagline">한 줄 요약 <span class="hint">현장 제목 아래 크게 나오는 문구</span></label>
+            <input type="text" id="to-tagline" maxlength="120" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="to-summary">목록 설명 <span class="hint">시공사례 목록 카드에 나오는 문구</span></label>
+            <textarea id="to-summary" maxlength="300" style="min-height:76px"></textarea>
+          </div>
+          <div class="field">
+            <label for="to-story">본문 설명 <span class="hint">문단과 문단 사이는 빈 줄로 나눕니다</span></label>
+            <textarea id="to-story" class="to-story" rows="8" placeholder="예) 건물 정면과 돌출간판을 같은 로고·색으로 맞췄습니다.&#10;&#10;출입문 유리 시트로 영업시간을 안내했습니다."></textarea>
+          </div>
+          <div class="field">
+            <label for="to-tags">태그 <span class="hint">공백 또는 쉼표로 구분 (예: #채널간판 #일식)</span></label>
+            <input type="text" id="to-tags" autocomplete="off">
+          </div>
+          <div class="field">
+            <label>사진별 설명 <span class="hint">바꿀 사진의 칸만 고치면 됩니다</span></label>
+            <div class="to-caps" id="to-caps"></div>
+          </div>
+          <div class="form-msg" id="to-msg" role="status" aria-live="polite"></div>
+          <div class="to-actions">
+            <button class="btn to-save" type="submit" id="to-save">저장하기</button>
+            <button class="btn ghost" type="button" id="to-back2">목록으로</button>
+            <button class="btn ghost to-reset" type="button" id="to-reset" hidden>원래 글로 되돌리기</button>
+          </div>
+          <div class="to-done" id="to-done" role="status" aria-live="polite" hidden>
+            <strong>저장 완료! 홈페이지에 바로 반영됐습니다.</strong>
+            <a class="btn sm" id="to-view" href="#" target="_blank" rel="noopener">해당 현장 보기</a>
+          </div>
+        </form>
+      </div>
+    </div>
+
     <div class="admin-panel" id="panel-help" hidden>
       <h3 style="font-size:1.05rem;margin-bottom:10px">사진이 사이트에 올라가기까지</h3>
       <ol class="admin-list">
@@ -215,7 +292,7 @@
   </a>
 </div>
 
-<script src="/assets/js/main.js" defer></script>
-<script src="/assets/js/admin.js" defer></script>
+<script src="/assets/js/main.js?v=20261228b" defer></script>
+<script src="/assets/js/admin.js?v=20261228b" defer></script>
 </body>
 </html>

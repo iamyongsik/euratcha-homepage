@@ -15,10 +15,11 @@
 <meta name="twitter:title" content="자은카페 실내 벽면 사인 | (주)으랏차 시공사례">
 <meta name="twitter:description" content="매장 전면 채널간판과 내부 벽면·카운터 사인을 한 톤으로 맞춘 현장입니다.">
 <meta name="twitter:image" content="https://euratcha.co.kr/assets/img/w5-l.jpg"><meta name="theme-color" content="#0c0d0f">
+<meta name="euratcha-api" content="https://script.google.com/macros/s/AKfycbxCbvk-XvqxfQU8QfWE_ZFxGhQd-4lrVep39qxxRk3NKPhwHHkFCOZuuwXiJhZnB6L8vw/exec">
 <meta name="format-detection" content="telephone=no">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/img/logo.png">
-<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="stylesheet" href="/assets/css/main.css?v=20261228b">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -40,7 +41,7 @@
 }
 </script>
 </head>
-<body class="works-page">
+<body class="works-page" data-project="jaeun" data-photo="w5">
 <a class="skip" href="#main">본문 바로가기</a>
 
 <header class="site-header">
@@ -81,7 +82,7 @@
   <div class="wrap">
     <nav class="breadcrumb" aria-label="위치">
       <a href="/">홈</a><span>/</span><a href="/works/">시공사례</a><span>/</span>
-      <a href="/works/jaeun/">자은카페</a><span>/</span><span>실내 벽면 사인</span>
+      <a href="/works/jaeun/" data-to="name">자은카페</a><span>/</span><span data-to="caption" data-photo-id="w5">실내 벽면 사인</span>
     </nav>
 
     <div class="detail mt-m">
@@ -94,17 +95,18 @@
       </figure>
       <div class="detail-body">
         <span class="eyebrow">카페·베이커리</span>
-        <h2>자은카페</h2>
-        <p class="muted">실내 벽면 사인</p>
+        <h2 data-to="name">자은카페</h2>
+        <p class="muted" data-to="caption" data-photo-id="w5">실내 벽면 사인</p>
         <dl class="detail-facts">
-          <div><dt>상호</dt><dd>자은카페</dd></div>
+          <div><dt>상호</dt><dd data-to="name">자은카페</dd></div>
           <div><dt>업종</dt><dd>카페·베이커리</dd></div>
+          <div data-to="area-row" hidden><dt>지역</dt><dd data-to="area"></dd></div>
           <div><dt>시공항목</dt><dd>LED채널간판</dd></div>
           <div><dt>이 현장 사진</dt><dd>3컷</dd></div>
         </dl>
-        <div class="story-block">
+        <div class="story-block" data-to="story" data-limit="2">
 <p>카페 전면은 채널간판 하나로 인상이 정해집니다. 글자 크기와 조명 밝기를 매장 앞 도로 폭에 맞춰 잡았습니다.</p><p>안쪽은 나무와 패브릭이 많은 공간이라, 사인도 눈에 튀기보다 은은하게 붙는 쪽으로 마감했습니다.</p>        </div>
-        <div class="detail-tags">
+        <div class="detail-tags" data-to="tags">
 <!-- --><span class="tag">#채널간판</span><!-- --><span class="tag">#카페</span><!-- --><span class="tag">#실내사인</span>        </div>
         <a class="btn block" href="/inquiry/?ref=%EC%9E%90%EC%9D%80%EC%B9%B4%ED%8E%98">이 시공으로 견적 문의</a>
         <a class="link-arrow" href="/works/jaeun/">현장 사진 모두 보기 →</a>
@@ -114,19 +116,19 @@
     <div class="mt-l">
       <h3 class="tiny muted" style="letter-spacing:.14em;margin-bottom:10px">이 현장의 다른 사진</h3>
       <div class="thumb-row">
-        <a href="/works/w5/" style="border-color:var(--accent)" title="실내 벽면 사인">
+        <a href="/works/w5/" style="border-color:var(--accent)" title="실내 벽면 사인" data-to="caption" data-attr="title" data-photo-id="w5">
           <picture>
             <source type="image/webp" srcset="/assets/img/w5-t.webp">
             <img src="/assets/img/w5-t.jpg" alt="자은카페 실내 벽면 사인 시공 사진" loading="lazy" decoding="async">
           </picture>
         </a>
-        <a href="/works/w4/"  title="카운터 사인">
+        <a href="/works/w4/"  title="카운터 사인" data-to="caption" data-attr="title" data-photo-id="w4">
           <picture>
             <source type="image/webp" srcset="/assets/img/w4-t.webp">
             <img src="/assets/img/w4-t.jpg" alt="자은카페 카운터 사인 시공 사진" loading="lazy" decoding="async">
           </picture>
         </a>
-        <a href="/works/w3/"  title="매장 외부 전경">
+        <a href="/works/w3/"  title="매장 외부 전경" data-to="caption" data-attr="title" data-photo-id="w3">
           <picture>
             <source type="image/webp" srcset="/assets/img/w3-t.webp">
             <img src="/assets/img/w3-t.jpg" alt="자은카페 매장 외부 전경 시공 사진" loading="lazy" decoding="async">
@@ -136,7 +138,7 @@
     </div>
 
     <nav class="pager">
-<span></span><a class="next" href="/works/w4/"><span>다음 사진</span>카운터 사인</a>    </nav>
+<span></span><a class="next" href="/works/w4/"><span>다음 사진</span><span class="pg-name" data-to="caption" data-photo-id="w4">카운터 사인</span></a>    </nav>
   </div>
 </section>
 </main>
@@ -186,6 +188,6 @@
   </a>
 </div>
 
-<script src="/assets/js/main.js" defer></script>
+<script src="/assets/js/text-overrides.js?v=20261228b" defer></script><script src="/assets/js/main.js?v=20261228b" defer></script>
 </body>
 </html>

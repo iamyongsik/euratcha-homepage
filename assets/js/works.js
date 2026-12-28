@@ -4,6 +4,32 @@
   var results = document.getElementById("results");
   var projGrid = document.getElementById("project-grid");
   if (!results || !projGrid) return;
+  var ET = window.EuratchaText || null;
+
+  /* 관리자 '시공사례 글 수정'(시트 저장본)이 있으면 화면에 그 문구를 쓴다 */
+  function photoView(p) {
+    var ov = ET ? ET.get(p.slug) : null;
+    if (!ov) {
+      return { store: p.store, caption: p.caption, story: (p.story || []), tags: (p.tags || []) };
+    }
+    var caps = ov.captions || {};
+    return {
+      store: ov.name || p.store,
+      caption: caps[p.id] || p.caption,
+      story: Array.isArray(ov.story) ? ov.story : (p.story || []),
+      tags: Array.isArray(ov.tags) ? ov.tags : (p.tags || [])
+    };
+  }
+
+  function photoSearch(p) {
+    var ov = ET ? ET.get(p.slug) : null;
+    if (!ov) return p.search || "";
+    var caps = ov.captions || {};
+    var extra = [ov.name, ov.area, ov.summary, ov.tagline, (ov.story || []).join(" "),
+                 (ov.tags || []).join(" "),
+                 Object.keys(caps).map(function (k) { return caps[k]; }).join(" ")].join(" ").toLowerCase();
+    return (p.search || "") + " " + extra;
+  }
 
   var projCards = Array.prototype.slice.call(projGrid.querySelectorAll(".project-card"));
   var featured = document.getElementById("featured");
@@ -118,14 +144,15 @@
     photoData.forEach(function (p) {
       var a = document.createElement("a");
       a.className = "photo-card";
+      var v = photoView(p);
       a.href = p.href;
       a.dataset.id = p.id;
       a.dataset.industry = p.industry || "";
       a.dataset.items = (p.items || []).join("|");
-      a.dataset.search = p.search || "";
+      a.dataset.search = photoSearch(p);
       var ar = p.ar || (p.w / p.h) || 1.33;
       a.style.aspectRatio = String(Math.min(Math.max(ar, 0.75), 1.78));
-      a.setAttribute("aria-label", p.store + " " + p.caption + " — 크게 보기");
+      a.setAttribute("aria-label", v.store + " " + v.caption + " — 크게 보기");
 
       var pic = document.createElement("picture");
       var src = document.createElement("source");
@@ -136,7 +163,7 @@
       img.src = p.tjpg;
       img.width = p.tw;
       img.height = p.th;
-      img.alt = p.alt;
+      img.alt = v.store + " " + v.caption + " 시공 사진";
       img.loading = "lazy";
       img.decoding = "async";
       pic.appendChild(img);
@@ -146,11 +173,11 @@
       body.className = "card-body";
       var store = document.createElement("span");
       store.className = "store";
-      store.textContent = p.store;
+      store.textContent = v.store;
       body.appendChild(store);
       var meta = document.createElement("span");
       meta.className = "meta";
-      meta.textContent = p.industry + " · " + p.caption;
+      meta.textContent = p.industry + " · " + v.caption;
       body.appendChild(meta);
       a.appendChild(body);
 
@@ -349,30 +376,54 @@
   function paint(id) {
     var p = photoById[id];
     if (!p) return;
+    var v = photoView(p);
     lbImg.src = p.jpg;
-    lbImg.alt = p.alt || (p.store + " " + p.caption + " 시공 사진");
+    lbImg.alt = v.store + " " + v.caption + " 시공 사진";
     lbImg.removeAttribute("width");
     lbImg.removeAttribute("height");
-    lbStore.textContent = p.store;
+    lbStore.textContent = v.store;
     lbIndustry.textContent = p.industry;
     lbItems.textContent = (p.items || []).join(" · ");
-    lbCaption.textContent = p.caption;
+    lbCaption.textContent = v.caption;
     lbCount.textContent = (cur + 1) + " / " + order.length;
     lbTags.innerHTML = "";
-    (p.tags || []).slice(0, 6).forEach(function (t) {
+    v.tags.slice(0, 6).forEach(function (t) {
       var s = document.createElement("span");
       s.className = "tag";
       s.textContent = t;
       lbTags.appendChild(s);
     });
     lbStory.innerHTML = "";
-    (p.story || []).slice(0, 3).forEach(function (line) {
+    v.story.slice(0, 3).forEach(function (line) {
       var el = document.createElement("p");
       el.textContent = line;
       lbStory.appendChild(el);
     });
-    lbInquiry.href = lbInquiry.href.split("?")[0] + "?ref=" + encodeURIComponent(p.store);
+    lbInquiry.href = lbInquiry.href.split("?")[0] + "?ref=" + encodeURIComponent(v.store);
     lbStoreLink.href = p.storeHref;
+  }
+
+  function refreshPhotoOverrides() {
+    if (!photoData) return;
+    photoCards.forEach(function (card) {
+      var p = photoById[card.dataset.id];
+      if (!p) return;
+      var v = photoView(p);
+      var storeEl = card.querySelector(".store");
+      var metaEl = card.querySelector(".meta");
+      if (storeEl) storeEl.textContent = v.store;
+      if (metaEl) metaEl.textContent = p.industry + " · " + v.caption;
+      card.dataset.search = photoSearch(p);
+      card.setAttribute("aria-label", v.store + " " + v.caption + " — 크게 보기");
+    });
+    if (lb && !lb.hidden && order.length) paint(order[cur]);
+  }
+
+  if (ET && typeof ET.onChange === "function") {
+    ET.onChange(function () {
+      refreshPhotoOverrides();
+      updateSummary();
+    });
   }
 
   function openLB(id) {

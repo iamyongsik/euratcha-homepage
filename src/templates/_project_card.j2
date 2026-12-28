@@ -16,10 +16,10 @@
     {% if c.has_compare %}<span class="badge cmp">전·후</span>{% endif %}
   </span>
   <span class="body">
-    <span class="name">{{ c.name }}</span>
-    <span class="meta">{% if c.region %}{{ c.region }} · {% endif %}{{ c.date }}</span>
+    <span class="name" data-to="name">{{ c.name }}</span>
+    <span class="meta" data-to="meta" data-date="{{ c.date }}">{% if c.region %}{{ c.region }} · {% endif %}{{ c.date }}</span>
     <span class="mini-chips">{% for it in c.item3 %}<span class="mini-chip">{{ it }}</span>{% endfor %}{% if c.item_more %}<span class="mini-chip more">+{{ c.item_more }}</span>{% endif %}</span>
-    <span class="sum">{{ c.summary }}</span>
+    <span class="sum" data-to="summary">{{ c.summary }}</span>
     <span class="go">현장 자세히 보기 <span aria-hidden="true">→</span></span>
   </span>
 </a>

@@ -19,11 +19,12 @@
 <meta name="twitter:description" content="{{ description }}">
 {% if og_image %}<meta name="twitter:image" content="{{ og_image }}">{% endif %}
 <meta name="theme-color" content="#0c0d0f">
+<meta name="euratcha-api" content="{{ inquiry_api }}">
 <meta name="format-detection" content="telephone=no">
 <link rel="icon" href="{{ url('favicon.svg') }}" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{{ asset('img/logo.png') }}">
 {% block preload %}{% endblock %}
-<link rel="stylesheet" href="{{ asset('css/main.css') }}">
+<link rel="stylesheet" href="{{ asset('css/main.css') }}?v={{ v }}">
 {% block head %}{% endblock %}
 <script type="application/ld+json">
 {
@@ -46,7 +47,7 @@
 }
 </script>
 </head>
-<body class="{{ page }}-page">
+<body class="{{ page }}-page"{% block body_attrs %}{% endblock %}>
 <a class="skip" href="#main">본문 바로가기</a>
 
 <header class="site-header">
@@ -129,7 +130,8 @@
   </a>
 </div>
 
-<script src="{{ asset('js/main.js') }}" defer></script>
+{% if page == 'home' or page == 'works' %}<script src="{{ asset('js/text-overrides.js') }}?v={{ v }}" defer></script>{% endif %}
+<script src="{{ asset('js/main.js') }}?v={{ v }}" defer></script>
 {% block scripts %}{% endblock %}
 </body>
 </html>

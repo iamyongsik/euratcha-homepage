@@ -72,7 +72,7 @@
     </div>
     <div class="gallery-grid">
       {% for c in home_cards %}
-      <a class="card reveal" href="{{ c.href }}" data-photo="{{ c.id }}">
+      <a class="card reveal" href="{{ c.href }}" data-photo="{{ c.id }}" data-project="{{ c.slug }}" data-photo-id="{{ c.id }}">
         <picture>
           <source type="image/webp" srcset="{{ c.t_webp }}">
           <img src="{{ c.t_jpg }}" width="{{ c.thumb_w }}" height="{{ c.thumb_h }}"
@@ -80,8 +80,8 @@
         </picture>
         <span class="view">VIEW +</span>
         <span class="card-body">
-          <span class="store">{{ c.store }}</span>
-          <span class="meta">{{ c.industry }}<span class="dot"></span>{{ c.caption }}</span>
+          <span class="store" data-to="name">{{ c.store }}</span>
+          <span class="meta">{{ c.industry }}<span class="dot"></span><span data-to="caption" data-photo-id="{{ c.id }}">{{ c.caption }}</span></span>
         </span>
       </a>
       {% endfor %}

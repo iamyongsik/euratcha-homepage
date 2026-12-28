@@ -1,5 +1,6 @@
 {% extends "base.html.j2" %}
 {% from "_project_card.j2" import project_card with context %}
+{% block body_attrs %} data-project="{{ p.slug }}"{% endblock %}
 {% block head %}
 <script type="application/ld+json">{{ gallery_ld|safe }}</script>
 {% endblock %}
@@ -7,18 +8,18 @@
 <section class="page-head compact project-head">
   <div class="wrap">
     <nav class="breadcrumb" aria-label="위치">
-      <a href="{{ url('') }}">홈</a><span>/</span><a href="{{ url('works/') }}">시공사례</a><span>/</span><span>{{ p.name }}</span>
+      <a href="{{ url('') }}">홈</a><span>/</span><a href="{{ url('works/') }}">시공사례</a><span>/</span><span data-to="name">{{ p.name }}</span>
     </nav>
     <div class="project-title-row">
       <div>
         <div class="detail-tags project-badges">
           <span class="tag solid">{{ p.industry }}</span>
-          {% if p.region %}<span class="tag">{{ p.region }}</span>{% endif %}
+          <span class="tag" data-to="area"{% if not p.region %} hidden{% endif %}>{{ p.region }}</span>
           <span class="tag">사진 {{ p.photos|length }}컷</span>
           {% if compares %}<span class="tag accent">전·후 비교</span>{% endif %}
         </div>
-        <h1>{{ p.name }}</h1>
-        <p class="project-tagline">{{ p.tagline }}</p>
+        <h1 data-to="name">{{ p.name }}</h1>
+        <p class="project-tagline" data-to="tagline">{{ p.tagline }}</p>
       </div>
     </div>
   </div>
@@ -33,21 +34,21 @@
           <img src="{{ cover.l_jpg }}" width="{{ cover.lg_w }}" height="{{ cover.lg_h }}"
                alt="{{ cover.alt }}" loading="eager" decoding="async" fetchpriority="high">
         </picture>
-        <figcaption>대표 사진 · {{ cover_caption }}</figcaption>
+        <figcaption>대표 사진 · <span data-to="caption" data-photo-id="{{ cover.id }}">{{ cover_caption }}</span></figcaption>
       </figure>
       <aside class="project-info" aria-label="현장 정보">
         <dl class="detail-facts">
-          <div><dt>상호</dt><dd>{{ p.name }}</dd></div>
+          <div><dt>상호</dt><dd data-to="name">{{ p.name }}</dd></div>
           <div><dt>업종</dt><dd>{{ p.industry }}</dd></div>
-          {% if p.region %}<div><dt>지역</dt><dd>{{ p.region }}</dd></div>{% endif %}
+          <div data-to="area-row"{% if not p.region %} hidden{% endif %}><dt>지역</dt><dd data-to="area">{{ p.region }}</dd></div>
           <div><dt>시공항목</dt><dd>{{ p['items']|join(' · ') }}</dd></div>
           <div><dt>사진</dt><dd>{{ p.photos|length }}컷</dd></div>
           {% if date %}<div><dt>시공 시기</dt><dd>{{ date }}</dd></div>{% endif %}
         </dl>
-        <div class="story-block">
+        <div class="story-block" data-to="story">
           {% for para in p.story %}<p>{{ para }}</p>{% endfor %}
         </div>
-        <div class="detail-tags">
+        <div class="detail-tags" data-to="tags">
           {% for t in clean_tags(p.tags) %}<span class="tag">{{ t }}</span>{% endfor %}
         </div>
         <div class="project-cta">
@@ -74,7 +75,7 @@
           <img src="{{ cmp.before.l_jpg }}" width="{{ cmp.before.lg_w }}" height="{{ cmp.before.lg_h }}"
                alt="{{ cmp.before.store }} {{ cmp.before.caption }}" loading="lazy" decoding="async">
         </picture>
-        <figcaption>{{ cmp.before.caption }}</figcaption>
+        <figcaption data-to="caption" data-photo-id="{{ cmp.before.id }}">{{ cmp.before.caption }}</figcaption>
       </figure>
       <span class="compare-arrow" aria-hidden="true">→</span>
       <figure>
@@ -84,7 +85,7 @@
           <img src="{{ cmp.after.l_jpg }}" width="{{ cmp.after.lg_w }}" height="{{ cmp.after.lg_h }}"
                alt="{{ cmp.after.store }} {{ cmp.after.caption }}" loading="lazy" decoding="async">
         </picture>
-        <figcaption>{{ cmp.after.caption }}</figcaption>
+        <figcaption data-to="caption" data-photo-id="{{ cmp.after.id }}">{{ cmp.after.caption }}</figcaption>
       </figure>
     </div>
   </div>
@@ -100,7 +101,7 @@
     </div>
     <div class="photo-masonry" id="project-photos">
       {% for c in cards %}
-      <a class="photo-tile" href="{{ c.href }}" data-lb="{{ loop.index0 }}"
+      <a class="photo-tile" href="{{ c.href }}" data-lb="{{ loop.index0 }}" data-photo-id="{{ c.id }}"
          data-webp="{{ c.l_webp }}" data-jpg="{{ c.l_jpg }}" data-alt="{{ c.alt }}" data-caption="{{ c.caption }}">
         <span class="photo-tile-media" style="aspect-ratio:{{ c.ar_box }}">
           <picture>
@@ -109,7 +110,7 @@
                  alt="{{ c.alt }}" loading="lazy" decoding="async">
           </picture>
         </span>
-        <span class="photo-tile-cap">{{ c.caption }}</span>
+        <span class="photo-tile-cap" data-to="caption" data-photo-id="{{ c.id }}">{{ c.caption }}</span>
       </a>
       {% endfor %}
     </div>
@@ -136,8 +137,8 @@
 <section class="section tight">
   <div class="wrap">
     <nav class="pager" aria-label="현장 이동">
-      {% if prev_p %}<a href="{{ url('works/' ~ prev_p.slug ~ '/') }}"><span>이전 현장</span>{{ prev_p.name }}</a>{% else %}<span></span>{% endif %}
-      {% if next_p %}<a class="next" href="{{ url('works/' ~ next_p.slug ~ '/') }}"><span>다음 현장</span>{{ next_p.name }}</a>{% endif %}
+      {% if prev_p %}<a href="{{ url('works/' ~ prev_p.slug ~ '/') }}"><span>이전 현장</span><span class="pg-name" data-to="name" data-slug="{{ prev_p.slug }}">{{ prev_p.name }}</span></a>{% else %}<span></span>{% endif %}
+      {% if next_p %}<a class="next" href="{{ url('works/' ~ next_p.slug ~ '/') }}"><span>다음 현장</span><span class="pg-name" data-to="name" data-slug="{{ next_p.slug }}">{{ next_p.name }}</span></a>{% endif %}
     </nav>
   </div>
 </section>
@@ -158,5 +159,5 @@
 {% endblock %}
 
 {% block scripts %}
-<script src="{{ asset('js/project.js') }}" defer></script>
+<script src="{{ asset('js/project.js') }}?v={{ v }}" defer></script>
 {% endblock %}

@@ -1,14 +1,20 @@
-/* 관리자 — 탭 전환, 시공사진 등록(드라이브·시트 저장, 사진별 설명), 견적문의 확인 */
+/* 관리자 — 탭 전환, 시공사진 등록(드라이브·시트 저장, 사진별 설명), 시공사례 글 수정, 견적문의 확인 */
 (function () {
   "use strict";
+  // 문의 확인·글 수정은 같은 관리자 비밀번호를 세션(이 페이지) 안에서 공유한다. 소스에는 값이 없다.
+  var sharedPw = "";
+  var unlockTextsWithPw = null;
+  var unlockInboxWithPw = null;
   var tabs = document.querySelectorAll("[data-tab]");
   tabs.forEach(function (t) {
     t.addEventListener("click", function () {
       tabs.forEach(function (x) { x.setAttribute("aria-pressed", x === t ? "true" : "false"); });
-      ["upload", "inbox", "help"].forEach(function (k) {
+      ["upload", "texts", "inbox", "help"].forEach(function (k) {
         var panel = document.getElementById("panel-" + k);
         if (panel) panel.hidden = k !== t.dataset.tab;
       });
+      if (t.dataset.tab === "texts" && typeof unlockTextsWithPw === "function") unlockTextsWithPw();
+      if (t.dataset.tab === "inbox" && typeof unlockInboxWithPw === "function") unlockInboxWithPw();
     });
   });
 
@@ -401,6 +407,7 @@
     var inboxFoot = document.getElementById("inbox-foot");
     var reloadBtn = document.getElementById("inbox-reload");
     var lastPw = "";
+    var inboxOpened = false;
 
     function sayInbox(text, kind) {
       inboxMsg.textContent = text;
@@ -517,7 +524,12 @@
       fetch(url, { method: "GET", redirect: "follow" })
         .then(function (res) { return res.json(); })
         .catch(function () { return loadJsonp(pw); })
-        .then(applyData)
+        .then(function (data) {
+          if (applyData(data)) {
+            sharedPw = pw;
+            inboxOpened = true;
+          }
+        })
         .catch(function () {
           sayInbox("불러오지 못했습니다. 인터넷 연결을 확인하시고 다시 시도해 주세요.");
         })
@@ -544,5 +556,439 @@
         if (lastPw) loadInbox(lastPw);
       });
     }
+
+    // 다른 탭(글 수정)에서 비밀번호를 먼저 맞췄으면 다시 묻지 않고 바로 연다.
+    unlockInboxWithPw = function () {
+      if (!sharedPw || inboxOpened) return;
+      lastPw = sharedPw;
+      loadInbox(sharedPw);
+    };
+  }
+
+  /* ------------------------------------------------------ 시공사례 글 수정 */
+  var textsPanel = document.getElementById("panel-texts");
+  if (textsPanel) {
+    var tApi = textsPanel.dataset.api || "";
+    var metaUrl = textsPanel.dataset.metaUrl || "";
+    var tForm = document.getElementById("texts-form");
+    var tPw = document.getElementById("texts-pw");
+    var tBtn = document.getElementById("texts-btn");
+    var tMsg = document.getElementById("texts-msg");
+    var tBrowser = document.getElementById("texts-browser");
+    var tList = document.getElementById("texts-list");
+    var tSearch = document.getElementById("texts-search");
+    var tCount = document.getElementById("texts-count");
+    var tEditor = document.getElementById("texts-editor");
+    var tEdThumb = document.getElementById("to-ed-thumb");
+    var tEdTitle = document.getElementById("to-ed-title");
+    var tEdSub = document.getElementById("to-ed-sub");
+    var tEditForm = document.getElementById("to-form");
+    var tName = document.getElementById("to-name");
+    var tArea = document.getElementById("to-area");
+    var tTagline = document.getElementById("to-tagline");
+    var tSummary = document.getElementById("to-summary");
+    var tStory = document.getElementById("to-story");
+    var tTags = document.getElementById("to-tags");
+    var tCaps = document.getElementById("to-caps");
+    var tSave = document.getElementById("to-save");
+    var tBack = document.getElementById("to-back");
+    var tBack2 = document.getElementById("to-back2");
+    var tReset = document.getElementById("to-reset");
+    var tEditMsg = document.getElementById("to-msg");
+    var tDone = document.getElementById("to-done");
+    var tView = document.getElementById("to-view");
+
+    var CACHE_KEY = "euratcha_text_overrides_v1";
+    var projects = [];
+    var bySlug = {};
+    var overrides = {};
+    var textsVerified = false;
+    var textsLoading = false;
+    var textsLoaded = false;
+    var currentSlug = "";
+    var textSaving = false;
+
+    function sayTexts(text, kind) {
+      tMsg.textContent = text;
+      tMsg.className = "form-msg show " + (kind || "info");
+    }
+    function clearTextsMsg() {
+      tMsg.className = "form-msg";
+      tMsg.textContent = "";
+    }
+    function sayEdit(text, kind) {
+      tEditMsg.textContent = text;
+      tEditMsg.className = "form-msg show " + (kind || "info");
+    }
+    function clearEditMsg() {
+      tEditMsg.className = "form-msg";
+      tEditMsg.textContent = "";
+    }
+    function el(tag, cls, text) {
+      var n = document.createElement(tag);
+      if (cls) n.className = cls;
+      if (text !== undefined && text !== null) n.textContent = text;
+      return n;
+    }
+
+    function tUrl(extra) {
+      return tApi + (tApi.indexOf("?") >= 0 ? "&" : "?") + extra;
+    }
+
+    function tJsonp(url) {
+      return new Promise(function (resolve, reject) {
+        var cb = "__euratchaEdit" + Date.now() + Math.floor(Math.random() * 1000);
+        var s = document.createElement("script");
+        var timer = setTimeout(function () { cleanup(); reject(new Error("timeout")); }, 12000);
+        function cleanup() {
+          clearTimeout(timer);
+          try { delete window[cb]; } catch (err) { window[cb] = undefined; }
+          if (s.parentNode) s.parentNode.removeChild(s);
+        }
+        window[cb] = function (data) { cleanup(); resolve(data); };
+        s.onerror = function () { cleanup(); reject(new Error("network")); };
+        s.src = url + "&callback=" + cb;
+        document.body.appendChild(s);
+      });
+    }
+
+    function tGet(url) {
+      if (typeof fetch !== "function") return tJsonp(url);
+      return fetch(url, { method: "GET", redirect: "follow", cache: "no-store" })
+        .then(function (res) { if (!res.ok) throw new Error("http"); return res.json(); })
+        .catch(function () { return tJsonp(url); });
+    }
+
+    function tPost(payload, timeoutMs) {
+      if (!tApi) return Promise.reject(new Error("연결 정보가 없습니다."));
+      var ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+      var timedOut = false;
+      var timer = ctrl ? setTimeout(function () { timedOut = true; ctrl.abort(); }, timeoutMs || 45000) : null;
+      return fetch(tApi, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload),
+        redirect: "follow",
+        signal: ctrl ? ctrl.signal : undefined
+      }).then(function (res) {
+        if (timer) clearTimeout(timer);
+        return res.text().then(function (text) {
+          var data = null;
+          try { data = JSON.parse(text); } catch (err) {}
+          if (!data) throw new Error("서버가 이상한 응답을 보냈습니다. 잠시 후 다시 시도해 주세요.");
+          if (!data.ok) throw new Error(data.error || "저장하지 못했습니다.");
+          return data;
+        });
+      }, function () {
+        if (timer) clearTimeout(timer);
+        throw new Error(timedOut || (ctrl && ctrl.signal && ctrl.signal.aborted)
+          ? "시간이 너무 오래 걸려 멈췄습니다. 다시 시도해 주세요."
+          : "인터넷 연결이 끊겼거나 저장하지 못했습니다.");
+      });
+    }
+
+    function readLocalOverrides() {
+      try {
+        var c = JSON.parse(localStorage.getItem(CACHE_KEY) || "null");
+        if (c && c.overrides && typeof c.overrides === "object") return c.overrides;
+      } catch (err) {}
+      return null;
+    }
+
+    function writeLocalOverrides(obj) {
+      try { localStorage.setItem(CACHE_KEY, JSON.stringify({ t: Date.now(), overrides: obj || {} })); } catch (err) {}
+    }
+
+    function merged(p) {
+      var ov = overrides[p.slug] || null;
+      return {
+        name: (ov && ov.name) ? ov.name : p.name,
+        area: ov ? (ov.area || "") : (p.region || ""),
+        tagline: ov ? (ov.tagline || "") : (p.tagline || ""),
+        summary: ov ? (ov.summary || "") : (p.summary || ""),
+        story: ov ? (ov.story || []) : (p.story || []),
+        tags: ov ? (ov.tags || []) : (p.tags || []),
+        captions: (ov && ov.captions) ? ov.captions : {},
+        changed: !!ov,
+        updatedAt: ov ? (ov.updatedAt || "") : ""
+      };
+    }
+
+    function loadMeta() {
+      if (projects.length) return Promise.resolve();
+      return fetch(metaUrl, { cache: "no-cache" }).then(function (r) {
+        if (!r.ok) throw new Error("meta");
+        return r.json();
+      }).then(function (d) {
+        projects = (d && d.projects) || [];
+        bySlug = {};
+        projects.forEach(function (p) { bySlug[p.slug] = p; });
+      });
+    }
+
+    function loadOverrides() {
+      return tGet(tUrl("action=text_overrides&t=" + Date.now())).then(function (d) {
+        if (d && d.ok && d.overrides && typeof d.overrides === "object") {
+          overrides = d.overrides;
+          writeLocalOverrides(overrides);
+        }
+        return overrides;
+      });
+    }
+
+    function openTexts() {
+      clearTextsMsg();
+      tBrowser.hidden = false;
+      if (textsLoading) return;
+      if (textsLoaded) { renderList(); return; }
+      textsLoading = true;
+      tList.innerHTML = "";
+      tList.appendChild(el("p", "to-empty", "현장 목록을 불러오는 중…"));
+      Promise.all([loadMeta(), loadOverrides()]).then(function () {
+        textsLoading = false;
+        textsLoaded = true;
+        renderList();
+      }).catch(function () {
+        textsLoading = false;
+        tList.innerHTML = "";
+        tList.appendChild(el("p", "to-empty", "목록을 불러오지 못했습니다. 인터넷 연결을 확인하시고 다시 시도해 주세요."));
+      });
+    }
+
+    function renderList() {
+      var q = (tSearch && tSearch.value ? tSearch.value : "").trim().toLowerCase();
+      tList.innerHTML = "";
+      var shown = 0;
+      projects.forEach(function (p) {
+        var v = merged(p);
+        var hay = [v.name, v.area, p.industry, v.tagline, v.summary, v.story.join(" "),
+                   v.tags.join(" "), p.date].join(" ").toLowerCase();
+        if (q && hay.indexOf(q) < 0) return;
+        shown++;
+        var card = el("button", "to-card" + (v.changed ? " is-edited" : ""));
+        card.type = "button";
+        card.setAttribute("data-slug", p.slug);
+        var im = document.createElement("img");
+        im.src = p.cover.thumb;
+        im.alt = "";
+        im.loading = "lazy";
+        im.width = 96;
+        im.height = 72;
+        card.appendChild(im);
+        var body = el("span", "to-card-body");
+        var nameRow = el("span", "to-card-name");
+        nameRow.appendChild(document.createTextNode(v.name));
+        if (v.changed) nameRow.appendChild(el("span", "to-badge", "수정됨"));
+        body.appendChild(nameRow);
+        body.appendChild(el("span", "to-card-meta", (v.area ? v.area + " · " : "") + p.industry + (p.date ? " · " + p.date : "")));
+        if (v.summary) body.appendChild(el("span", "to-card-sum", v.summary));
+        card.appendChild(body);
+        card.addEventListener("click", function () { openEditor(p.slug); });
+        tList.appendChild(card);
+      });
+      if (tCount) {
+        tCount.textContent = q
+          ? "찾은 현장 " + shown + "곳 / 전체 " + projects.length + "곳"
+          : "전체 " + projects.length + "곳";
+      }
+      if (!shown) {
+        tList.appendChild(el("p", "to-empty", q
+          ? "‘" + tSearch.value.trim() + "’에 맞는 현장이 없습니다. 다른 말로 찾아보세요."
+          : "현장 목록이 비어 있습니다."));
+      }
+    }
+
+    function renderCaps(p, v) {
+      tCaps.innerHTML = "";
+      p.photos.forEach(function (ph, i) {
+        var row = el("div", "to-cap-row");
+        row.setAttribute("data-photo-id", ph.id);
+        var im = document.createElement("img");
+        im.src = ph.thumb;
+        im.alt = "";
+        im.loading = "lazy";
+        var inpId = "to-cap-" + ph.id;
+        var lab = el("label", "to-cap-label", "사진 " + (i + 1));
+        lab.setAttribute("for", inpId);
+        var inp = document.createElement("input");
+        inp.type = "text";
+        inp.id = inpId;
+        inp.className = "to-cap-input";
+        inp.maxLength = 200;
+        inp.autocomplete = "off";
+        inp.placeholder = "예) 야간 점등 모습";
+        var edited = v.captions && v.captions[ph.id] ? v.captions[ph.id] : "";
+        inp.value = edited || ph.caption || "";
+        inp.setAttribute("data-orig", ph.caption || "");
+        if (edited && edited !== (ph.caption || "")) row.classList.add("is-changed");
+        inp.addEventListener("input", function () {
+          row.classList.toggle("is-changed", inp.value.trim() !== (ph.caption || ""));
+        });
+        row.appendChild(im);
+        row.appendChild(lab);
+        row.appendChild(inp);
+        tCaps.appendChild(row);
+      });
+    }
+
+    function editorSub(p, v) {
+      return (v.area ? v.area + " · " : "") + p.industry + (p.date ? " · " + p.date : "");
+    }
+
+    function openEditor(slug) {
+      var p = bySlug[slug];
+      if (!p) return;
+      currentSlug = slug;
+      var v = merged(p);
+      tBrowser.hidden = true;
+      tEditor.hidden = false;
+      tEdThumb.src = p.cover.thumb;
+      tEdThumb.alt = "";
+      tEdTitle.textContent = v.name;
+      tEdSub.textContent = editorSub(p, v);
+      tName.value = v.name;
+      tArea.value = v.area;
+      tTagline.value = v.tagline;
+      tSummary.value = v.summary;
+      tStory.value = v.story.join("\n\n");
+      tTags.value = v.tags.join(" ");
+      renderCaps(p, v);
+      tDone.hidden = true;
+      clearEditMsg();
+      tReset.hidden = !v.changed;
+      tReset.disabled = false;
+      tSave.disabled = false;
+      tSave.textContent = "저장하기";
+      tView.href = p.href;
+      try { tEditor.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (err) {}
+    }
+
+    function backToList() {
+      tEditor.hidden = true;
+      tBrowser.hidden = false;
+      clearEditMsg();
+      currentSlug = "";
+      renderList();
+    }
+
+    function saveTexts() {
+      if (!currentSlug || textSaving) return;
+      var p = bySlug[currentSlug];
+      var name = tName.value.trim();
+      if (!name) { sayEdit("상호를 적어 주세요.", "err"); tName.focus(); return; }
+      var captions = {};
+      p.photos.forEach(function (ph) {
+        var inp = document.getElementById("to-cap-" + ph.id);
+        if (!inp) return;
+        var c = inp.value.trim();
+        if (c) captions[ph.id] = c;
+      });
+      var payload = {
+        kind: "text_edit", action: "save", pw: sharedPw, slug: currentSlug,
+        name: name,
+        area: tArea.value.trim(),
+        tagline: tTagline.value.trim(),
+        summary: tSummary.value.trim(),
+        story: tStory.value,
+        tags: tTags.value,
+        captions: captions
+      };
+      textSaving = true;
+      tSave.disabled = true;
+      tSave.textContent = "저장하는 중…";
+      tDone.hidden = true;
+      clearEditMsg();
+      tPost(payload, 45000).then(function (d) {
+        textSaving = false;
+        tSave.disabled = false;
+        tSave.textContent = "저장하기";
+        if (d && d.override) overrides[currentSlug] = d.override;
+        writeLocalOverrides(overrides);
+        var v = merged(p);
+        tEdTitle.textContent = v.name;
+        tEdSub.textContent = editorSub(p, v);
+        tReset.hidden = false;
+        tView.href = p.href;
+        tDone.hidden = false;
+        try { tDone.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (err) {}
+      }).catch(function (err) {
+        textSaving = false;
+        tSave.disabled = false;
+        tSave.textContent = "저장하기";
+        sayEdit((err && err.message) ? err.message : "저장하지 못했습니다. 잠시 후 다시 시도해 주세요.", "err");
+      });
+    }
+
+    function resetTexts() {
+      if (!currentSlug || textSaving) return;
+      var p = bySlug[currentSlug];
+      var nm = merged(p).name;
+      if (!window.confirm("‘" + nm + "’ 현장의 글을 원래 글로 되돌릴까요?\n수정한 상호·요약·본문·사진 설명이 모두 처음 내용으로 돌아갑니다.")) return;
+      textSaving = true;
+      tSave.disabled = true;
+      tReset.disabled = true;
+      clearEditMsg();
+      tPost({ kind: "text_edit", action: "reset", pw: sharedPw, slug: currentSlug }, 45000).then(function () {
+        textSaving = false;
+        delete overrides[currentSlug];
+        writeLocalOverrides(overrides);
+        tSave.disabled = false;
+        tReset.disabled = false;
+        openEditor(currentSlug);
+        sayEdit("원래 글로 되돌렸습니다.", "ok");
+      }).catch(function (err) {
+        textSaving = false;
+        tSave.disabled = false;
+        tReset.disabled = false;
+        sayEdit((err && err.message) ? err.message : "되돌리지 못했습니다. 잠시 후 다시 시도해 주세요.", "err");
+      });
+    }
+
+    if (tForm) {
+      tForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var pw = (tPw.value || "").trim();
+        if (!/^\d{4}$/.test(pw)) {
+          sayTexts("비밀번호 4자리 숫자를 넣어 주세요.", "err");
+          tPw.focus();
+          return;
+        }
+        sayTexts("비밀번호 확인 중…", "info");
+        tBtn.disabled = true;
+        tBtn.textContent = "여는 중…";
+        tGet(tUrl("action=check_pw&pw=" + encodeURIComponent(pw) + "&t=" + Date.now())).then(function (d) {
+          tBtn.disabled = false;
+          tBtn.textContent = "글 편집 열기";
+          if (d && d.ok) {
+            tPw.value = "";
+            sharedPw = pw;
+            textsVerified = true;
+            tForm.hidden = true;
+            openTexts();
+          } else {
+            sayTexts((d && d.error) || "비밀번호를 확인해 주세요.", "err");
+            tPw.select();
+          }
+        }).catch(function () {
+          tBtn.disabled = false;
+          tBtn.textContent = "글 편집 열기";
+          sayTexts("확인하지 못했습니다. 인터넷 연결을 확인하시고 다시 시도해 주세요.", "err");
+        });
+      });
+    }
+
+    if (tEditForm) tEditForm.addEventListener("submit", function (e) { e.preventDefault(); saveTexts(); });
+    if (tReset) tReset.addEventListener("click", resetTexts);
+    if (tBack) tBack.addEventListener("click", backToList);
+    if (tBack2) tBack2.addEventListener("click", backToList);
+    if (tSearch) tSearch.addEventListener("input", renderList);
+
+    // 다른 탭(문의 확인)에서 이미 비밀번호를 맞췄으면 다시 묻지 않고 바로 연다.
+    unlockTextsWithPw = function () {
+      if (!sharedPw || textsVerified) return;
+      textsVerified = true;
+      tForm.hidden = true;
+      openTexts();
+    };
   }
 })();
