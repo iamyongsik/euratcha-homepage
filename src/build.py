@@ -372,7 +372,7 @@ def main():
         og_image=absu("assets/img/og.jpg"), page_path="404.html")))
 
     # ---- sitemap / robots / _headers / CNAME
-    # 사진별 페이지 53개는 canonical로 현장 페이지에 정리하므로 sitemap에는 현장 페이지만 싣는다.
+    # 사진별 페이지는 canonical로 현장 페이지에 정리하므로 sitemap에는 현장 페이지만 싣는다.
     urls = [("", "1.0"), ("works/", "0.9")] + \
            [(f"works/{p['slug']}/", "0.8") for p in PROJECTS] + \
            [("about/", "0.6"), ("inquiry/", "0.8")]

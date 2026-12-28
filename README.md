@@ -7,7 +7,7 @@
 
 ```
 index.html                 홈 (첫 화면 · 최근 시공 · 시공항목 · 업종 · 진행과정 · 회사소개 · FAQ)
-works/index.html           시공사례 전체 (현장 카드 10장 기본 · 업종 타일 · 시공항목 칩 · 검색 · 「사진별 보기」 탭)
+works/index.html           시공사례 전체 (현장 카드 14장 기본 · 업종 타일 · 시공항목 칩 · 검색 · 「사진별 보기」 탭)
 works/photos.json          「사진별 보기」 탭 데이터(빌드 산출물 — 탭을 처음 열 때만 받는다)
 works/{slug}/index.html    현장(매장)별 페이지 — 대표 사진(무크롭) · 현장 정보 · 전·후 비교 · 사진 격자+라이트박스 · 비슷한 현장
 works/{id}/index.html      사진별 상세 페이지 — 고유 주소로 공유·검색 가능
@@ -16,7 +16,7 @@ inquiry/index.html         견적문의 (사진 5장 첨부)
 inquiry/thanks/index.html  접수 완료 안내
 admin/index.html           사진 등록 요청 · 문의 확인 안내 (검색 비노출)
 assets/                    css · js · 사진(webp + jpg)
-data/projects.json         시공사례 데이터(현장 10곳 · 사진 53컷)
+data/projects.json         시공사례 데이터(현장 14곳 · 사진 81컷)
 favicon.svg · sitemap.xml · robots.txt · CNAME · _headers
 src/                       생성기(파이썬) — build_data.py, build_images.py, build.py
 ```
@@ -26,7 +26,7 @@ src/                       생성기(파이썬) — build_data.py, build_images.
 ```bash
 python3 src/build_data.py      # 백업 원본 → data/projects.json
 python3 src/build_images.py    # 원본 사진 → assets/img (썸네일 720px / 큰 사진 1600px, webp+jpg)
-python3 src/build.py           # data → HTML 70쪽
+python3 src/build.py           # data → HTML 102쪽
 
 # 하위 경로 미리보기
 BASE=/euratcha-homepage/ python3 src/build.py
