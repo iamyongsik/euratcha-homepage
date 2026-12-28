@@ -116,6 +116,21 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://euratcha.co.kr/works/ajit/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://euratcha.co.kr/works/annyeongdongtan/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://euratcha.co.kr/works/annyeongbundang/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://euratcha.co.kr/about/</loc>
     <lastmod>2026-12-28</lastmod>
     <priority>0.6</priority>
