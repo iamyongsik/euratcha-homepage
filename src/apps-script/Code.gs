@@ -7,7 +7,11 @@
  *       · 구글 드라이브 '으랏차_시공사진_접수' 아래에 접수별 폴더를 만들어 사진 저장
  *       · 폴더 안에 _접수정보.json(상호·항목·사진별 설명 목록)도 함께 기록
  *       · 스프레드시트 '시공사진접수' 탭에 한 줄로 기록 (메일 발송 없음)
+ *   - 시공사례 글 수정(kind:'text_edit'): action = save → '시공사례글수정' 탭에 현장(slug)별 한 줄 저장(있으면 덮어씀)
+ *                                       action = reset → 해당 slug 행 삭제(원래 글로 되돌리기)
  *  doGet  : ?pw=비밀번호 가 맞으면 최근 문의 목록을 JSON(또는 JSONP)으로 반환
+ *           ?action=text_overrides → 공개: 수정된 시공사례 글 목록(비밀번호 불필요, JSONP callback 지원)
+ *           ?action=check_pw&pw=… → 관리자 비밀번호 확인용
  */
 var SHEET_ID = '1G20rW0kEFGujb1PsMxDbLK8Lq2nMu0dzXAtMoeek-hE';
 var SHEET_NAME = '문의';
@@ -26,6 +30,20 @@ var PHOTO_MAX_COUNT = 10;
 var PHOTO_MAX_BYTES = 5 * 1024 * 1024;                        // 사진 한 장 최대 5MB
 var PHOTO_SESSION_PREFIX = 'photo_sess_';
 var PHOTO_SESSION_TTL_MS = 24 * 60 * 60 * 1000;               // 24시간 지난 임시 세션 정리
+
+/* ---- 시공사례 글 수정(관리자) ---- */
+var TEXT_SHEET_NAME = '시공사례글수정';
+var TEXT_HEADERS = ['slug', '수정시각', '상호(name)', '지역(area)', '한줄요약(tagline)', '목록요약(summary)', '본문(story_json)', '태그(tags_json)', '사진캡션(captions_json)'];
+var TEXT_MAX_NAME = 60;
+var TEXT_MAX_AREA = 60;
+var TEXT_MAX_TAGLINE = 120;
+var TEXT_MAX_SUMMARY = 300;
+var TEXT_MAX_PARAS = 10;
+var TEXT_MAX_PARA = 800;
+var TEXT_MAX_TAGS = 15;
+var TEXT_MAX_TAG = 30;
+var TEXT_MAX_CAPTIONS = 80;
+var TEXT_MAX_CAPTION = 200;
 
 function jsonOut_(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj))
@@ -77,6 +95,7 @@ function doPost(e) {
     var p = parseBody_(e);
     if (str_(p.website)) return jsonOut_({ ok: true });
     if (str_(p.kind) === 'photo') return handlePhoto_(p);
+    if (str_(p.kind) === 'text_edit') return handleTextEdit_(p);
 
     var name = str_(p.name || p['이름·상호'], 60);
     var tel = str_(p.tel || p['연락처'], 30);
@@ -158,6 +177,19 @@ function doGet(e) {
   };
 
   var pw = str_((e && e.parameter) ? e.parameter.pw : '');
+  var action = str_((e && e.parameter) ? (e.parameter.action || e.parameter.kind) : '');
+  if (action === 'text_overrides') {
+    try {
+      return respond({ ok: true, overrides: readTextOverrides_() });
+    } catch (err) {
+      return respond({ ok: false, error: String(err) });
+    }
+  }
+  if (action === 'check_pw') {
+    return respond(pw === ADMIN_PW
+      ? { ok: true }
+      : { ok: false, error: '비밀번호를 확인해 주세요.' });
+  }
   if (pw !== ADMIN_PW) {
     return respond({ ok: false, error: '비밀번호를 확인해 주세요.' });
   }
@@ -492,6 +524,202 @@ function photoFinish_(p) {
     folderUrl: meta.folderUrl,
     files: list
   });
+}
+
+/* ======================================================================
+ *  시공사례 글 수정(관리자) — 스프레드시트 '시공사례글수정' 탭에 slug별 한 줄 저장
+ * ====================================================================== */
+
+function handleTextEdit_(p) {
+  if (str_(p.pw) !== ADMIN_PW) {
+    return jsonOut_({ ok: false, error: '비밀번호를 확인해 주세요.' });
+  }
+  var action = str_(p.action, 20);
+  try {
+    if (action === 'save') return textSave_(p);
+    if (action === 'reset') return textReset_(p);
+    return jsonOut_({ ok: false, error: '알 수 없는 요청입니다.' });
+  } catch (err) {
+    return jsonOut_({ ok: false, error: '저장 중 문제가 생겼습니다: ' + String(err) });
+  }
+}
+
+function getTextSheet_(create) {
+  var ss = SpreadsheetApp.openById(SHEET_ID);
+  var sh = ss.getSheetByName(TEXT_SHEET_NAME);
+  if (!sh && create) {
+    sh = ss.insertSheet(TEXT_SHEET_NAME);
+    sh.appendRow(TEXT_HEADERS);
+    sh.setFrozenRows(1);
+    sh.getRange(1, 1, 1, TEXT_HEADERS.length).setFontWeight('bold');
+    sh.setColumnWidth(1, 130);
+    sh.setColumnWidth(2, 140);
+    sh.setColumnWidth(3, 170);
+    sh.setColumnWidth(4, 120);
+    sh.setColumnWidth(5, 320);
+    sh.setColumnWidth(6, 320);
+    sh.setColumnWidth(7, 460);
+    sh.setColumnWidth(8, 300);
+    sh.setColumnWidth(9, 460);
+  }
+  return sh;
+}
+
+function textCell_(v) {
+  var s = str_(v);
+  // 시트 수식 방지용으로 붙인 맨 앞 작은따옴표 제거 (=, +, -, @ 로 시작하는 글)
+  if (/^'[=+\-@]/.test(s)) s = s.substring(1);
+  return s;
+}
+
+function parseJsonArr_(v) {
+  var s = str_(v);
+  if (!s) return [];
+  try {
+    var a = JSON.parse(s);
+    if (!Array.isArray(a)) return [];
+    var out = [];
+    for (var i = 0; i < a.length; i++) {
+      var t = str_(a[i]);
+      if (t) out.push(t);
+    }
+    return out;
+  } catch (err) {
+    return [];
+  }
+}
+
+function parseJsonObj_(v) {
+  var s = str_(v);
+  if (!s) return {};
+  try {
+    var o = JSON.parse(s);
+    return (o && typeof o === 'object' && !Array.isArray(o)) ? o : {};
+  } catch (err) {
+    return {};
+  }
+}
+
+function normStory_(v) {
+  var list = [];
+  if (Array.isArray(v)) list = v;
+  else if (typeof v === 'string') list = v.split(/\n\s*\n/);
+  var out = [];
+  for (var i = 0; i < list.length && out.length < TEXT_MAX_PARAS; i++) {
+    var s = String(list[i] === null || list[i] === undefined ? '' : list[i])
+      .replace(/\r/g, '').replace(/\s*\n\s*/g, ' ').trim();
+    if (s.length > TEXT_MAX_PARA) s = s.substring(0, TEXT_MAX_PARA);
+    if (s) out.push(s);
+  }
+  return out;
+}
+
+function normTags_(v) {
+  var joined = Array.isArray(v) ? v.join(',') : (typeof v === 'string' ? v : '');
+  var parts = joined.split(/[,\s]+/);
+  var seen = {};
+  var out = [];
+  for (var i = 0; i < parts.length && out.length < TEXT_MAX_TAGS; i++) {
+    var t = str_(parts[i], TEXT_MAX_TAG);
+    if (!t || seen[t]) continue;
+    seen[t] = true;
+    out.push(t);
+  }
+  return out;
+}
+
+function normCaptions_(v) {
+  var out = {};
+  if (!v || typeof v !== 'object') return out;
+  var keys = Object.keys(v);
+  for (var i = 0; i < keys.length && i < TEXT_MAX_CAPTIONS; i++) {
+    var k = String(keys[i]);
+    if (!/^[A-Za-z0-9_-]{1,40}$/.test(k)) continue;
+    var c = str_(v[k], TEXT_MAX_CAPTION).replace(/\s*\n\s*/g, ' ');
+    if (c) out[k] = c;
+  }
+  return out;
+}
+
+function findTextRow_(sheet, slug) {
+  var last = sheet.getLastRow();
+  if (last < 2) return 0;
+  var vals = sheet.getRange(2, 1, last - 1, 1).getValues();
+  for (var i = 0; i < vals.length; i++) {
+    if (str_(vals[i][0]) === slug) return i + 2;
+  }
+  return 0;
+}
+
+function readTextOverrides_() {
+  var out = {};
+  var sh = getTextSheet_(false);
+  if (!sh) return out;
+  var last = sh.getLastRow();
+  if (last < 2) return out;
+  var n = TEXT_HEADERS.length;
+  var values = sh.getRange(2, 1, last - 1, n).getValues();
+  for (var i = 0; i < values.length; i++) {
+    var r = values[i];
+    var slug = str_(r[0]);
+    if (!slug) continue;
+    out[slug] = {
+      name: textCell_(r[2]),
+      area: textCell_(r[3]),
+      tagline: textCell_(r[4]),
+      summary: textCell_(r[5]),
+      story: parseJsonArr_(r[6]),
+      tags: parseJsonArr_(r[7]),
+      captions: parseJsonObj_(r[8]),
+      updatedAt: cellText_(r[1])
+    };
+  }
+  return out;
+}
+
+function textSave_(p) {
+  var slug = str_(p.slug, 60).toLowerCase();
+  if (!/^[a-z0-9][a-z0-9-]{0,59}$/.test(slug)) {
+    return jsonOut_({ ok: false, error: '현장 주소가 올바르지 않습니다.' });
+  }
+  var name = str_(p.name, TEXT_MAX_NAME);
+  if (!name) return jsonOut_({ ok: false, error: '상호를 적어 주세요.' });
+  var area = str_(p.area, TEXT_MAX_AREA);
+  var tagline = str_(p.tagline, TEXT_MAX_TAGLINE);
+  var summary = str_(p.summary, TEXT_MAX_SUMMARY);
+  var story = normStory_(p.story);
+  var tags = normTags_(p.tags);
+  var captions = normCaptions_(p.captions);
+
+  var sheet = getTextSheet_(true);
+  var row = findTextRow_(sheet, slug);
+  if (!row) row = Math.max(sheet.getLastRow() + 1, 2);
+  var now = fmtNow_();
+  sheet.getRange(row, 1, 1, TEXT_HEADERS.length).setNumberFormat('@');
+  sheet.getRange(row, 1, 1, TEXT_HEADERS.length).setValues([[
+    slug, now, safeCell_(name), safeCell_(area), safeCell_(tagline), safeCell_(summary),
+    JSON.stringify(story), JSON.stringify(tags), JSON.stringify(captions)
+  ]]);
+  return jsonOut_({
+    ok: true, slug: slug, updatedAt: now,
+    override: {
+      name: name, area: area, tagline: tagline, summary: summary,
+      story: story, tags: tags, captions: captions, updatedAt: now
+    }
+  });
+}
+
+function textReset_(p) {
+  var slug = str_(p.slug, 60).toLowerCase();
+  if (!/^[a-z0-9][a-z0-9-]{0,59}$/.test(slug)) {
+    return jsonOut_({ ok: false, error: '현장 주소가 올바르지 않습니다.' });
+  }
+  var sheet = getTextSheet_(false);
+  if (sheet) {
+    var row = findTextRow_(sheet, slug);
+    if (row) sheet.deleteRow(row);
+  }
+  return jsonOut_({ ok: true, slug: slug, reset: true });
 }
 
 /** 드라이브 연결·권한 확인용 (스크립트 편집기에서 실행 → Drive 권한 승인) */
