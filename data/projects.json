@@ -39,8 +39,8 @@
   ]
  },
  "stats": {
-  "projects": 14,
-  "photos": 81,
+  "projects": 16,
+  "photos": 91,
   "industries": 5
  },
  "projects": [
@@ -1815,6 +1815,218 @@
      "lg_h": 1200
     }
    ]
+  },
+  {
+   "slug": "detailon",
+   "name": "디테일온",
+   "region": "인천 서해구 봉수대로",
+   "industry": "프랜차이즈·기업",
+   "tagline": "기존 간판 재설치에 LED 채널간판을 더한 차량 디테일링 샵",
+   "summary": "인천 서해구 봉수대로의 차량 세차·디테일링 관리샵 'Detail ON'에 기존 간판을 재설치하고 LED 채널간판을 추가로 달았습니다. 상호와 전화번호, 좌우 안내판까지 챙겨 매장에서 하는 일을 한눈에 보이게 했습니다.",
+   "story": [
+    "인천 서해구 봉수대로, 차량 세차·디테일링 관리샵 'Detail ON'입니다. 기존에 쓰던 간판은 재설치하고, LED 채널간판을 추가로 설치했습니다.",
+    "매장 상단 가운데에는 노란 원형을 강조한 'Detail ON' 상호를 올리고, 그 아래에는 전화번호(010-2323-9523)를 노란 띠로 달았습니다. 양쪽에는 '디테일링 광택 유리막코팅 실내크리닝', '산화막까지 셀프 PPF 블랙박스 보험수리' 안내판을 놓아 매장에서 하는 일을 먼저 알 수 있습니다.",
+    "아래쪽 검정 파사드에는 'GYEON CERTIFIED DETAILER', 'Detail ON', 'PRIM-MAKEN' 표기를 나란히 반복 배치했고, 오른쪽에는 시술 항목을 적은 'MASTER MAX' 세로 안내판을 세웠습니다. 상호와 안내판이 매장 정면을 채워, 멀리서도 어떤 매장인지 알아볼 수 있습니다."
+   ],
+   "tags": [
+    "#LED채널간판",
+    "#채널간판",
+    "#차량디테일링",
+    "#세차장간판",
+    "#인천"
+   ],
+   "items": [
+    "LED채널간판"
+   ],
+   "cover": "w76",
+   "photos": [
+    {
+     "id": "w76",
+     "src": "backups/euratcha_20261228/detailon/01_디테일온.jpg",
+     "caption": "Detail ON 상호 간판과 양쪽 안내판",
+     "items": [
+      "LED채널간판"
+     ],
+     "w": 1920,
+     "h": 1081,
+     "date": "2026-12",
+     "featured": false,
+     "thumb_w": 720,
+     "thumb_h": 405,
+     "lg_w": 1600,
+     "lg_h": 901
+    },
+    {
+     "id": "w77",
+     "src": "backups/euratcha_20261228/detailon/02_디테일온.jpg",
+     "caption": "매장 정면 전경",
+     "items": [
+      "LED채널간판"
+     ],
+     "w": 1920,
+     "h": 1081,
+     "date": "2026-12",
+     "featured": false,
+     "thumb_w": 720,
+     "thumb_h": 405,
+     "lg_w": 1600,
+     "lg_h": 901
+    },
+    {
+     "id": "w78",
+     "src": "backups/euratcha_20261228/detailon/03_디테일온.jpg",
+     "caption": "매장 외관 · 사선에서",
+     "items": [
+      "LED채널간판"
+     ],
+     "w": 1920,
+     "h": 1081,
+     "date": "2026-12",
+     "featured": false,
+     "thumb_w": 720,
+     "thumb_h": 405,
+     "lg_w": 1600,
+     "lg_h": 901
+    }
+   ]
+  },
+  {
+   "slug": "littledonghwa",
+   "name": "리틀동화어린이집",
+   "region": "경기 수원시 권선구",
+   "industry": "학원·교육",
+   "tagline": "알록달록 30T 도색 고무스카시로 만든 어린이집 입구 간판",
+   "summary": "경기도 수원시 권선구 리틀동화어린이집 입구 위 나무 판자에 30T 도색 고무스카시 간판을 설치했습니다. 오리 캐릭터와 알록달록한 상호, 전화번호를 달아 어린이집 입구에서 먼저 눈에 들어옵니다.",
+   "story": [
+    "경기도 수원시 권선구, 리틀동화어린이집 입구 위 나무 판자에 30T 도색 고무스카시 간판을 설치했습니다. 오리 캐릭터와 '리틀동화어린이집' 글자를 글자마다 다른 색으로 도색해 어린이집 분위기를 살렸습니다.",
+    "글자 아래에는 'T.548-4436' 전화번호를 흰색 판에 따로 붙여, 입구를 찾은 분이 바로 확인할 수 있게 했습니다.",
+    "설치된 나무에 단차가 있어 실리콘 작업을 두껍게 마감했습니다. 글자 가장자리와 나무 사이를 두껍게 채운 마감은 가까이에서 찍은 사진으로 확인할 수 있습니다."
+   ],
+   "tags": [
+    "#고무스카시",
+    "#도색스카시",
+    "#어린이집간판",
+    "#어린이집",
+    "#수원"
+   ],
+   "items": [
+    "스카시·갈바·레이저"
+   ],
+   "cover": "w83",
+   "photos": [
+    {
+     "id": "w83",
+     "src": "backups/euratcha_20261228/littledonghwa/05_리틀동화어린이집.jpg",
+     "caption": "입구 간판 · 가까이에서",
+     "items": [
+      "스카시·갈바·레이저"
+     ],
+     "w": 1920,
+     "h": 1081,
+     "date": "2026-12",
+     "featured": false,
+     "thumb_w": 720,
+     "thumb_h": 405,
+     "lg_w": 1600,
+     "lg_h": 901
+    },
+    {
+     "id": "w84",
+     "src": "backups/euratcha_20261228/littledonghwa/06_리틀동화어린이집.jpg",
+     "caption": "어린이집 입구 정면 전경",
+     "items": [
+      "스카시·갈바·레이저"
+     ],
+     "w": 1920,
+     "h": 1081,
+     "date": "2026-12",
+     "featured": false,
+     "thumb_w": 720,
+     "thumb_h": 405,
+     "lg_w": 1600,
+     "lg_h": 901
+    },
+    {
+     "id": "w85",
+     "src": "backups/euratcha_20261228/littledonghwa/07_리틀동화어린이집.jpg",
+     "caption": "건물 입구 · 사선에서",
+     "items": [
+      "스카시·갈바·레이저"
+     ],
+     "w": 1920,
+     "h": 1081,
+     "date": "2026-12",
+     "featured": false,
+     "thumb_w": 720,
+     "thumb_h": 405,
+     "lg_w": 1600,
+     "lg_h": 901
+    },
+    {
+     "id": "w79",
+     "src": "backups/euratcha_20261228/littledonghwa/01_리틀동화어린이집.jpg",
+     "caption": "노란 글자와 나무 사이 두꺼운 실리콘 마감",
+     "items": [
+      "스카시·갈바·레이저"
+     ],
+     "w": 1920,
+     "h": 1081,
+     "date": "2026-12",
+     "featured": false,
+     "thumb_w": 720,
+     "thumb_h": 405,
+     "lg_w": 1600,
+     "lg_h": 901
+    },
+    {
+     "id": "w80",
+     "src": "backups/euratcha_20261228/littledonghwa/02_리틀동화어린이집.jpg",
+     "caption": "분홍 글자와 나무 사이 실리콘 마감",
+     "items": [
+      "스카시·갈바·레이저"
+     ],
+     "w": 1920,
+     "h": 1081,
+     "date": "2026-12",
+     "featured": false,
+     "thumb_w": 720,
+     "thumb_h": 405,
+     "lg_w": 1600,
+     "lg_h": 901
+    },
+    {
+     "id": "w81",
+     "src": "backups/euratcha_20261228/littledonghwa/03_리틀동화어린이집.jpg",
+     "caption": "흰색·주황 글자 옆면의 실리콘 마감",
+     "items": [
+      "스카시·갈바·레이저"
+     ],
+     "w": 1081,
+     "h": 1920,
+     "date": "2026-12",
+     "featured": false,
+     "thumb_w": 405,
+     "thumb_h": 720,
+     "lg_w": 901,
+     "lg_h": 1600
+    },
+    {
+     "id": "w82",
+     "src": "backups/euratcha_20261228/littledonghwa/04_리틀동화어린이집.jpg",
+     "caption": "초록 글자와 나무 사이 실리콘 마감",
+     "items": [
+      "스카시·갈바·레이저"
+     ],
+     "w": 1920,
+     "h": 1081,
+     "date": "2026-12",
+     "featured": false,
+     "thumb_w": 720,
+     "thumb_h": 405,
+     "lg_w": 1600,
+     "lg_h": 901
+    }
+   ]
   }
  ],
  "photos": [
@@ -1998,6 +2210,206 @@
    "thumb_h": 720,
    "lg_w": 901,
    "lg_h": 1600
+  },
+  {
+   "id": "w85",
+   "src": "backups/euratcha_20261228/littledonghwa/07_리틀동화어린이집.jpg",
+   "caption": "건물 입구 · 사선에서",
+   "items": [
+    "스카시·갈바·레이저"
+   ],
+   "w": 1920,
+   "h": 1081,
+   "date": "2026-12",
+   "featured": false,
+   "store": "리틀동화어린이집",
+   "slug": "littledonghwa",
+   "industry": "학원·교육",
+   "summary": "경기도 수원시 권선구 리틀동화어린이집 입구 위 나무 판자에 30T 도색 고무스카시 간판을 설치했습니다. 오리 캐릭터와 알록달록한 상호, 전화번호를 달아 어린이집 입구에서 먼저 눈에 들어옵니다.",
+   "thumb_w": 720,
+   "thumb_h": 405,
+   "lg_w": 1600,
+   "lg_h": 901
+  },
+  {
+   "id": "w84",
+   "src": "backups/euratcha_20261228/littledonghwa/06_리틀동화어린이집.jpg",
+   "caption": "어린이집 입구 정면 전경",
+   "items": [
+    "스카시·갈바·레이저"
+   ],
+   "w": 1920,
+   "h": 1081,
+   "date": "2026-12",
+   "featured": false,
+   "store": "리틀동화어린이집",
+   "slug": "littledonghwa",
+   "industry": "학원·교육",
+   "summary": "경기도 수원시 권선구 리틀동화어린이집 입구 위 나무 판자에 30T 도색 고무스카시 간판을 설치했습니다. 오리 캐릭터와 알록달록한 상호, 전화번호를 달아 어린이집 입구에서 먼저 눈에 들어옵니다.",
+   "thumb_w": 720,
+   "thumb_h": 405,
+   "lg_w": 1600,
+   "lg_h": 901
+  },
+  {
+   "id": "w83",
+   "src": "backups/euratcha_20261228/littledonghwa/05_리틀동화어린이집.jpg",
+   "caption": "입구 간판 · 가까이에서",
+   "items": [
+    "스카시·갈바·레이저"
+   ],
+   "w": 1920,
+   "h": 1081,
+   "date": "2026-12",
+   "featured": false,
+   "store": "리틀동화어린이집",
+   "slug": "littledonghwa",
+   "industry": "학원·교육",
+   "summary": "경기도 수원시 권선구 리틀동화어린이집 입구 위 나무 판자에 30T 도색 고무스카시 간판을 설치했습니다. 오리 캐릭터와 알록달록한 상호, 전화번호를 달아 어린이집 입구에서 먼저 눈에 들어옵니다.",
+   "thumb_w": 720,
+   "thumb_h": 405,
+   "lg_w": 1600,
+   "lg_h": 901
+  },
+  {
+   "id": "w82",
+   "src": "backups/euratcha_20261228/littledonghwa/04_리틀동화어린이집.jpg",
+   "caption": "초록 글자와 나무 사이 실리콘 마감",
+   "items": [
+    "스카시·갈바·레이저"
+   ],
+   "w": 1920,
+   "h": 1081,
+   "date": "2026-12",
+   "featured": false,
+   "store": "리틀동화어린이집",
+   "slug": "littledonghwa",
+   "industry": "학원·교육",
+   "summary": "경기도 수원시 권선구 리틀동화어린이집 입구 위 나무 판자에 30T 도색 고무스카시 간판을 설치했습니다. 오리 캐릭터와 알록달록한 상호, 전화번호를 달아 어린이집 입구에서 먼저 눈에 들어옵니다.",
+   "thumb_w": 720,
+   "thumb_h": 405,
+   "lg_w": 1600,
+   "lg_h": 901
+  },
+  {
+   "id": "w81",
+   "src": "backups/euratcha_20261228/littledonghwa/03_리틀동화어린이집.jpg",
+   "caption": "흰색·주황 글자 옆면의 실리콘 마감",
+   "items": [
+    "스카시·갈바·레이저"
+   ],
+   "w": 1081,
+   "h": 1920,
+   "date": "2026-12",
+   "featured": false,
+   "store": "리틀동화어린이집",
+   "slug": "littledonghwa",
+   "industry": "학원·교육",
+   "summary": "경기도 수원시 권선구 리틀동화어린이집 입구 위 나무 판자에 30T 도색 고무스카시 간판을 설치했습니다. 오리 캐릭터와 알록달록한 상호, 전화번호를 달아 어린이집 입구에서 먼저 눈에 들어옵니다.",
+   "thumb_w": 405,
+   "thumb_h": 720,
+   "lg_w": 901,
+   "lg_h": 1600
+  },
+  {
+   "id": "w80",
+   "src": "backups/euratcha_20261228/littledonghwa/02_리틀동화어린이집.jpg",
+   "caption": "분홍 글자와 나무 사이 실리콘 마감",
+   "items": [
+    "스카시·갈바·레이저"
+   ],
+   "w": 1920,
+   "h": 1081,
+   "date": "2026-12",
+   "featured": false,
+   "store": "리틀동화어린이집",
+   "slug": "littledonghwa",
+   "industry": "학원·교육",
+   "summary": "경기도 수원시 권선구 리틀동화어린이집 입구 위 나무 판자에 30T 도색 고무스카시 간판을 설치했습니다. 오리 캐릭터와 알록달록한 상호, 전화번호를 달아 어린이집 입구에서 먼저 눈에 들어옵니다.",
+   "thumb_w": 720,
+   "thumb_h": 405,
+   "lg_w": 1600,
+   "lg_h": 901
+  },
+  {
+   "id": "w79",
+   "src": "backups/euratcha_20261228/littledonghwa/01_리틀동화어린이집.jpg",
+   "caption": "노란 글자와 나무 사이 두꺼운 실리콘 마감",
+   "items": [
+    "스카시·갈바·레이저"
+   ],
+   "w": 1920,
+   "h": 1081,
+   "date": "2026-12",
+   "featured": false,
+   "store": "리틀동화어린이집",
+   "slug": "littledonghwa",
+   "industry": "학원·교육",
+   "summary": "경기도 수원시 권선구 리틀동화어린이집 입구 위 나무 판자에 30T 도색 고무스카시 간판을 설치했습니다. 오리 캐릭터와 알록달록한 상호, 전화번호를 달아 어린이집 입구에서 먼저 눈에 들어옵니다.",
+   "thumb_w": 720,
+   "thumb_h": 405,
+   "lg_w": 1600,
+   "lg_h": 901
+  },
+  {
+   "id": "w78",
+   "src": "backups/euratcha_20261228/detailon/03_디테일온.jpg",
+   "caption": "매장 외관 · 사선에서",
+   "items": [
+    "LED채널간판"
+   ],
+   "w": 1920,
+   "h": 1081,
+   "date": "2026-12",
+   "featured": false,
+   "store": "디테일온",
+   "slug": "detailon",
+   "industry": "프랜차이즈·기업",
+   "summary": "인천 서해구 봉수대로의 차량 세차·디테일링 관리샵 'Detail ON'에 기존 간판을 재설치하고 LED 채널간판을 추가로 달았습니다. 상호와 전화번호, 좌우 안내판까지 챙겨 매장에서 하는 일을 한눈에 보이게 했습니다.",
+   "thumb_w": 720,
+   "thumb_h": 405,
+   "lg_w": 1600,
+   "lg_h": 901
+  },
+  {
+   "id": "w77",
+   "src": "backups/euratcha_20261228/detailon/02_디테일온.jpg",
+   "caption": "매장 정면 전경",
+   "items": [
+    "LED채널간판"
+   ],
+   "w": 1920,
+   "h": 1081,
+   "date": "2026-12",
+   "featured": false,
+   "store": "디테일온",
+   "slug": "detailon",
+   "industry": "프랜차이즈·기업",
+   "summary": "인천 서해구 봉수대로의 차량 세차·디테일링 관리샵 'Detail ON'에 기존 간판을 재설치하고 LED 채널간판을 추가로 달았습니다. 상호와 전화번호, 좌우 안내판까지 챙겨 매장에서 하는 일을 한눈에 보이게 했습니다.",
+   "thumb_w": 720,
+   "thumb_h": 405,
+   "lg_w": 1600,
+   "lg_h": 901
+  },
+  {
+   "id": "w76",
+   "src": "backups/euratcha_20261228/detailon/01_디테일온.jpg",
+   "caption": "Detail ON 상호 간판과 양쪽 안내판",
+   "items": [
+    "LED채널간판"
+   ],
+   "w": 1920,
+   "h": 1081,
+   "date": "2026-12",
+   "featured": false,
+   "store": "디테일온",
+   "slug": "detailon",
+   "industry": "프랜차이즈·기업",
+   "summary": "인천 서해구 봉수대로의 차량 세차·디테일링 관리샵 'Detail ON'에 기존 간판을 재설치하고 LED 채널간판을 추가로 달았습니다. 상호와 전화번호, 좌우 안내판까지 챙겨 매장에서 하는 일을 한눈에 보이게 했습니다.",
+   "thumb_w": 720,
+   "thumb_h": 405,
+   "lg_w": 1600,
+   "lg_h": 901
   },
   {
    "id": "w75",
