@@ -15,7 +15,7 @@ inquiry/index.html         견적문의 (사진 5장 첨부)
 inquiry/thanks/index.html  접수 완료 안내
 admin/index.html           사진 등록 요청 · 문의 확인 안내 (검색 비노출)
 assets/                    css · js · 사진(webp + jpg)
-data/projects.json         시공사례 데이터(현장 9곳 · 사진 51컷)
+data/projects.json         시공사례 데이터(현장 10곳 · 사진 53컷)
 favicon.svg · sitemap.xml · robots.txt · CNAME · _headers
 src/                       생성기(파이썬) — build_data.py, build_images.py, build.py
 ```
@@ -25,7 +25,7 @@ src/                       생성기(파이썬) — build_data.py, build_images.
 ```bash
 python3 src/build_data.py      # 백업 원본 → data/projects.json
 python3 src/build_images.py    # 원본 사진 → assets/img (썸네일 720px / 큰 사진 1600px, webp+jpg)
-python3 src/build.py           # data → HTML 67쪽
+python3 src/build.py           # data → HTML 70쪽
 
 # 하위 경로 미리보기
 BASE=/euratcha-homepage/ python3 src/build.py
