@@ -804,7 +804,7 @@
         var big = document.createElement("a");
         big.className = "to-biglink";
         big.href = (p.href || ("/works/" + p.slug + "/")) + "?edit=1";
-        big.appendChild(document.createTextNode("🖼 큰 사진 보면서 고치기 →"));
+        big.appendChild(document.createTextNode("✏️ 큰 사진 보면서 고치기 →"));
         big.setAttribute("aria-label", v.name + " 현장 페이지에서 큰 사진 보면서 글 고치기");
         wrap.appendChild(big);
         tList.appendChild(wrap);
