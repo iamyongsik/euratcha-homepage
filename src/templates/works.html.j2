@@ -1,80 +1,189 @@
 {% extends "base.html.j2" %}
+{% from "_project_card.j2" import project_card with context %}
+{% block head %}
+<script type="application/ld+json">{{ works_ld|safe }}</script>
+{% endblock %}
 {% block content %}
-<section class="page-head">
+<section class="page-head works-head">
   <div class="wrap">
     <nav class="breadcrumb" aria-label="위치"><a href="{{ url('') }}">홈</a><span>/</span><span>시공사례</span></nav>
-    <h1>시공사례</h1>
-    <p>으랏차가 직접 시공한 현장 {{ stats.projects }}곳, 사진 {{ stats.photos }}컷입니다.
-      업종과 시공 항목으로 골라 보시고, 사진을 누르면 크게 볼 수 있습니다.</p>
+    <div class="page-head-row">
+      <div>
+        <span class="eyebrow">Portfolio</span>
+        <h1>시공사례</h1>
+        <p>으랏차가 직접 시공한 현장 {{ stats.projects }}곳 · 사진 {{ stats.photos }}컷입니다.
+          업종과 시공 항목으로 찾아보세요.</p>
+        {% if badges %}
+        <ul class="head-badges" aria-label="업체 신뢰 정보">
+          {% for b in badges %}
+          <li><span class="trust-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>{{ b }}</li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+      </div>
+      <div class="head-cta">
+        <a class="btn" href="{{ url('inquiry/') }}">무료 견적문의</a>
+        <a class="btn ghost" href="tel:{{ site.tel|replace('-','') }}">전화 {{ site.tel }}</a>
+      </div>
+    </div>
   </div>
 </section>
 
-<section class="section tight">
+<section class="section tight works-cats" aria-labelledby="cats-title">
   <div class="wrap">
-    <div class="filter-bar">
-      <div class="filter-group">
-        <span class="filter-label">업종</span>
-        <div class="chips" id="industry-chips">
-          <button class="chip" type="button" data-filter="industry" data-value="" aria-pressed="true">전체 <span class="n">{{ stats.photos }}</span></button>
-          {% for ind in industries %}
-          <button class="chip" type="button" data-filter="industry" data-value="{{ ind.name }}" aria-pressed="false">{{ ind.name }} <span class="n">{{ ind.photos }}</span></button>
-          {% endfor %}
-        </div>
+    <div class="cats-head">
+      <span class="eyebrow">Find a project</span>
+      <h2 id="cats-title">어떤 현장을 찾으세요?</h2>
+    </div>
+    <div class="cats-block" id="industries">
+      <h3 class="cats-label">업종으로 찾기</h3>
+      <div class="ind-tiles">
+        {% for ind in ind_tiles %}
+        <button class="ind-tile" type="button" data-filter="industry" data-value="{{ ind.name }}"
+                aria-pressed="false" aria-label="{{ ind.name }} — 현장 {{ ind.count }}곳, 사진 {{ ind.photos }}컷">
+          <span class="ind-media">
+            <picture>
+              <source type="image/webp" srcset="{{ ind.photo.t_webp }}">
+              <img src="{{ ind.photo.t_jpg }}" width="{{ ind.photo.thumb_w }}" height="{{ ind.photo.thumb_h }}"
+                   alt="" loading="lazy" decoding="async">
+            </picture>
+          </span>
+          <span class="ind-body">
+            <strong>{{ ind.name }}</strong>
+            <span class="ind-count">{{ ind.count }}곳 · {{ ind.photos }}컷</span>
+            <span class="ind-desc">{{ ind.desc }}</span>
+          </span>
+        </button>
+        {% endfor %}
       </div>
-      <div class="filter-group">
-        <span class="filter-label">시공항목</span>
-        <div class="chips" id="item-chips">
-          <button class="chip" type="button" data-filter="item" data-value="" aria-pressed="true">전체</button>
-          {% for it in taxo['items'] %}
-            {% if item_counts[it] %}
-            <button class="chip" type="button" data-filter="item" data-value="{{ it }}" aria-pressed="false">{{ it }} <span class="n">{{ item_counts[it] }}</span></button>
-            {% endif %}
-          {% endfor %}
-        </div>
-      </div>
-      <div class="filter-group">
-        <span class="filter-label">검색</span>
-        <div class="search-box">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <input type="search" id="gallery-search" placeholder="상호·시공항목·태그 검색" aria-label="시공사례 검색" autocomplete="off">
-        </div>
-        <span class="gallery-count" id="gallery-count">{{ stats.photos }}컷</span>
+      <p class="cats-note">병원·뷰티·판매 매장 간판도 상담 가능합니다. <a class="link-arrow" href="{{ url('inquiry/') }}">견적 문의 →</a></p>
+    </div>
+    <div class="cats-block" id="items">
+      <h3 class="cats-label">시공항목으로 찾기</h3>
+      <div class="chips" id="item-chips" role="group" aria-label="시공항목 필터">
+        <button class="chip" type="button" data-filter="item" data-value="" aria-pressed="true">전체</button>
+        {% for it in item_chips %}
+        <button class="chip" type="button" data-filter="item" data-value="{{ it.name }}" aria-pressed="false">{{ it.name }} <span class="n">{{ it.count }}곳</span></button>
+        {% endfor %}
       </div>
     </div>
+  </div>
+</section>
 
-    <div class="gallery-grid dense" id="gallery">
-      {% for c in cards %}
-      <a class="card" href="{{ c.href }}" data-id="{{ c.id }}" data-industry="{{ c.industry }}"
-         data-items="{{ c['items']|join('|') }}"
-         data-search="{{ (c.store ~ ' ' ~ c.caption ~ ' ' ~ c.industry ~ ' ' ~ c['items']|join(' ') ~ ' ' ~ c.tags|join(' '))|lower }}">
-        <picture>
-          <source type="image/webp" srcset="{{ c.t_webp }}">
-          <img src="{{ c.t_jpg }}" width="{{ c.thumb_w }}" height="{{ c.thumb_h }}"
-               alt="{{ c.alt }}" loading="{{ 'eager' if loop.index <= 4 else 'lazy' }}" decoding="async">
-        </picture>
-        <span class="view">VIEW +</span>
-        <span class="card-body">
-          <span class="store">{{ c.store }}</span>
-          <span class="meta">{{ c.industry }}<span class="dot"></span>{{ c.caption }}</span>
-        </span>
-      </a>
+{% if featured_cards %}
+<section class="section tight works-featured" id="featured" aria-labelledby="featured-title">
+  <div class="wrap">
+    <div class="section-head row">
+      <div>
+        <span class="eyebrow">Featured</span>
+        <h2 id="featured-title">먼저 보시면 좋은 세 곳</h2>
+        <p>현장마다 다른 조건을 어떻게 풀었는지 먼저 보여 드리는 세 곳입니다.</p>
+      </div>
+    </div>
+    <div class="project-grid featured-grid">
+      {% for c in featured_cards %}
+      {{ project_card(c, eager=(loop.index <= 2), first=(loop.index == 1)) }}
       {% endfor %}
     </div>
-    <div class="gallery-empty" id="gallery-empty" hidden>조건에 맞는 사진이 없습니다. 다른 조건으로 찾아보시거나 <a class="link-arrow" href="{{ url('inquiry/') }}">견적 문의</a>를 남겨주세요.</div>
-    <div class="center mt-l" id="more-wrap">
-      <button class="btn ghost" type="button" id="load-more">더 보기</button>
+  </div>
+</section>
+{% endif %}
+
+<section class="section tight works-results" id="results" data-photos-url="{{ photos_json_url }}" aria-labelledby="results-title">
+  <div class="wrap">
+    <h2 class="sr-only" id="results-title">시공사례 목록</h2>
+    <div class="results-bar">
+      <div class="view-tabs" role="tablist" aria-label="보기 방식">
+        <button class="view-tab" type="button" role="tab" id="tab-projects" aria-selected="true" aria-controls="panel-projects" data-view="projects">현장별 <span class="n">{{ stats.projects }}</span></button>
+        <button class="view-tab" type="button" role="tab" id="tab-photos" aria-selected="false" aria-controls="panel-photos" data-view="photos" tabindex="-1">사진별 <span class="n">{{ stats.photos }}</span></button>
+      </div>
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" id="gallery-search" placeholder="상호·지역·시공항목 검색" aria-label="시공사례 검색" autocomplete="off">
+      </div>
+    </div>
+    <div class="results-summary">
+      <p class="gallery-count" id="result-summary" aria-live="polite">전체 {{ stats.projects }}곳 · {{ stats.photos }}컷</p>
+      <button class="chip reset-chip" type="button" id="filter-reset" hidden>✕ 조건 초기화</button>
+    </div>
+
+    <div id="panel-projects" role="tabpanel" aria-labelledby="tab-projects">
+      <div class="project-grid" id="project-grid">
+        {% for c in proj_cards %}{{ project_card(c, eager=(loop.index <= 3)) }}{% endfor %}
+      </div>
+      <div class="gallery-empty" id="projects-empty" hidden>조건에 맞는 현장이 없습니다. 다른 조건으로 찾아보시거나 <a class="link-arrow" href="{{ url('inquiry/') }}">견적 문의</a>를 남겨주세요.</div>
+    </div>
+
+    <div id="panel-photos" role="tabpanel" aria-labelledby="tab-photos" hidden>
+      <p class="photo-loading muted" id="photos-loading">사진 {{ stats.photos }}컷을 불러오는 중…</p>
+      <div class="photo-grid" id="photo-grid"></div>
+      <div class="gallery-empty" id="photos-empty" hidden>조건에 맞는 사진이 없습니다. 다른 조건으로 찾아보시거나 <a class="link-arrow" href="{{ url('inquiry/') }}">견적 문의</a>를 남겨주세요.</div>
+      <div class="center mt-l" id="more-wrap" hidden><button class="btn ghost" type="button" id="load-more">사진 더 보기</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt line" id="how">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">How to look</span>
+      <h2>사례 보는 법</h2>
+      <p>사진을 고르기 전에, 이 페이지에 사진을 어떻게 정리했는지 먼저 알려 드립니다.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><span class="num">01</span><h3>현장 단위로 묶었습니다</h3>
+        <p>같은 현장 사진은 한 카드에 모았습니다. 카드를 누르면 현장 정보와 사진 전체, 시공 전·후를 한 번에 볼 수 있습니다.</p></div>
+      <div class="step"><span class="num">02</span><h3>사진은 잘라내지 않습니다</h3>
+        <p>세로 사진도 간판 위아래가 잘리지 않도록 원본 비율 그대로 보여 드립니다. 사진을 누르면 크게 볼 수 있습니다.</p></div>
+      <div class="step"><span class="num">03</span><h3>직접 시공한 현장입니다</h3>
+        <p>모든 사진은 으랏차가 시공한 현장입니다. 시공 전 디자인 시안(목업) 사진은 캡션에 그렇게 표시했습니다.</p></div>
+      <div class="step"><span class="num">04</span><h3>사진별로도 찾을 수 있습니다</h3>
+        <p>「사진별 보기」 탭에서 사진 {{ stats.photos }}컷을 업종·시공항목·검색으로 다시 찾아볼 수 있습니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section line" id="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">FAQ</span>
+      <h2>사례를 보다가 자주 묻는 것</h2>
+    </div>
+    <div class="faq">
+      <details><summary>견적은 어떻게 받나요? 비용은 어떻게 정해지나요?</summary>
+        <div class="a">현장 사진과 연락처를 남겨주시면 확인 후 연락드리고, 필요한 경우 방문 실측 후 견적을 드립니다. 비용은 간판 종류·크기·자재·조명·설치 조건에 따라 달라지므로 실측 후 정확히 안내드립니다.</div></details>
+      <details><summary>기간은 얼마나 걸리나요?</summary>
+        <div class="a">디자인 확정과 자재 수급에 따라 달라집니다. 일정이 급하시면 문의하실 때 말씀해 주세요.</div></details>
+      <details><summary>간판 보수만도 가능한가요?</summary>
+        <div class="a">가능합니다. 점등이 안 되는 부분이나 들뜬 면을 손보는 부분 보수(물고기자리 횟집 석남점), 기존 후레임을 살리고 문자만 새로 하는 작업(anmok 안목)을 시공했습니다.</div></details>
+      <details><summary>인천 밖 현장도 시공하나요?</summary>
+        <div class="a">인천·수도권 현장을 시공합니다. 공개된 사례 중에도 서울 성북(뼈다구집 정해장 순대국 성북삼선점)과 성남 판교(프레드커피 판교점) 현장이 있습니다.</div></details>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="wrap cta-inner">
+    <div>
+      <h2>내 매장과 비슷한 사례를 찾으셨나요?</h2>
+      <p>매장 사진 한 장이면 충분합니다. 비슷한 사례를 기준으로 상담해 드립니다.</p>
+    </div>
+    <div class="cta-actions">
+      <a class="btn" href="{{ url('inquiry/') }}">무료 견적 문의</a>
+      <a class="btn ghost" href="tel:{{ site.tel|replace('-','') }}">전화 {{ site.tel }}</a>
+      <a class="btn ghost" href="sms:{{ site.mobile|replace('-','') }}">문자로 사진 보내기</a>
     </div>
   </div>
 </section>
 
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="시공사례 크게 보기" hidden>
   <div class="lb-stage">
-    <button class="lb-nav prev" type="button" aria-label="이전 사진"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="lb-nav prev" type="button" aria-label="이전 사진"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
     <img id="lb-img" alt="">
-    <button class="lb-nav next" type="button" aria-label="다음 사진"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button class="lb-nav next" type="button" aria-label="다음 사진"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
   <aside class="lb-side">
-    <button class="lb-close" type="button" aria-label="닫기"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <button class="lb-close" type="button" aria-label="닫기"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     <span class="lb-count" id="lb-count"></span>
     <h3 id="lb-store"></h3>
     <div class="lb-tags" id="lb-tags"></div>
@@ -88,10 +197,8 @@
     <a class="btn ghost block" id="lb-store-link" href="#">현장 사진 모두 보기</a>
   </aside>
 </div>
-
 {% endblock %}
 
 {% block scripts %}
-<script type="application/json" id="photos-json">{{ photos_json|safe }}</script>
 <script src="{{ asset('js/works.js') }}" defer></script>
 {% endblock %}

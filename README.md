@@ -7,8 +7,9 @@
 
 ```
 index.html                 홈 (첫 화면 · 최근 시공 · 시공항목 · 업종 · 진행과정 · 회사소개 · FAQ)
-works/index.html           시공사례 전체 (업종·시공항목 필터, 검색, 라이트박스, 더보기)
-works/{slug}/index.html    현장(매장)별 페이지 — 스시로만, 프레드커피 판교점 …
+works/index.html           시공사례 전체 (현장 카드 10장 기본 · 업종 타일 · 시공항목 칩 · 검색 · 「사진별 보기」 탭)
+works/photos.json          「사진별 보기」 탭 데이터(빌드 산출물 — 탭을 처음 열 때만 받는다)
+works/{slug}/index.html    현장(매장)별 페이지 — 대표 사진(무크롭) · 현장 정보 · 전·후 비교 · 사진 격자+라이트박스 · 비슷한 현장
 works/{id}/index.html      사진별 상세 페이지 — 고유 주소로 공유·검색 가능
 about/index.html           회사소개 · 진행과정 · A/S · 오시는 길
 inquiry/index.html         견적문의 (사진 5장 첨부)
@@ -33,6 +34,13 @@ BASE=/euratcha-homepage/ python3 src/build.py
 
 원본 사진·데이터는 `../backups/euratcha_20261214/live/` 에 그대로 보관되어 있습니다(읽기 전용).
 사진 파이프라인은 원본을 건드리지 않고 사본만 만듭니다.
+
+### `data/projects.json`에서 손으로 고치는 필드
+
+- `projects[].featured: true` — `/works/` "먼저 보시면 좋은 세 곳"에 먼저 보여 줄 현장(최대 3곳, 스시로만·프레드커피 판교점·뼈다구집 정해장으로 넣어 둠 — 대표 확인 대기).
+- `projects[].compare` — 상세의 전·후/낮·밤 비교 블록. 예: `{"type":"before_after","before":"w25","after":"w27","title":"보수 전 → 보수 후","beforeLabel":"보수 전","afterLabel":"보수 후"}` (`day_night`는 주간/야간). 없는 현장은 넣지 않는다.
+- `projects[].cover` — 표지 사진 id. 세로 사진이면 목록에서 세로 카드(3:4 매트)로 보이고, 사진 자체는 잘리지 않는다.
+- `projects[].region` — 비어 있으면 카드·상세에 지역을 표기하지 않는다.
 
 ## 문의·사진 접수 방식
 

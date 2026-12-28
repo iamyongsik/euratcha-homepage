@@ -217,7 +217,8 @@
      "lg_w": 1600,
      "lg_h": 901
     }
-   ]
+   ],
+   "featured": true
   },
   {
    "slug": "fredcoffee",
@@ -407,6 +408,17 @@
      "thumb_h": 406,
      "lg_w": 1200,
      "lg_h": 676
+    }
+   ],
+   "featured": true,
+   "compare": [
+    {
+     "type": "day_night",
+     "before": "w9",
+     "after": "w8",
+     "title": "주간 → 야간 점등",
+     "beforeLabel": "주간",
+     "afterLabel": "야간 점등"
     }
    ]
   },
@@ -702,7 +714,8 @@
      "lg_w": 901,
      "lg_h": 1600
     }
-   ]
+   ],
+   "featured": true
   },
   {
    "slug": "segye",
@@ -902,6 +915,16 @@
      "lg_w": 1600,
      "lg_h": 901
     }
+   ],
+   "compare": [
+    {
+     "type": "before_after",
+     "before": "w25",
+     "after": "w27",
+     "title": "보수 전 → 보수 후",
+     "beforeLabel": "보수 전",
+     "afterLabel": "보수 후"
+    }
    ]
   },
   {
@@ -1049,6 +1072,16 @@
      "thumb_h": 640,
      "lg_w": 1034,
      "lg_h": 919
+    }
+   ],
+   "compare": [
+    {
+     "type": "before_after",
+     "before": "w24",
+     "after": "w23",
+     "title": "디자인 시안 → 시공 후",
+     "beforeLabel": "디자인 시안 (시공 전)",
+     "afterLabel": "시공 후"
     }
    ]
   },

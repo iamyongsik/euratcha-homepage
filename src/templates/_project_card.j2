@@ -1,0 +1,25 @@
+{# 현장 카드 1장 — 목록(전체·대표·비슷한 현장)에서 함께 쓴다. 카드 전체가 현장 페이지 링크. #}
+{% macro project_card(c, eager=False, first=False) %}
+<a class="project-card{% if c.portrait %} is-portrait{% endif %}" href="{{ c.href }}"
+   data-project="{{ c.slug }}" data-industry="{{ c.industry }}"
+   data-items="{{ c['items']|join('|') }}" data-count="{{ c.count }}"
+   data-search="{{ c.search }}" aria-label="{{ c.aria }}">
+  <span class="media">
+    <picture>
+      <source type="image/webp" srcset="{{ c.cover.t_webp }}">
+      <img src="{{ c.cover.t_jpg }}" width="{{ c.cover.thumb_w }}" height="{{ c.cover.thumb_h }}"
+           alt="{{ c.cover.alt }}" loading="{{ 'eager' if eager else 'lazy' }}" decoding="async"{% if first %} fetchpriority="high"{% endif %}>
+    </picture>
+    <span class="badge ind">{{ c.industry }}</span>
+    <span class="badge cnt">사진 {{ c.count }}컷</span>
+    {% if c.has_compare %}<span class="badge cmp">전·후</span>{% endif %}
+  </span>
+  <span class="body">
+    <span class="name">{{ c.name }}</span>
+    <span class="meta">{% if c.region %}{{ c.region }} · {% endif %}{{ c.date }}</span>
+    <span class="mini-chips">{% for it in c.item3 %}<span class="mini-chip">{{ it }}</span>{% endfor %}{% if c.item_more %}<span class="mini-chip more">+{{ c.item_more }}</span>{% endif %}</span>
+    <span class="sum">{{ c.summary }}</span>
+    <span class="go">현장 자세히 보기 <span aria-hidden="true">→</span></span>
+  </span>
+</a>
+{% endmacro %}

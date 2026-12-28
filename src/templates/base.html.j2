@@ -6,7 +6,7 @@
 <title>{{ title }}</title>
 {% if description %}<meta name="description" content="{{ description }}">{% endif %}
 {% if preview %}<meta name="robots" content="noindex, nofollow">{% else %}<meta name="robots" content="index, follow">{% endif %}
-<link rel="canonical" href="{{ site_url }}/{{ page_path|default('') }}">
+<link rel="canonical" href="{{ canonical if canonical else (site_url ~ '/' ~ (page_path|default(''))) }}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{{ site.name }}">
 <meta property="og:title" content="{{ title }}">
