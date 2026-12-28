@@ -19,7 +19,7 @@
 <meta name="format-detection" content="telephone=no">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/img/logo.png">
-<link rel="stylesheet" href="/assets/css/main.css?v=20261228c">
+<link rel="stylesheet" href="/assets/css/main.css?v=20261229a">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ImageGallery", "name": "아지트 시공사례", "url": "https://euratcha.co.kr/works/ajit/", "image": ["https://euratcha.co.kr/assets/img/w108-l.jpg", "https://euratcha.co.kr/assets/img/w107-l.jpg", "https://euratcha.co.kr/assets/img/w110-l.jpg", "https://euratcha.co.kr/assets/img/w109-l.jpg", "https://euratcha.co.kr/assets/img/w112-l.jpg", "https://euratcha.co.kr/assets/img/w113-l.jpg", "https://euratcha.co.kr/assets/img/w111-l.jpg"]}</script>
 <script type="application/ld+json">
 {
@@ -42,7 +42,7 @@
 }
 </script>
 </head>
-<body class="works-page" data-project="ajit">
+<body class="works-page" data-project="ajit" data-ie-meta="/works/projects-meta.json">
 <a class="skip" href="#main">본문 바로가기</a>
 
 <header class="site-header">
@@ -94,6 +94,7 @@
         <h1 data-to="name">아지트</h1>
         <p class="project-tagline" data-to="tagline">김포 걸포2로 술집, 박스채널과 유리창 그래픽으로 매장 전면을 단장</p>
       </div>
+      <button class="ie-open" id="ie-open" type="button" aria-label="이 현장 글 수정">✏️ 글 수정</button>
     </div>
   </div>
 </section>
@@ -318,7 +319,34 @@
     <span class="lb-count" id="plb-count"></span>
     <span class="lb-caption" id="plb-caption"></span>
     <a class="lb-more" id="plb-link" href="#">이 사진 페이지 →</a>
+    <label class="lb-edit" id="plb-edit" hidden>
+      <span>사진 설명 (고치면 페이지의 이 사진 설명도 같이 바뀝니다)</span>
+      <input type="text" id="plb-caption-input" maxlength="200" autocomplete="off" placeholder="사진 설명" aria-label="사진 설명 수정">
+    </label>
   </div>
+</div>
+
+<!-- 현장 페이지 인라인 글 수정: 편집 중에만 보인다 -->
+<div class="ie-bar" id="ie-bar" hidden>
+  <span class="ie-bar-label">✏️ 편집 모드 <span class="ie-bar-name" id="ie-bar-name">아지트</span></span>
+  <span class="ie-bar-actions">
+    <button class="ie-btn primary" type="button" id="ie-save">저장하기</button>
+    <button class="ie-btn danger" type="button" id="ie-reset" hidden>원래 글로 되돌리기</button>
+    <button class="ie-btn" type="button" id="ie-exit">편집 끝내기</button>
+  </span>
+</div>
+<div class="ie-toast" id="ie-toast" role="status" aria-live="polite" hidden></div>
+<div class="ie-modal" id="ie-modal" role="dialog" aria-modal="true" aria-labelledby="ie-modal-title" hidden>
+  <form class="ie-modal-card" id="ie-pw-form" novalidate>
+    <h2 id="ie-modal-title">✏️ 글 수정 열기</h2>
+    <p>관리자 비밀번호 4자리를 넣어 주세요. 한 번 열면 이 브라우저 탭에서는 다시 묻지 않습니다.</p>
+    <input class="ie-pw" id="ie-pw" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="4자리 숫자" aria-label="관리자 비밀번호">
+    <div class="ie-modal-msg" id="ie-modal-msg" role="alert"></div>
+    <div class="ie-modal-actions">
+      <button class="ie-btn primary" type="submit" id="ie-pw-submit">확인</button>
+      <button class="ie-btn" type="button" id="ie-pw-cancel">취소</button>
+    </div>
+  </form>
 </div>
 </main>
 
@@ -367,7 +395,8 @@
   </a>
 </div>
 
-<script src="/assets/js/text-overrides.js?v=20261228c" defer></script><script src="/assets/js/main.js?v=20261228c" defer></script>
-<script src="/assets/js/project.js?v=20261228c" defer></script>
+<script src="/assets/js/text-overrides.js?v=20261229a" defer></script><script src="/assets/js/main.js?v=20261229a" defer></script>
+<script src="/assets/js/inline-edit.js?v=20261229a" defer></script>
+<script src="/assets/js/project.js?v=20261229a" defer></script>
 </body>
 </html>

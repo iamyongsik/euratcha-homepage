@@ -2,6 +2,20 @@
 (function () {
   "use strict";
   // 문의 확인·글 수정은 같은 관리자 비밀번호를 세션(이 페이지) 안에서 공유한다. 소스에는 값이 없다.
+  // 확인에 성공한 비밀번호는 sessionStorage에만 둔다(탭을 닫으면 지워짐) — 현장 페이지 인라인 편집과 공유.
+  var PW_KEY = "euratcha_admin_pw";
+  function readSessionPw() {
+    try {
+      var v = sessionStorage.getItem(PW_KEY) || "";
+      return /^\d{4}$/.test(v) ? v : "";
+    } catch (err) { return ""; }
+  }
+  function saveSessionPw(pw) {
+    try { sessionStorage.setItem(PW_KEY, pw); } catch (err) {}
+  }
+  function clearSessionPw() {
+    try { sessionStorage.removeItem(PW_KEY); } catch (err) {}
+  }
   var sharedPw = "";
   var unlockTextsWithPw = null;
   var unlockInboxWithPw = null;
@@ -528,6 +542,7 @@
           if (applyData(data)) {
             sharedPw = pw;
             inboxOpened = true;
+            saveSessionPw(pw);
           }
         })
         .catch(function () {
@@ -784,7 +799,15 @@
         if (v.summary) body.appendChild(el("span", "to-card-sum", v.summary));
         card.appendChild(body);
         card.addEventListener("click", function () { openEditor(p.slug); });
-        tList.appendChild(card);
+        var wrap = el("div", "to-card-wrap");
+        wrap.appendChild(card);
+        var big = document.createElement("a");
+        big.className = "to-biglink";
+        big.href = (p.href || ("/works/" + p.slug + "/")) + "?edit=1";
+        big.appendChild(document.createTextNode("🖼 큰 사진 보면서 고치기 →"));
+        big.setAttribute("aria-label", v.name + " 현장 페이지에서 큰 사진 보면서 글 고치기");
+        wrap.appendChild(big);
+        tList.appendChild(wrap);
       });
       if (tCount) {
         tCount.textContent = q
@@ -962,6 +985,7 @@
           if (d && d.ok) {
             tPw.value = "";
             sharedPw = pw;
+            saveSessionPw(pw);
             textsVerified = true;
             tForm.hidden = true;
             openTexts();
@@ -990,5 +1014,21 @@
       tForm.hidden = true;
       openTexts();
     };
+
+    // 현장 페이지 인라인 편집에서 맞춘 비밀번호(같은 탭)가 있으면 다시 묻지 않고 연다.
+    var savedPw = readSessionPw();
+    if (savedPw) {
+      tGet(tUrl("action=check_pw&pw=" + encodeURIComponent(savedPw) + "&t=" + Date.now())).then(function (d) {
+        if (d && d.ok) {
+          sharedPw = savedPw;
+          var active = document.querySelector("[data-tab='texts'][aria-pressed='true']");
+          if (active && typeof unlockTextsWithPw === "function") unlockTextsWithPw();
+          var activeInbox = document.querySelector("[data-tab='inbox'][aria-pressed='true']");
+          if (activeInbox && typeof unlockInboxWithPw === "function") unlockInboxWithPw();
+        } else {
+          clearSessionPw();
+        }
+      }).catch(function () {});
+    }
   }
 })();

@@ -24,6 +24,10 @@
     countEl.textContent = (cur + 1) + " / " + tiles.length;
     capEl.textContent = t.dataset.caption || "";
     if (linkEl) linkEl.href = t.getAttribute("href");
+    // 인라인 편집 모드: 확대 사진 아래 설명 입력칸을 지금 사진에 맞춰 바꾼다.
+    if (window.EuratchaInlineEdit && typeof window.EuratchaInlineEdit.lightboxPaint === "function") {
+      try { window.EuratchaInlineEdit.lightboxPaint(t); } catch (e) {}
+    }
   }
 
   function open(i, opener) {
@@ -49,7 +53,7 @@
   function trapFocus(e) {
     if (e.key !== "Tab") return;
     var focusables = Array.prototype.slice.call(
-      lb.querySelectorAll("a[href], button:not([disabled]), [tabindex]:not([tabindex='-1'])")
+      lb.querySelectorAll("a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex='-1'])")
     ).filter(function (el) { return el.offsetParent !== null; });
     if (!focusables.length) return;
     var first = focusables[0], last = focusables[focusables.length - 1];
@@ -78,6 +82,12 @@
   document.addEventListener("keydown", function (e) {
     if (lb.hidden) return;
     if (e.key === "Escape") { close(); return; }
+    // 설명 입력칸에 글을 쓰는 중에는 좌우 화살표로 사진을 넘기지 않는다.
+    var tag = e.target && e.target.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA" || (e.target && e.target.isContentEditable)) {
+      if (e.key === "Tab") trapFocus(e);
+      return;
+    }
     if (e.key === "ArrowLeft") { step(-1); return; }
     if (e.key === "ArrowRight") { step(1); return; }
     trapFocus(e);

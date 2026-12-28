@@ -240,6 +240,21 @@
     }).catch(function () { /* 실패해도 캐시·원문 그대로 */ });
   }
 
+  function setOverride(slug, ov) {
+    if (!slug) return;
+    if (ov) overrides[slug] = ov;
+    else delete overrides[slug];
+    writeCache(overrides);
+    applyAll();
+  }
+
+  function clearOverride(slug) {
+    if (!slug) return;
+    delete overrides[slug];
+    writeCache(overrides);
+    applyAll();
+  }
+
   window.EuratchaText = {
     get: function (slug) { return (slug && overrides[slug]) ? overrides[slug] : null; },
     all: function () { return overrides; },
@@ -249,7 +264,11 @@
       listeners.push(fn);
       try { fn(overrides); } catch (e) {}
     },
-    refresh: refresh
+    refresh: refresh,
+    // 현장 페이지 인라인 편집에서 저장/되돌리기 직후 화면과 캐시를 바로 갱신한다.
+    setOverride: setOverride,
+    clearOverride: clearOverride,
+    reapply: applyAll
   };
 
   // 같은 브라우저의 다른 탭(관리자)에서 저장/되돌리기를 하면 바로 반영
