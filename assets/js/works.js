@@ -55,6 +55,24 @@
   }
 
   /* ---------------- 현장별 보기 ---------------- */
+  var itemPhotoCache = {};
+  function projectPhotoCount(card) {
+    if (state.item) {
+      // 항목을 고른 경우: 그 항목이 찍힌 사진 수(사진별 보기와 같은 기준)
+      var id = card.dataset.project || "";
+      if (!itemPhotoCache[id]) {
+        var map = {};
+        (card.dataset.itemPhotos || "").split("|").forEach(function (pair) {
+          var i = pair.lastIndexOf("=");
+          if (i > 0) map[pair.slice(0, i)] = parseInt(pair.slice(i + 1), 10) || 0;
+        });
+        itemPhotoCache[id] = map;
+      }
+      return itemPhotoCache[id][state.item] || 0;
+    }
+    return parseInt(card.dataset.count || "0", 10);
+  }
+
   function renderProjects() {
     var visible = 0, photos = 0;
     projCards.forEach(function (card) {
@@ -62,7 +80,7 @@
       card.classList.toggle("is-hidden", !ok);
       if (ok) {
         visible++;
-        photos += parseInt(card.dataset.count || "0", 10);
+        photos += projectPhotoCount(card);
       }
     });
     if (projectsEmpty) projectsEmpty.hidden = visible !== 0;

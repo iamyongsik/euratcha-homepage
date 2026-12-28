@@ -168,11 +168,17 @@ def project_card(p):
     if p.get("region"):
         aria += f", {p['region']}"
     aria += f", 사진 {len(p['photos'])}컷"
+    # 시공항목별 사진 수 — 항목 필터 때 결과 요약의 '컷'을 사진 기준으로 세기 위해
+    item_photos = {}
+    for x in p["photos"]:
+        for it in BY_ID[x["id"]]["items"]:
+            item_photos[it] = item_photos.get(it, 0) + 1
     return dict(
         p=p, slug=p["slug"], name=p["name"], href=url(f"works/{p['slug']}/"),
         industry=p["industry"], region=p.get("region") or "", date=project_date(p),
         items=p_items, item3=p_items[:3], item_more=max(0, len(p_items) - 3),
         count=len(p["photos"]), cover=cover,
+        item_photos="|".join(f"{it}={n}" for it, n in item_photos.items()),
         portrait=(cover["w"] / cover["h"] < 0.85),
         has_compare=bool(p.get("compare")),
         summary=p.get("summary") or "", search=search, aria=aria,
