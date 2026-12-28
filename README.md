@@ -52,6 +52,12 @@ BASE=/euratcha-homepage/ python3 src/build.py
   사진은 구글 드라이브 `으랏차_시공사진_접수` 아래 `날짜-시각_상호` 폴더에 저장되고,
   시트 `시공사진접수` 탭(사진 파일 링크·사진 목록 JSON 포함)과 폴더 안 `_접수정보.json`에 기록됩니다. 메일은 보내지 않습니다.
 - **관리자 문의 확인**(`doGet?pw=...`): `Code.gs`의 `ADMIN_PW`와 같은 비밀번호일 때 최근 문의 100건을 JSON(또는 JSONP)으로 반환.
+- **시공사례 글 수정**(`doPost`, `kind=text_edit`, `action=save|reset`, `pw` 필요): 시트 `시공사례글수정` 탭에 현장(slug)별 한 줄 저장(같은 slug는 덮어씀, reset은 행 삭제).
+  컬럼: `slug · 수정시각 · 상호(name) · 지역(area) · 한줄요약(tagline) · 목록요약(summary) · 본문(story_json) · 태그(tags_json) · 사진캡션(captions_json)`.
+  공개 읽기 `doGet?action=text_overrides`(비밀번호 불필요, JSONP 지원)를 `assets/js/text-overrides.js`가 읽어
+  홈·`/works/`·현장·사진 페이지의 문구를 바꿔 끼웁니다(localStorage 1키 캐시 + 매번 새로 받아 갱신).
+  관리자 화면의 현장 목록 원문은 빌드가 만드는 `works/projects-meta.json`입니다.
+  ※ 시트에 수정본이 있는 현장은 `data/projects.json`을 고쳐 다시 빌드해도 시트 문구가 우선합니다(관리자에서 '원래 글로 되돌리기'하면 원문으로 돌아감).
 - 다른 엔드포인트로 바꾸려면: `INQUIRY_ENDPOINT=... python3 src/build.py`.
 - 스팸: 폼에 허니팟/필수값 확인이 들어 있습니다.
 
