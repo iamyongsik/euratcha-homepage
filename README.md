@@ -64,14 +64,14 @@ BASE=/euratcha-homepage/ python3 src/build.py
   큰 사진 아래 캡션 입력칸·상호·지역·시공 시기·한줄요약·목록설명·본문·태그를 그 자리에서 고치고 `저장하기` / `원래 글로 되돌리기`를 누릅니다(같은 `kind:'text_edit'` API 사용, 비밀번호는 `check_pw`로 확인).
   확인한 비밀번호는 **sessionStorage**(탭을 닫으면 지워짐)에만 두어 `/admin/`·`/works/`·현장 페이지를 오가도 다시 묻지 않습니다. 편집 중에는 갤러리 사진을 큰 사진(l)으로 바꿔 2단(모바일 1단)으로 보여 주고, 라이트박스 안에서도 같은 사진 설명을 고칠 수 있습니다.
   공개 방문자에게는 작은 `✏️ 글 수정` 버튼만 보이고 편집 바·입력칸은 보이지 않습니다.
-- **시공사진 자동 게시**(`.github/workflows/auto-publish.yml` + `src/auto_publish.py`): `/admin/`에서 사진을 올려 시트 `시공사진접수` 상태가 `완료`가 되면, **GitHub Actions가 5분마다** `doGet?action=photo_queue`(공개, 비밀번호 불필요·개인정보 없음)로 대기 건을 읽어 자동으로 게시합니다.
-  - 사진은 업로드 때 Drive에서 '링크 있는 사람 누구나 보기'로 공개되고, Actions가 내려받아 과하지 않게 보정(밝기·대비·채도 소폭, 언샤프)해 `assets/img/{id}-t/l.webp·jpg`를 만듭니다(원본 사본은 `data/auto_originals/{접수번호}/`에 보관 — 자동 게시 사진의 `src`).
+- **시공사진 자동 게시**(`src/auto_publish.py` + Pickle 예약 작업 `scheduled-actions/🖼️-시공사진-자동-게시`): `/admin/`에서 사진을 올려 시트 `시공사진접수` 상태가 `완료`가 되면, **5분마다 도는 `check.sh`가 게시 대기(또는 내림 요청) 건을 발견했을 때만 실행을 열어** `python3 src/auto_publish.py`를 돌립니다. 스크립트는 `doGet?action=photo_queue`(공개, 비밀번호 불필요·개인정보 없음)로 대기 건을 읽어 자동으로 게시합니다.
+  - 사진은 업로드 때 Drive에서 '링크 있는 사람 누구나 보기'로 공개되고, 스크립트가 내려받아 과하지 않게 보정(밝기·대비·채도 소폭, 언샤프)해 `assets/img/{id}-t/l.webp·jpg`를 만듭니다(원본 사본은 `data/auto_originals/{접수번호}/`에 보관 — 자동 게시 사진의 `src`).
   - 매핑: 상호→`name`·slug(한글 로마자, 중복이면 `-2`), 지역→`region`, 업종(자유 입력)→사이트 업종(taxonomy, `map_industry`), 시공 항목→`items`(`map_items`), 설명→`story`(빈 줄로 문단)·`summary`(앞 300자)·`tagline`(첫 문장), 사진별 설명→캡션(빈칸이면 '상호 시공 사진'), 첫 사진→`cover`, 시공 시기→접수 달(`YYYY-MM`). **대표님이 쓴 글에 없는 사실은 넣지 않습니다.**
   - 게시 결과는 `data/auto_publish_state.json`(접수번호→slug·상태)에 남기고, 시트 `상태` 칸에 `게시됨 (slug)` / `자동게시 보류: 사유` / `자동게시 실패: 사유` / `내림 완료`로 기록합니다(Apps Script `kind:'photo', action:'set_status'`, ADMIN_PW 필요).
   - **내리기**: 시트 `시공사진접수`에서 그 행의 `상태`를 `내림`으로 바꾸면 다음 실행에서 현장·사진·페이지가 지워지고 `내림 완료`가 됩니다. 같은 접수번호는 다시 게시하지 않으니 다시 올리려면 `auto_publish_state.json`에서 그 접수번호 항목을 지우고 상태를 `완료`로 바꾸면 됩니다.
   - 사진이 없거나·일부만 올라오거나·설명이 비었거나·테스트 글(`테스트`/`test` 등)이면 게시하지 않고 `자동게시 보류: 사유`로 기록합니다. 내려받기 실패 같은 일시 오류는 5분 뒤 다시 시도하며 3번 실패하면 `자동게시 실패`로 기록합니다.
-  - GitHub Actions가 `GITHUB_TOKEN`으로 민 커밋은 Pages 빌드를 자동으로 깨우지 않아서, 스크립트가 `POST /repos/{repo}/pages/builds`로 Pages 빌드를 직접 요청하고 끝날 때까지 기다립니다(workflow 권한 `contents: write`, `pages: write`).
-  - (선택) 더 빠른 게시: Apps Script 스크립트 속성에 `GITHUB_DISPATCH_TOKEN`(fine-grained PAT, 이 저장소 Contents: read and write)을 넣으면 업로드가 끝날 때 `repository_dispatch(photo_queue)`로 Actions를 곧바로 깨웁니다. 없으면 5분 주기(cron)만으로 동작합니다.
+  - `src/auto_publish.py`는 `git pull --rebase` → 커밋 → `git push origin HEAD:main`(Pickle의 GitHub 연결) → `src/build.py`까지 한 번에 합니다. 푸시하면 GitHub Pages(`main`)가 자동으로 다시 빌드됩니다.
+  - GitHub Actions로 돌리고 싶으면 `.github/workflows/auto-publish.yml`을 핸드오프(`handoffs/🚀-관리자-사진-글-올리면-홈페이지에-자동-게시/auto-publish.yml`)에 준비해 두었습니다. GitHub App 토큰에는 `workflows` 파일 권한이 없어 아직 저장소에 올리지 못했습니다(한 번 올리면 GitHub의 `GITHUB_TOKEN`으로 동작하고, 그때는 예약 작업을 끄고 둘 중 하나만 씁니다).
   - 다른 엔드포인트로 바꾸려면: `INQUIRY_ENDPOINT=... python3 src/build.py`.
 - 스팸: 폼에 허니팟/필수값 확인이 들어 있습니다.
 

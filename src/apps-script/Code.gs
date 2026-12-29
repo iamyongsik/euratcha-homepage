@@ -9,7 +9,7 @@
  *       · 스프레드시트 '시공사진접수' 탭에 한 줄로 기록 (메일 발송 없음)
  *   - 시공사례 글 수정(kind:'text_edit'): action = save → '시공사례글수정' 탭에 현장(slug)별 한 줄 저장(있으면 덮어씀)
  *                                       action = reset → 해당 slug 행 삭제(원래 글로 되돌리기)
- *   - 시공사진 자동 게시용 상태 변경(kind:'photo', action:'set_status', pw 필요): GitHub Actions가 게시 결과를 시트 '상태' 칸에 기록
+ *   - 시공사진 자동 게시용 상태 변경(kind:'photo', action:'set_status', pw 필요): 자동 게시 스크립트(src/auto_publish.py)가 게시 결과를 시트 '상태' 칸에 기록
  *  doGet  : ?pw=비밀번호 가 맞으면 최근 문의 목록을 JSON(또는 JSONP)으로 반환
  *           ?action=text_overrides → 공개: 수정된 시공사례 글 목록(비밀번호 불필요, JSONP callback 지원)
  *           ?action=photo_queue → 공개: 자동 게시 대기(상태 '완료')·내리기 요청(상태 '내림…') 접수 건 목록(비밀번호 불필요)
@@ -257,10 +257,10 @@ function photoHeaderCols_(sheet) {
 }
 
 /**
- * 자동 게시 대기 목록 — 비밀번호 없이 공개(GitHub Actions가 읽는다).
+ * 자동 게시 대기 목록 — 비밀번호 없이 공개(Pickle 예약 작업이 읽는다).
  *  - 상태가 '완료'인 접수 건(아직 게시 안 됨 → 게시 대기)
- *  - 상태가 '내림'으로 시작하는 접수 건(홈페이지에서 내리기 요청)
- *  그 밖의 상태(업로드 중·게시됨·자동게시 실패)는 내보내지 않는다.
+ *  - 상태가 '내림'으로 시작하고 아직 '내림 완료'가 아닌 접수 건(홈페이지에서 내리기 요청)
+ *  그 밖의 상태(업로드 중·게시됨·자동게시 실패·내림 완료)는 내보내지 않는다.
  */
 function readPhotoQueue_() {
   var ss = SpreadsheetApp.openById(SHEET_ID);
@@ -279,7 +279,8 @@ function readPhotoQueue_() {
     var token = str_(cell(r, '접수번호'));
     var status = str_(cell(r, '상태'));
     if (!token) continue;
-    if (status !== '완료' && status.indexOf('내림') !== 0) continue;
+    var takeDown = status.indexOf('내림') === 0 && status.indexOf('내림 완료') !== 0;
+    if (status !== '완료' && !takeDown) continue;
     var photos = [];
     var raw = cell(r, '사진 목록(JSON)');
     try {
@@ -312,7 +313,7 @@ function readPhotoQueue_() {
   return out;
 }
 
-/** GitHub Actions가 게시 결과를 시트 '상태' 칸에 적는다(pw 필요). */
+/** 자동 게시 스크립트가 게시 결과를 시트 '상태' 칸에 적는다(pw 필요). */
 function photoSetStatus_(p) {
   if (str_(p.pw) !== ADMIN_PW) {
     return jsonOut_({ ok: false, error: '비밀번호를 확인해 주세요.' });
@@ -571,7 +572,7 @@ function photoUpload_(p) {
   var blob = Utilities.newBlob(bytes, type, filename);
   var file = folder.createFile(blob);
   try { if (caption) file.setDescription(caption); } catch (err) {}
-  // 자동 게시(GitHub Actions)가 사진을 내려받을 수 있게 '링크 있는 사람 누구나 보기'로 둔다.
+  // 자동 게시 스크립트(src/auto_publish.py)가 사진을 내려받을 수 있게 '링크 있는 사람 누구나 보기'로 둔다.
   // 홈페이지에 어차피 공개될 시공사진이다. 파일 주소(링크)를 아는 사람만 열 수 있다.
   try { file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW); } catch (err) {}
   if (!meta.files) meta.files = {};
@@ -601,9 +602,9 @@ function photoUpload_(p) {
 }
 
 /**
- * (선택) 업로드가 끝나면 GitHub Actions를 곧바로 깨운다 — repository_dispatch.
+ * (선택) 업로드가 끝나면 GitHub Actions(워크플로 auto-publish.yml)를 곧바로 깨운다 — repository_dispatch.
  * 스크립트 속성에 GITHUB_DISPATCH_TOKEN(fine-grained PAT, 이 저장소 Contents: read and write)을
- * 넣어 두면 동작하고, 없으면 아무 일도 하지 않는다. 없어도 5분마다 도는 자동 게시가 처리한다.
+ * 넣어 두면 동작하고, 없으면 아무 일도 하지 않는다. 없어도 예약 작업(5분마다)이 자동 게시를 처리한다.
  */
 function notifyGitHub_(eventType) {
   try {

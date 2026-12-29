@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """관리자(/admin/)가 올린 시공사진을 홈페이지 시공사례에 자동으로 게시한다.
 
-GitHub Actions(.github/workflows/auto-publish.yml)에서 주기적으로 실행된다.
+Pickle 예약 작업(scheduled-actions/🖼️-시공사진-자동-게시)의 check.sh가 5분마다 접수 목록을 보고
+게시 대기·내림 요청이 있을 때만 실행을 열어 이 스크립트를 돌린다. GitHub Actions(워크플로
+auto-publish.yml)에서 돌려도 된다.
 
   1. Apps Script doGet?action=photo_queue (공개 API, 개인정보 없음)로 접수 목록을 읽는다.
        - 상태 '완료'      → 아직 게시 안 된 접수 건(게시 대기)
@@ -20,7 +22,7 @@ GitHub Actions(.github/workflows/auto-publish.yml)에서 주기적으로 실행�
 환경변수:
   PHOTO_QUEUE_URL  Apps Script 웹앱 주소 (기본값: 홈페이지가 쓰는 주소)
   ADMIN_PW         시트 상태 기록용 관리자 비밀번호 (Code.gs와 같은 값, 공개 저장소에 이미 있음)
-  GH_TOKEN, GITHUB_REPOSITORY  GitHub Actions가 넣어 줌 (Pages 빌드 요청·대기용)
+  GITHUB_ACTIONS=true, GH_TOKEN, GITHUB_REPOSITORY  GitHub Actions에서 돌 때만 있음 (Pages 빌드 요청·대기용)
 """
 import datetime
 import io
@@ -818,8 +820,9 @@ def main():
     for token, status in status_updates:
         post_status(token, status)
 
-    # 5) Pages 빌드
-    if commit_sha:
+    # 5) Pages 빌드 — GitHub Actions의 GITHUB_TOKEN 푸시는 Pages 빌드를 자동으로 깨우지 않으므로 직접 요청.
+    #    Pickle 예약 작업(git push)은 푸시만으로 pages-build-deployment가 자동으로 돈다.
+    if commit_sha and os.environ.get("GITHUB_ACTIONS") == "true":
         trigger_pages_build(commit_sha)
 
     summary = {"published": published, "removed": removed, "skipped": skipped,
