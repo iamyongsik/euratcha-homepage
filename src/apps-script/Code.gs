@@ -33,7 +33,7 @@ var PHOTO_SESSION_TTL_MS = 24 * 60 * 60 * 1000;               // 24시간 지난
 
 /* ---- 시공사례 글 수정(관리자) ---- */
 var TEXT_SHEET_NAME = '시공사례글수정';
-var TEXT_HEADERS = ['slug', '수정시각', '상호(name)', '지역(area)', '한줄요약(tagline)', '목록요약(summary)', '본문(story_json)', '태그(tags_json)', '사진캡션(captions_json)'];
+var TEXT_HEADERS = ['slug', '수정시각', '상호(name)', '지역(area)', '한줄요약(tagline)', '목록요약(summary)', '본문(story_json)', '태그(tags_json)', '사진캡션(captions_json)', '시공시기(date)'];
 var TEXT_MAX_NAME = 60;
 var TEXT_MAX_AREA = 60;
 var TEXT_MAX_TAGLINE = 120;
@@ -44,6 +44,7 @@ var TEXT_MAX_TAGS = 15;
 var TEXT_MAX_TAG = 30;
 var TEXT_MAX_CAPTIONS = 80;
 var TEXT_MAX_CAPTION = 200;
+var TEXT_MAX_DATE = 20;
 
 function jsonOut_(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj))
@@ -561,8 +562,45 @@ function getTextSheet_(create) {
     sh.setColumnWidth(7, 460);
     sh.setColumnWidth(8, 300);
     sh.setColumnWidth(9, 460);
+    sh.setColumnWidth(10, 140);
   }
   return sh;
+}
+
+/** 헤더 1행의 이름 → 열 번호(1부터). 시트 헤더가 어떤 순서·개수여도 이름으로 찾는다. */
+function textHeaderCols_(sheet) {
+  var lastCol = sheet.getLastColumn();
+  if (lastCol < 1) return {};
+  var hdr = sheet.getRange(1, 1, 1, lastCol).getValues()[0];
+  var cols = {};
+  for (var i = 0; i < hdr.length; i++) {
+    var k = str_(hdr[i]);
+    if (k && !cols[k]) cols[k] = i + 1;
+  }
+  return cols;
+}
+
+/** 예전 9열 시트에 새 열(시공시기(date))이 없으면 헤더 행 끝에 자동으로 붙인다. 기존 행은 그대로 둔다. */
+function ensureTextHeaders_(sheet) {
+  var cols = textHeaderCols_(sheet);
+  var next = sheet.getLastColumn() + 1;
+  var added = false;
+  for (var i = 0; i < TEXT_HEADERS.length; i++) {
+    var h = TEXT_HEADERS[i];
+    if (!cols[h]) {
+      sheet.getRange(1, next).setValue(h).setFontWeight('bold');
+      cols[h] = next;
+      next++;
+      added = true;
+    }
+  }
+  if (added) {
+    sheet.setFrozenRows(1);
+    if (cols['시공시기(date)']) {
+      try { sheet.setColumnWidth(cols['시공시기(date)'], 140); } catch (err) {}
+    }
+  }
+  return cols;
 }
 
 function textCell_(v) {
@@ -657,21 +695,25 @@ function readTextOverrides_() {
   if (!sh) return out;
   var last = sh.getLastRow();
   if (last < 2) return out;
-  var n = TEXT_HEADERS.length;
-  var values = sh.getRange(2, 1, last - 1, n).getValues();
+  var cols = textHeaderCols_(sh);
+  if (!cols['slug']) return out;
+  var width = Math.max(sh.getLastColumn(), 1);
+  var values = sh.getRange(2, 1, last - 1, width).getValues();
+  var cell = function (r, h) { return cols[h] ? r[cols[h] - 1] : ''; };
   for (var i = 0; i < values.length; i++) {
     var r = values[i];
-    var slug = str_(r[0]);
+    var slug = str_(cell(r, 'slug'));
     if (!slug) continue;
     out[slug] = {
-      name: textCell_(r[2]),
-      area: textCell_(r[3]),
-      tagline: textCell_(r[4]),
-      summary: textCell_(r[5]),
-      story: parseJsonArr_(r[6]),
-      tags: parseJsonArr_(r[7]),
-      captions: parseJsonObj_(r[8]),
-      updatedAt: cellText_(r[1])
+      name: textCell_(cell(r, '상호(name)')),
+      area: textCell_(cell(r, '지역(area)')),
+      tagline: textCell_(cell(r, '한줄요약(tagline)')),
+      summary: textCell_(cell(r, '목록요약(summary)')),
+      story: parseJsonArr_(cell(r, '본문(story_json)')),
+      tags: parseJsonArr_(cell(r, '태그(tags_json)')),
+      captions: parseJsonObj_(cell(r, '사진캡션(captions_json)')),
+      date: textCell_(cell(r, '시공시기(date)')),
+      updatedAt: cellText_(cell(r, '수정시각'))
     };
   }
   return out;
@@ -690,21 +732,34 @@ function textSave_(p) {
   var story = normStory_(p.story);
   var tags = normTags_(p.tags);
   var captions = normCaptions_(p.captions);
+  var date = str_(p.date, TEXT_MAX_DATE).replace(/\s*\n\s*/g, ' ');
 
   var sheet = getTextSheet_(true);
+  var cols = ensureTextHeaders_(sheet);
   var row = findTextRow_(sheet, slug);
   if (!row) row = Math.max(sheet.getLastRow() + 1, 2);
   var now = fmtNow_();
-  sheet.getRange(row, 1, 1, TEXT_HEADERS.length).setNumberFormat('@');
-  sheet.getRange(row, 1, 1, TEXT_HEADERS.length).setValues([[
-    slug, now, safeCell_(name), safeCell_(area), safeCell_(tagline), safeCell_(summary),
-    JSON.stringify(story), JSON.stringify(tags), JSON.stringify(captions)
-  ]]);
+  var width = Math.max(sheet.getLastColumn(), TEXT_HEADERS.length);
+  var outRow = [];
+  for (var i = 0; i < width; i++) outRow.push('');
+  var put = function (h, v) { if (cols[h]) outRow[cols[h] - 1] = v; };
+  put('slug', slug);
+  put('수정시각', now);
+  put('상호(name)', safeCell_(name));
+  put('지역(area)', safeCell_(area));
+  put('한줄요약(tagline)', safeCell_(tagline));
+  put('목록요약(summary)', safeCell_(summary));
+  put('본문(story_json)', JSON.stringify(story));
+  put('태그(tags_json)', JSON.stringify(tags));
+  put('사진캡션(captions_json)', JSON.stringify(captions));
+  put('시공시기(date)', safeCell_(date));
+  sheet.getRange(row, 1, 1, width).setNumberFormat('@');
+  sheet.getRange(row, 1, 1, width).setValues([outRow]);
   return jsonOut_({
     ok: true, slug: slug, updatedAt: now,
     override: {
       name: name, area: area, tagline: tagline, summary: summary,
-      story: story, tags: tags, captions: captions, updatedAt: now
+      story: story, tags: tags, captions: captions, date: date, updatedAt: now
     }
   });
 }
