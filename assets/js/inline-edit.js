@@ -759,6 +759,8 @@
   }
 
   /* ---------------------------------------------------------- 이벤트 연결 */
+  // 관리자로 한 번 열어 둔 탭(sessionStorage)에서만 버튼이 보인다 — 손님에게는 안 보임.
+  if (openBtn && readPw()) openBtn.hidden = false;
   if (openBtn) {
     openBtn.addEventListener("click", function () {
       var pw = readPw();
