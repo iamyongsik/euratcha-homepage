@@ -39,8 +39,8 @@
   ]
  },
  "stats": {
-  "projects": 25,
-  "photos": 133,
+  "projects": 24,
+  "photos": 131,
   "industries": 5
  },
  "projects": [
@@ -2934,66 +2934,6 @@
      "lg_h": 901
     }
    ]
-  },
-  {
-   "slug": "jadonggesi-sibeom-hyeonjang",
-   "name": "자동게시 시범 현장",
-   "region": "인천 부평구 부평동",
-   "industry": "음식점·주점",
-   "tagline": "관리자에서 사진을 올리면 홈페이지 시공사례에 자동으로 올라가는지 확인하는 시범 게시입니다",
-   "summary": "관리자에서 사진을 올리면 홈페이지 시공사례에 자동으로 올라가는지 확인하는 시범 게시입니다. 사진 두 장과 이 글이 그대로 현장 페이지가 되는지 봅니다. 확인이 끝나면 내립니다.",
-   "story": [
-    "관리자에서 사진을 올리면 홈페이지 시공사례에 자동으로 올라가는지 확인하는 시범 게시입니다.",
-    "사진 두 장과 이 글이 그대로 현장 페이지가 되는지 봅니다. 확인이 끝나면 내립니다."
-   ],
-   "tags": [
-    "#자동게시시범현장",
-    "#LED채널간판",
-    "#돌출지주간판",
-    "#부평동"
-   ],
-   "items": [
-    "LED채널간판",
-    "돌출·지주간판"
-   ],
-   "cover": "w126",
-   "photos": [
-    {
-     "id": "w126",
-     "src": "data/auto_originals/867c421a358c426684fffef15689d276/01.jpg",
-     "caption": "자동 게시 시험 1번 사진",
-     "items": [
-      "LED채널간판",
-      "돌출·지주간판"
-     ],
-     "w": 1081,
-     "h": 1920,
-     "date": "2026-12",
-     "featured": false,
-     "thumb_w": 405,
-     "thumb_h": 720,
-     "lg_w": 901,
-     "lg_h": 1600
-    },
-    {
-     "id": "w127",
-     "src": "data/auto_originals/867c421a358c426684fffef15689d276/02.jpg",
-     "caption": "자동 게시 시험 2번 사진",
-     "items": [
-      "LED채널간판",
-      "돌출·지주간판"
-     ],
-     "w": 1081,
-     "h": 1920,
-     "date": "2026-12",
-     "featured": false,
-     "thumb_w": 405,
-     "thumb_h": 720,
-     "lg_w": 901,
-     "lg_h": 1600
-    }
-   ],
-   "featured": false
   }
  ],
  "photos": [
@@ -3177,48 +3117,6 @@
    "thumb_h": 720,
    "lg_w": 901,
    "lg_h": 1600
-  },
-  {
-   "id": "w126",
-   "src": "data/auto_originals/867c421a358c426684fffef15689d276/01.jpg",
-   "caption": "자동 게시 시험 1번 사진",
-   "items": [
-    "LED채널간판",
-    "돌출·지주간판"
-   ],
-   "w": 1081,
-   "h": 1920,
-   "date": "2026-12",
-   "featured": false,
-   "thumb_w": 405,
-   "thumb_h": 720,
-   "lg_w": 901,
-   "lg_h": 1600,
-   "store": "자동게시 시범 현장",
-   "slug": "jadonggesi-sibeom-hyeonjang",
-   "industry": "음식점·주점",
-   "summary": "관리자에서 사진을 올리면 홈페이지 시공사례에 자동으로 올라가는지 확인하는 시범 게시입니다. 사진 두 장과 이 글이 그대로 현장 페이지가 되는지 봅니다. 확인이 끝나면 내립니다."
-  },
-  {
-   "id": "w127",
-   "src": "data/auto_originals/867c421a358c426684fffef15689d276/02.jpg",
-   "caption": "자동 게시 시험 2번 사진",
-   "items": [
-    "LED채널간판",
-    "돌출·지주간판"
-   ],
-   "w": 1081,
-   "h": 1920,
-   "date": "2026-12",
-   "featured": false,
-   "thumb_w": 405,
-   "thumb_h": 720,
-   "lg_w": 901,
-   "lg_h": 1600,
-   "store": "자동게시 시범 현장",
-   "slug": "jadonggesi-sibeom-hyeonjang",
-   "industry": "음식점·주점",
-   "summary": "관리자에서 사진을 올리면 홈페이지 시공사례에 자동으로 올라가는지 확인하는 시범 게시입니다. 사진 두 장과 이 글이 그대로 현장 페이지가 되는지 봅니다. 확인이 끝나면 내립니다."
   },
   {
    "id": "w125",
