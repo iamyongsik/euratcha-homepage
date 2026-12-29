@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-29 11:30",
+ "updated": "2026-12-29 11:09",
  "note": "관리자(/admin/)가 올린 시공사진의 자동 게시 결과. 접수번호(token) → 게시된 현장(slug)·상태. 자동 게시 스크립트(src/auto_publish.py)만 고친다.",
  "items": {
   "b4c88bbb1fd04041b9003f781aae4d4a": {
@@ -114,6 +114,13 @@
    "store": "안녕커튼앤블라인드 분당점",
    "at": "2026-12-28 수동 게시",
    "note": "자동 게시 전에 손으로 올림(기준 기록)"
+  },
+  "867c421a358c426684fffef15689d276": {
+   "status": "published",
+   "slug": "jadonggesi-sibeom-hyeonjang",
+   "at": "2026-12-29 11:09",
+   "store": "자동게시 시범 현장",
+   "photos": 2
   }
  }
 }
