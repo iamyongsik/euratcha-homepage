@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>시공사례 수정안 보기 | (주)으랏차</title>
+<meta name="robots" content="index, follow"><link rel="canonical" href="https://euratcha.co.kr/admin/proposals/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="(주)으랏차">
+<meta property="og:title" content="시공사례 수정안 보기 | (주)으랏차">
+<meta property="og:description" content="">
+<meta property="og:url" content="https://euratcha.co.kr/admin/proposals/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="시공사례 수정안 보기 | (주)으랏차">
+<meta name="twitter:description" content="">
+<meta name="theme-color" content="#0c0d0f">
+<meta name="euratcha-api" content="https://script.google.com/macros/s/AKfycbxCbvk-XvqxfQU8QfWE_ZFxGhQd-4lrVep39qxxRk3NKPhwHHkFCOZuuwXiJhZnB6L8vw/exec">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/logo.png">
+<link rel="stylesheet" href="/assets/css/main.css?v=20261229g">
+<style>
+  .pv-gate[hidden], .pv-list[hidden], .pv-card[hidden], .pv-actions [hidden], .pv-foot [hidden] { display: none !important; }
+  .pv-wrap { max-width: 1080px; }
+  .pv-intro { font-size: 1.12rem; line-height: 1.75; color: var(--text); margin-bottom: 18px; }
+  .pv-intro b { color: var(--accent); }
+  .pv-gate { border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; background: var(--surface); }
+  .pv-gate h2 { font-size: 1.25rem; margin-bottom: 12px; }
+  .pv-pw-form { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .pv-pw { font-size: 1.5rem !important; min-height: 58px; width: 180px; text-align: center; letter-spacing: 8px; }
+  .pv-btn { min-height: 56px; padding: 14px 22px; font-size: 1.08rem; font-weight: 700; }
+  .pv-msg { font-size: 1.02rem; margin-top: 10px; min-height: 1.2em; }
+  .pv-msg.ok { color: #2e9d57; }
+  .pv-msg.err { color: #e05a4f; }
+  .pv-note { font-size: 0.98rem; color: var(--muted); line-height: 1.6; margin-top: 8px; }
+  .pv-list { display: flex; flex-direction: column; gap: 26px; margin-top: 22px; }
+  .pv-card { border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; background: var(--surface); }
+  .pv-card.is-done { opacity: 0.85; }
+  .pv-card-head { display: flex; gap: 14px; align-items: center; margin-bottom: 14px; }
+  .pv-thumb { width: 96px; height: 96px; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); flex: none; }
+  .pv-name { font-size: 1.5rem; line-height: 1.3; }
+  .pv-region { font-size: 1.02rem; font-weight: 600; color: var(--muted); margin-left: 8px; }
+  .pv-reason { font-size: 0.98rem; color: var(--accent); margin-top: 4px; }
+  .pv-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 860px) { .pv-cols { grid-template-columns: 1fr; } }
+  .pv-box { border-radius: 12px; padding: 16px; }
+  .pv-now { background: rgba(255,255,255,0.03); border: 1px solid var(--line); }
+  .pv-new { background: rgba(255,107,53,0.06); border: 1px solid rgba(255,107,53,0.35); }
+  .pv-box h3 { font-size: 1.12rem; margin-bottom: 10px; }
+  .pv-box h3 span { font-size: 0.9rem; font-weight: 500; color: var(--muted); margin-left: 6px; }
+  .pv-tagline { font-size: 1.12rem; font-weight: 700; line-height: 1.55; margin-bottom: 6px; }
+  .pv-summary { font-size: 1.04rem; line-height: 1.7; margin-bottom: 10px; }
+  .pv-story p { font-size: 1.04rem; line-height: 1.8; margin-bottom: 10px; }
+  .pv-in { display: block; width: 100%; margin-top: 4px; margin-bottom: 12px; font: inherit; font-size: 1.1rem; line-height: 1.7;
+           color: var(--text); background: #0e0f12; border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+  .pv-in:focus { outline: none; border-color: var(--accent); }
+  textarea.pv-in { resize: vertical; }
+  .pv-in-story { min-height: 300px; }
+  .pv-in-summary { min-height: 110px; }
+  .pv-field-label { font-size: 1.02rem; font-weight: 700; }
+  .pv-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+  .pv-foot { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 26px; }
+  .pv-done-line { font-size: 1.05rem; color: #2e9d57; font-weight: 700; margin-top: 8px; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "(주)으랏차",
+  "alternateName": "으랏차 간판·광고",
+  "description": "인천 간판·광고 전문. 디자인 간판, 채널간판, 썬팅, 현수막, 네온사인을 기획부터 제작·시공까지 직접 합니다.",
+  "url": "https://euratcha.co.kr/",
+  "image": "",
+  "telephone": "032-464-8984",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "백범로 630번길 16 가좌G타워 301~2호",
+    "addressLocality": "인천광역시 서구",
+    "addressCountry": "KR"
+  },
+  "areaServed": "인천광역시 및 수도권",
+  "sameAs": ["https://blog.naver.com/euratcha"]
+}
+</script>
+</head>
+<body class="admin-page">
+<a class="skip" href="#main">본문 바로가기</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="/" aria-label="(주)으랏차 홈">
+      <img src="/assets/img/logo.png" alt="(주)으랏차 으랏차" width="480" height="176">
+      <span class="logo-sub">Design<br>Sign &amp; Pop</span>
+    </a>
+    <nav class="main-nav" aria-label="주요 메뉴">
+      <a href="/works/" >시공사례</a>
+      <a href="/works/#items" >시공항목</a>
+      <a href="/works/#industries" >업종별</a>
+      <a href="/about/" >회사소개</a>
+      <a href="/inquiry/" >견적문의</a>
+    </nav>
+    <div class="header-actions">
+      <a class="header-tel" href="tel:0324648984"><span>대표</span>032-464-8984</a>
+      <a class="btn sm" href="/inquiry/">무료 견적문의</a>
+      <button class="menu-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobile-menu"><i></i></button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobile-menu">
+  <a href="/works/">시공사례</a>
+  <a href="/works/#items">시공항목</a>
+  <a href="/works/#industries">업종별</a>
+  <a href="/about/">회사소개</a>
+  <a href="/inquiry/">견적문의</a>
+  <div class="mm-foot">
+    <a class="btn block" href="tel:0324648984">전화 032-464-8984</a>
+    <a class="btn ghost block" href="sms:01085960482">문자로 사진 보내기</a>
+  </div>
+</div>
+
+<main id="main">
+<section class="page-head compact">
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="위치"><a href="/">홈</a><span>/</span><a href="/admin/">관리자</a><span>/</span><span>수정안 보기</span></nav>
+    <h1>시공사례 수정안 보기</h1>
+    <p>짧게 쓴 현장 글을 사진 내용을 더 담아 길게 보강한 <b>수정안</b>입니다. 왼쪽(또는 위)의 <b>지금 글</b>과 <b>수정안</b>을 견주어 보시고, 그대로 올리시려면 <b>「이대로 올리기」</b>, 고쳐서 올리시려면 칸에서 글을 고친 뒤 <b>「이대로 올리기」</b>를 누르시면 홈페이지에 바로 반영됩니다. 마음에 드시지 않으면 <b>「놔두기」</b>를 누르시면 됩니다.</p>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="wrap pv-wrap">
+    <p class="pv-intro">수정안 <b>11곳</b> · 짧은 현장(본문 300자 미만)만 골랐습니다. 사진과 안 맞던 곳과 과장된 문구는 이미 홈페이지에 사실대로 고쳐 올렸습니다.</p>
+
+    <div class="pv-gate" id="pv-gate">
+      <h2>관리자 비밀번호 4자리를 넣어 주세요</h2>
+      <form class="pv-pw-form" id="pv-pw-form" novalidate>
+        <input class="inbox-pw pv-pw" id="pv-pw" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="4자리 숫자" aria-label="관리자 비밀번호">
+        <button class="btn pv-btn" type="submit" id="pv-pw-btn">열기</button>
+      </form>
+      <p class="pv-msg" id="pv-pw-msg" role="status"></p>
+      <p class="pv-note">관리자 화면에서 비밀번호를 한 번 넣어 두신 탭에서는 다시 넣지 않아도 됩니다.</p>
+    </div>
+
+    <div class="pv-list" id="pv-list" hidden></div>
+
+    <div class="pv-foot">
+      <a class="btn ghost sm" href="/admin/">← 관리자 화면으로</a>
+      <button class="btn ghost sm" type="button" id="pv-restore" hidden>놔둔 현장 다시 보기</button>
+    </div>
+  </div>
+</section>
+<script type="application/json" id="pv-data">[{"slug": "joyschool", "name": "조이스쿨에듀케이션", "region": "인천 가좌동", "industry": "학원·교육", "tags": ["#지주간판", "#학원", "#교육", "#인천"], "cover": "/assets/img/w47-t.jpg", "photos": 2, "href": "/works/joyschool/", "note": "사진에서 보이는 앞면 초록 선, 옆면 마감, 불을 켜지 않는 판, 세워 둔 자리와 양면 구성을 보태 본문을 늘렸습니다.", "now": {"tagline": "공장 밀집 골목 안 회사 앞에 세운 지주간판", "summary": "인천 가좌동 공장 밀집 골목 안 조이스쿨에듀케이션 앞에 세운 검은색 지주간판입니다. 앞면에는 '(주)조이스쿨에듀케이션'을, 옆면에는 'JOYSCHOOL EDUCATION'을 흰 글씨로 세로로 넣었습니다.", "story": ["공장들이 밀집한 좁은 골목 안에 있는 회사라, 길에서 회사를 알아볼 표시가 없던 자리였습니다.", "검은 사각 기둥 모양의 지주간판으로, 앞면에는 '(주)조이스쿨에듀케이션'을, 옆면에는 'JOYSCHOOL EDUCATION'을 흰색 입체 글씨로 세로로 올렸습니다. 옆면 가장자리는 밝은 색 판으로 마감했습니다.", "간판은 건물 앞 길가에 세워 두었습니다."]}, "proposal": {"tagline": "공장 밀집 골목 안 회사 앞에 세운 지주간판", "summary": "인천 가좌동 공장 밀집 골목 안 조이스쿨에듀케이션 앞에 세운 검은색 지주간판입니다. 앞면에는 '(주)조이스쿨에듀케이션'을, 옆면에는 'JOYSCHOOL EDUCATION'을 흰 글씨로 세로로 넣었습니다.", "story": ["공장들이 밀집한 좁은 골목 안에 있는 회사라, 길에서 회사를 알아볼 표시가 없던 자리였습니다.", "검은 사각 기둥 모양의 지주간판으로, 앞면에는 '(주)조이스쿨에듀케이션'을, 옆면에는 'JOYSCHOOL EDUCATION'을 흰색 입체 글씨로 세로로 올렸습니다. 앞면 한글 옆에는 초록색 가는 선을 세로로 넣었고, 옆면 가장자리는 밝은 색 판으로 마감했습니다.", "불을 켜지 않는 판 간판이라 낮에는 검은 바탕과 흰 글씨 그대로 보입니다. 간판은 건물 앞 길가, 전봇대 옆에 세워 두었습니다.", "골목 안쪽에서 회사 정면을 보는 쪽에서는 한글 상호가, 골목을 따라 지나가는 쪽에서는 영문 'JOYSCHOOL EDUCATION'이 먼저 보입니다."]}}, {"slug": "annyeongdongtan", "name": "안녕커튼앤블라인드 동탄점", "region": "경기도 화성시 동탄구 산척동", "industry": "프랜차이즈·기업", "tags": ["#발봉스카시", "#스카시간판", "#5T철판", "#레이저가공", "#발봉용접", "#상단경관조명", "#경관조명", "#안녕커튼", "#동탄", "#화성"], "cover": "/assets/img/w114-t.jpg", "photos": 5, "href": "/works/annyeongdongtan/", "note": "글자 재질·색, 상단 경관조명의 점등 테스트, 작업차를 대고 고정한 과정을 보태 늘렸습니다.", "now": {"tagline": "5T 철판 레이저 가공 발봉 스카시 글자와 상단 경관조명", "summary": "경기도 화성시 동탄구 산척동 안녕커튼앤블라인드 동탄점에 발봉 스카시 간판과 상단 경관조명을 시공했습니다. 5T 철판을 레이저로 가공해 발봉 용접한 '안녕커튼 블라인드' 글자를 석재벽에 하나씩 타공해 피스로 고정했습니다.", "story": ["경기도 화성시 동탄구 산척동, 안녕커튼앤블라인드 동탄점 매장에 간판을 시공한 현장입니다.", "5T 철판을 레이저로 가공해 발봉 용접한 '안녕커튼 블라인드' 글자를 매장 위 외벽 석재면에 하나씩 타공해 피스를 박아 설치했습니다. 글자는 짙은 파란색입니다. 글자 위에는 가로로 긴 상단 경관조명을 달아 글자를 위에서 비춥니다.", "낮에도 조명을 켜서 점등을 테스트했고, 석재벽을 뚫어야 해서 타공이 쉽지 않았습니다."]}, "proposal": {"tagline": "5T 철판 레이저 가공 발봉 스카시 글자와 상단 경관조명", "summary": "경기도 화성시 동탄구 산척동 안녕커튼앤블라인드 동탄점에 발봉 스카시 간판과 상단 경관조명을 시공했습니다. 5T 철판을 레이저로 가공해 발봉 용접한 '안녕커튼 블라인드' 글자를 석재벽에 하나씩 타공해 피스로 고정했습니다.", "story": ["경기도 화성시 동탄구 산척동, 안녕커튼앤블라인드 동탄점 매장에 간판을 시공한 현장입니다. 매장은 건물 모서리에 있고, 간판은 그 위 석재벽에 가로로 길게 자리합니다.", "5T 철판을 레이저로 가공해 발봉 용접한 '안녕커튼 블라인드' 글자를 매장 위 외벽 석재면에 하나씩 타공해 피스를 박아 설치했습니다. 글자는 짙은 파란색이고, 한 글자씩 따로 만들어 석재벽에 붙였습니다.", "글자 위에는 가로로 긴 상단 경관조명을 달아 글자를 위에서 비춥니다. 낮에 조명을 켜서 점등을 테스트했고, 조명 아래에서 따뜻한 빛이 글자 쪽으로 떨어지는 모습을 사진에서 볼 수 있습니다.", "석재벽을 뚫어야 해서 돌 타공이 쉽지 않았습니다. 작업차 위에서 글자를 하나씩 올려 위치를 잡고 고정했습니다."]}}, {"slug": "gurodonkatsu", "name": "구로수제돈까스", "region": "서울 구로구 구로2동", "industry": "음식점·주점", "tags": ["#LED채널간판", "#원형포인트간판", "#돌출간판", "#돈까스", "#구로"], "cover": "/assets/img/w75-t.jpg", "photos": 3, "href": "/works/gurodonkatsu/", "note": "원형 로고 안의 글자·그림, 모퉁이 간판 위치, 오른쪽 벽면 문구를 보태 늘렸습니다.", "now": {"tagline": "구로 골목 돈까스집의 LED 채널간판과 원형 포인트간판", "summary": "서울 구로구 구로2동 구로수제돈까스에 LED 채널간판과 기성형 원형 포인트간판을 설치했습니다. 정면에는 갈색 판에 흰색 '돈까스' 글자와 원형 로고를, 모퉁이에는 원형 포인트간판을 달았습니다.", "story": ["서울 구로구 구로2동, 작은 돈까스집에 LED 채널간판과 기성형 원형 포인트간판을 설치했습니다. 정면 간판은 짙은 갈색 판 왼쪽에 둥근 원형 로고를 두고 흰색 입체 글씨로 '돈까스'를 크게 붙였습니다.", "건물 모퉁이에는 같은 원형 로고를 넣은 원형 포인트간판을 철물로 내밀어 달았습니다. 기성형 원형간판과 채널간판을 조합해 사양을 맞췄습니다.", "간판 오른쪽 벽면에는 흰 글씨로 '돈까스전문점'을 작게 붙였습니다."]}, "proposal": {"tagline": "구로 골목 돈까스집의 LED 채널간판과 원형 포인트간판", "summary": "서울 구로구 구로2동 구로수제돈까스에 LED 채널간판과 기성형 원형 포인트간판을 설치했습니다. 정면에는 갈색 판에 흰색 '돈까스' 글자와 원형 로고를, 모퉁이에는 원형 포인트간판을 달았습니다.", "story": ["서울 구로구 구로2동, 작은 돈까스집에 LED 채널간판과 기성형 원형 포인트간판을 설치했습니다.", "정면 간판은 짙은 갈색 판 왼쪽에 둥근 원형 로고를 두고 흰색 입체 글씨로 '돈까스'를 크게 붙였습니다. 원형 로고 안에는 '구로수제 돈까스' 글자와 돈가스 그림이 들어가 있습니다.", "건물 모퉁이에는 같은 원형 로고를 넣은 원형 포인트간판을 철물로 내밀어 달았습니다. 정면 간판보다 높은 건물 모서리 위쪽에 달아, 기성형 원형간판과 채널간판을 조합해 사양을 맞췄습니다.", "간판 오른쪽 벽면에는 흰 글씨로 '돈까스전문점'을 작게 붙였습니다."]}}, {"slug": "bokdoen", "name": "복된교회", "region": "인천 검단구 완정로", "industry": "기타(종교·공공)", "tags": ["#플렉스간판", "#비조명간판", "#실사출력", "#표찰", "#교회간판", "#인천검단"], "cover": "/assets/img/w92-t.jpg", "photos": 2, "href": "/works/bokdoen/", "note": "새 간판의 무늬·글씨와 설치 자리, 교체 전후 차이를 보태 늘렸습니다.", "now": {"tagline": "낡은 후면 표찰을 비조명 플렉스간판으로 교체", "summary": "인천 검단구 완정로 복된교회 후면의 낡은 표찰을 비조명 플렉스간판으로 교체했습니다. 흰 바탕 왼쪽에 분홍 체크 무늬와 십자가를 넣고, '복된 교회'를 파란 붓글씨로, '3F'를 검은 글씨로 다시 새겼습니다.", "story": ["인천 검단구 완정로, 복된교회 후면에 있던 표찰이 너무 낡아 새로 교체한 현장입니다.", "기존 표찰은 흰 바탕에 파란 글씨로 '복된교회 3F'를 적은 판이었습니다. 새 간판은 왼쪽에 분홍색과 흰색 체크 무늬를 넣고 흰 십자가를 그려 '복된 교회'를 파란 붓글씨로 크게, 오른쪽에 '3F'를 검은 글씨로 넣었습니다. 불을 켜지 않는 비조명 플렉스간판입니다.", "교체 전 낡은 표찰과 새 간판을 사진으로 나란히 비교해 볼 수 있습니다."]}, "proposal": {"tagline": "낡은 후면 표찰을 비조명 플렉스간판으로 교체", "summary": "인천 검단구 완정로 복된교회 후면의 낡은 표찰을 비조명 플렉스간판으로 교체했습니다. 흰 바탕 왼쪽에 분홍 체크 무늬와 십자가를 넣고, '복된 교회'를 파란 붓글씨로, '3F'를 검은 글씨로 다시 새겼습니다.", "story": ["인천 검단구 완정로, 복된교회 후면에 있던 표찰이 너무 낡아 새로 교체한 현장입니다.", "기존 표찰은 흰 바탕에 파란 글씨로 '복된교회 3F'를 적은 판이었습니다. 같은 자리에 가로로 더 긴 판을 대고, 왼쪽에 분홍색과 흰색 체크 무늬를 넣고 흰 십자가를 그려 '복된 교회'를 파란 붓글씨로 크게, 오른쪽에 '3F'를 검은 글씨로 넣었습니다.", "불을 켜지 않는 비조명 플렉스간판입니다. 건물 외벽 가운데, 전광판 아래·'CG 전자담배' 간판 위 자리에 설치했습니다.", "교체 전 낡은 표찰과 새 간판을 사진으로 나란히 비교해 볼 수 있습니다."]}}, {"slug": "segye", "name": "세계맥주 펍", "region": "인천", "industry": "음식점·주점", "tags": ["#채널간판", "#돌출간판", "#입구표찰", "#라이트박스", "#주점", "#계단표찰", "#2층입구간판", "#주점", "#인천", "#채널간판"], "cover": "/assets/img/w39-t.jpg", "photos": 3, "href": "/works/segye/", "note": "계단 표찰 주변, 라이트박스 안 문구를 보태 늘렸습니다.", "now": {"tagline": "2층 입구 간판과 계단 표찰, 실내 대형 라이트박스", "summary": "인천 세계맥주 펍의 2층 입구에 노란 '세계맥주 & 소주' 간판을 달고, 계단 디딤면마다 '세계맥주 & 소주 2F' 표찰을 붙이고, 매장 안에는 대형 라이트박스를 시공했습니다.", "story": ["2층 입구 문 위에는 노란 바탕에 검은 글씨로 '세계맥주 & 소주', 그 아래 'BEER & SOJU'를 적고 맥주잔 그림 두 개를 곁들인 사각 간판을 달았습니다. 검은 테두리가 달린 박스형 간판입니다.", "1층에서 2층으로 올라가는 계단의 디딤면마다 노란색 띠에 검은 글씨로 '세계맥주 & 소주 2F'를 인쇄한 표찰을 붙였습니다.", "매장 안에는 나무 액자 틀에 맥주잔과 당구대, 다트판 등 매장 풍경을 사진으로 담은 '세계맥주&소주' 대형 라이트박스를 벽면에 걸었습니다."]}, "proposal": {"tagline": "2층 입구 간판과 계단 표찰, 실내 대형 라이트박스", "summary": "인천 세계맥주 펍의 2층 입구에 노란 '세계맥주 & 소주' 간판을 달고, 계단 디딤면마다 '세계맥주 & 소주 2F' 표찰을 붙이고, 매장 안에는 대형 라이트박스를 시공했습니다.", "story": ["2층 입구 문 위에는 노란 바탕에 검은 글씨로 '세계맥주 & 소주', 그 아래 'BEER & SOJU'를 적고 맥주잔 그림 두 개를 곁들인 사각 간판을 달았습니다. 검은 테두리가 달린 박스형 간판입니다.", "1층에서 2층으로 올라가는 계단의 디딤면마다 노란색 띠에 검은 글씨로 '세계맥주 & 소주 2F'를 인쇄한 표찰을 붙였습니다. 계단에는 다른 입점업체 표찰도 함께 붙어 있습니다.", "매장 안에는 나무 액자 틀에 맥주잔과 당구대, 다트판 등 매장 풍경을 사진으로 담은 '세계맥주&소주' 대형 라이트박스를 벽면에 걸었습니다. 라이트박스에는 '세계맥주&소주 PREMIUM PUB EXPERIENCE' 문구가 들어 있습니다.", "2층 출입문은 금속 문이고, 문 위 간판과 계단 표찰, 실내 라이트박스를 사진 세 컷으로 확인할 수 있습니다."]}}, {"slug": "kangtaejo", "name": "강태조영어학원", "region": "인천 남동구 만수동", "industry": "학원·교육", "tags": ["#현수막", "#개원예정", "#학원", "#영어학원", "#인천"], "cover": "/assets/img/w66-t.jpg", "photos": 3, "href": "/works/kangtaejo/", "note": "현수막을 건 위치와 사진 구성을 보태 늘렸습니다.", "now": {"tagline": "2~3층 외벽에 건 개원 예정 현수막", "summary": "인천 남동구 만수동 건물의 2~3층 창면에 건 강태조영어학원 개원 예정 현수막입니다. 파란 바탕에 '강태조영어 전문학원', '11월 하순 개원 예정'을 크게 넣고, 층별 개강 안내와 상담 전화번호를 함께 넣었습니다.", "story": ["인천 남동구 만수동, 강태조영어학원이 들어오는 건물의 2층과 3층 창을 덮는 크기로 개원 예정 홍보 현수막을 걸었습니다.", "파란 바탕에 흰 글씨로 '강태조영어 전문학원'과 '11월 하순 개원 예정'을 크게 넣었습니다. 그 아래 말풍선 모양 안에는 2층과 3층 학년별 전문관 안내와 개강 일정을 담았고, 맨 아래 연한 파란 띠에는 '문의 010-6738-1647'과 '강태조 영어 검색' 문구를 넣었습니다.", "개원 예정을 알리는 홍보 현수막으로, 약 한 달 정도 게시했습니다."]}, "proposal": {"tagline": "2~3층 외벽에 건 개원 예정 현수막", "summary": "인천 남동구 만수동 건물의 2~3층 창면에 건 강태조영어학원 개원 예정 현수막입니다. 파란 바탕에 '강태조영어 전문학원', '11월 하순 개원 예정'을 크게 넣고, 층별 개강 안내와 상담 전화번호를 함께 넣었습니다.", "story": ["인천 남동구 만수동, 강태조영어학원이 들어오는 건물의 2층과 3층 창을 덮는 크기로 개원 예정 홍보 현수막을 걸었습니다.", "파란 바탕에 흰 글씨로 '강태조영어 전문학원'과 '11월 하순 개원 예정'을 크게 넣었습니다. 그 아래 말풍선 모양 안에는 2층과 3층 학년별 전문관 안내와 개강 일정을 담았고, 맨 아래 연한 파란 띠에는 '문의 010-6738-1647'과 '강태조 영어 검색' 문구를 넣었습니다.", "현수막은 건물 2층 창틀 위에서 3층 창 아래까지 이어지게 달았습니다. 건물 앞에서 찍은 사진과 길 건너에서 찍은 사진을 함께 볼 수 있습니다.", "개원 예정을 알리는 홍보 현수막으로, 약 한 달 정도 게시했습니다."]}}, {"slug": "wonbulgyo", "name": "원불교 부평교당", "region": "인천 부평", "industry": "기타(종교·공공)", "tags": ["#텐션현수막", "#곡면프레임", "#지주간판", "#조명간판", "#백색문자시트컷팅", "#갈바타공지주간판", "#원불교", "#곡면형", "#텐션", "#현수막"], "cover": "/assets/img/w43-t.jpg", "photos": 4, "href": "/works/wonbulgyo/", "note": "곡면 프레임 구조와 현수막 문구, 지주간판 위치를 보태 늘렸습니다.", "now": {"tagline": "곡면 텐션 현수막 프레임과 화단 지주간판", "summary": "부평교당 건물 외벽 곡면에 '행복한 마음공부' 텐션 현수막 프레임을 달고, 입구 화단에는 '원불교' 조명 지주간판을 세우고, 출입문 유리에는 '행복한 마음공부' 글씨를 넣었습니다.", "story": ["교당 건물의 굽은 외벽을 따라 검은색 프레임을 곡면으로 만들어 흰색 텐션 현수막을 걸었습니다. 현수막에는 붉은 꽃 그림과 함께 '행복한 마음공부', '계양산 오르기보다 쉽습니다', '원불교 since 1916'을 넣었습니다.", "입구 화단에는 흰 몸체에 주황색 바탕의 세로형 지주간판을 세웠습니다. 바탕 위에 흰 원(일원상)과 '원불교'를 세로로 크게 넣고, 아래 흰 부분에는 '원불교 부평교당'을 적었습니다.", "출입문 유리에는 '행복한 마음공부', '원불교 since 1916' 문구를 흰색 시트로 붙였습니다."]}, "proposal": {"tagline": "곡면 텐션 현수막 프레임과 화단 지주간판", "summary": "부평교당 건물 외벽 곡면에 '행복한 마음공부' 텐션 현수막 프레임을 달고, 입구 화단에는 '원불교' 조명 지주간판을 세우고, 출입문 유리에는 '행복한 마음공부' 글씨를 넣었습니다.", "story": ["교당 건물의 굽은 외벽을 따라 검은색 프레임을 곡면으로 만들어 흰색 텐션 현수막을 걸었습니다. 프레임은 건물 곡면을 따라 위아래 검은 띠를 두르고 양옆을 막은 구조입니다. 현수막에는 붉은 꽃 그림과 함께 '행복한 마음공부', '계양산 오르기보다 쉽습니다', '원불교 since 1916'을 넣었습니다.", "입구 화단에는 흰 몸체에 주황색 바탕의 세로형 지주간판을 세웠습니다. 바탕 위에 흰 원(일원상)과 '원불교'를 세로로 크게 넣고, 아래 흰 부분에는 '원불교 부평교당'을 적었습니다.", "출입문 유리에는 '행복한 마음공부', '원불교 since 1916' 문구를 흰색 시트로 붙였습니다."]}}, {"slug": "littledonghwa", "name": "리틀동화어린이집", "region": "경기 수원시 권선구", "industry": "학원·교육", "tags": ["#고무스카시", "#도색스카시", "#어린이집간판", "#어린이집", "#수원"], "cover": "/assets/img/w83-t.jpg", "photos": 7, "href": "/works/littledonghwa/", "note": "글자 색과 캐릭터 구성, 사진 구성을 보태 늘렸습니다.", "now": {"tagline": "알록달록 30T 도색 고무스카시로 만든 어린이집 입구 간판", "summary": "경기도 수원시 권선구 리틀동화어린이집 입구 위 나무 판자에 30T 도색 고무스카시 간판을 설치했습니다. 흰 오리 캐릭터와 글자마다 다른 색을 입힌 '리틀동화어린이집' 상호, 아래 흰 판에 전화번호를 달았습니다.", "story": ["경기도 수원시 권선구, 리틀동화어린이집 입구 위 나무 판자에 30T 도색 고무스카시 간판을 설치했습니다. 오리 캐릭터는 흰색에 주황 부리와 발, 옆에 초록 풀 모양을 달았고, '리틀동화어린이집' 글자는 분홍·노랑·주황·초록·파랑·보라로 글자마다 다른 색으로 칠했습니다.", "글자 아래에는 흰색 둥근 판에 'T.548-4436' 전화번호를 붙였습니다.", "글자를 붙인 나무 판에 단차가 있어 글자 가장자리와 나무 사이에 실리콘을 두껍게 채워 마감했습니다. 가까이에서 찍은 사진에서 글자 옆면의 실리콘 마감을 볼 수 있습니다."]}, "proposal": {"tagline": "알록달록 30T 도색 고무스카시로 만든 어린이집 입구 간판", "summary": "경기도 수원시 권선구 리틀동화어린이집 입구 위 나무 판자에 30T 도색 고무스카시 간판을 설치했습니다. 흰 오리 캐릭터와 글자마다 다른 색을 입힌 '리틀동화어린이집' 상호, 아래 흰 판에 전화번호를 달았습니다.", "story": ["경기도 수원시 권선구, 리틀동화어린이집 입구 위 나무 판자에 30T 도색 고무스카시 간판을 설치했습니다. 오리 캐릭터는 흰색에 주황 부리와 발, 옆에 초록 풀 모양을 달았고, '리틀동화어린이집' 글자는 분홍·노랑·주황·초록·파랑·보라로 글자마다 다른 색으로 칠했습니다.", "글자 아래에는 흰색 둥근 판에 'T.548-4436' 전화번호를 붙였습니다.", "글자를 붙인 나무 판에 단차가 있어 글자 가장자리와 나무 사이에 실리콘을 두껍게 채워 마감했습니다. 가까이에서 찍은 사진에서 글자 옆면의 실리콘 마감을 볼 수 있습니다.", "간판은 어린이집 입구 위 나무 판자에 달았고, 가까이에서 찍은 사진과 입구 정면·사선 사진을 함께 올려 두었습니다."]}}, {"slug": "sushiizakaya", "name": "스시, 이자카야", "region": "인천 계양구 작전동", "industry": "음식점·주점", "tags": ["#후광채널간판", "#발봉채널", "#채널간판", "#스시", "#이자카야", "#작전동", "#인천"], "cover": "/assets/img/w93-t.jpg", "photos": 1, "href": "/works/sushiizakaya/", "note": "어닝 앞면 문구와 창 띠 설명을 보태 늘렸습니다.", "now": {"tagline": "작전동 스시·이자카야 발봉 후광 채널간판", "summary": "인천 계양구 작전동 스시·이자카야 매장에 발봉 후광 채널간판을 시공했습니다. 크림빛 패널 위에 사케병과 술잔 모양 로고와 '스시, 이자카야' 글자를 띄워, 글자 뒤로 따뜻한 빛이 번집니다. 간판 아래 차양과 출입문·창 유리에도 같은 로고와 'SUSHI, IZAKAYA' 문구를 넣었습니다.", "story": ["인천 계양구 작전동, 스시·이자카야 매장에 간판을 시공한 현장입니다.", "크림빛 바탕 패널 위에 사케병과 술잔을 닮은 로고, '스시, 이자카야' 글자를 발봉으로 띄워 달았습니다. 글자 뒤로 따뜻한 빛이 번지는 후광 채널간판입니다.", "간판 아래 어닝과 출입문 유리에도 같은 병 모양 로고와 'SUSHI, IZAKAYA' 문구가 함께 들어가 있습니다. 유리창 아래쪽에는 반투명 띠를 두르고 그 위에 같은 문구를 넣었고, 출입문 유리에는 흰색 시트로 '스시, 이자카야'를 넣었습니다. 남겨 둔 사진이 한 장뿐이라 아쉬운 현장입니다."]}, "proposal": {"tagline": "작전동 스시·이자카야 발봉 후광 채널간판", "summary": "인천 계양구 작전동 스시·이자카야 매장에 발봉 후광 채널간판을 시공했습니다. 크림빛 패널 위에 사케병과 술잔 모양 로고와 '스시, 이자카야' 글자를 띄워, 글자 뒤로 따뜻한 빛이 번집니다. 간판 아래 차양과 출입문·창 유리에도 같은 로고와 'SUSHI, IZAKAYA' 문구를 넣었습니다.", "story": ["인천 계양구 작전동, 스시·이자카야 매장에 간판을 시공한 현장입니다.", "크림빛 바탕 패널 위에 사케병과 술잔을 닮은 로고, '스시, 이자카야' 글자를 발봉으로 띄워 달았습니다. 글자 뒤로 따뜻한 빛이 번지는 후광 채널간판입니다.", "간판 아래 흰 어닝 앞면에는 검은 글씨로 'SUSHI, IZAKAYA'와 병 모양 로고를 인쇄해 넣었습니다. 출입문 유리에도 같은 병 모양 로고와 'SUSHI, IZAKAYA' 문구를 넣었고, 유리창 아래쪽에는 반투명 띠를 두르고 그 위에 같은 문구를 넣었습니다. 출입문 유리에는 흰색 시트로 '스시, 이자카야'를 넣었습니다.", "남겨 둔 사진이 한 장뿐이라 아쉬운 현장입니다."]}}, {"slug": "jaeun", "name": "자은카페", "region": "", "industry": "카페·베이커리", "tags": ["#채널간판", "#카페", "#실내사인"], "cover": "/assets/img/w3-t.jpg", "photos": 3, "href": "/works/jaeun/", "note": "차양·출입문·모서리 표찰 설명을 보태 늘렸습니다.", "now": {"tagline": "회색 외벽의 '자은 카페' 채널간판과 실내 벽면 사인", "summary": "자은카페 외벽에 흰색 '자은 카페' 채널간판을 달고, 차양과 출입문 유리·카운터 앞면에 원형 로고를 넣고, 매장 안 흰 벽에는 갈색 글씨로 '자은 카페' 사인을 붙인 현장입니다.", "story": ["매장 위 짙은 회색 외벽 띠에는 흰색 입체 글씨로 '자은 카페'를 올리고, 그 아래 작은 흰 글씨로 '자연의 내음이 은은히 번지는 카페'를 넣었습니다. 글자 사이에는 원형 로고가 들어갑니다.", "간판 아래 차양 앞면에는 갈색 글씨로 같은 문구 '자연의 내음이 은은히 번지는 카페'를 인쇄해 넣었고, 출입문 유리에는 갈색 원형 'JAEUN CAFE' 로고를 붙였습니다.", "매장 안 흰 벽에는 갈색 글씨로 '자은 카페'와 '자연의 내음이 은은히 번지는 카페', 원형 로고를 붙였고, 노란색 카운터 앞면에도 같은 원형 로고를 달았습니다."]}, "proposal": {"tagline": "회색 외벽의 '자은 카페' 채널간판과 실내 벽면 사인", "summary": "자은카페 외벽에 흰색 '자은 카페' 채널간판을 달고, 차양과 출입문 유리·카운터 앞면에 원형 로고를 넣고, 매장 안 흰 벽에는 갈색 글씨로 '자은 카페' 사인을 붙인 현장입니다.", "story": ["매장 위 짙은 회색 외벽 띠에는 흰색 입체 글씨로 '자은 카페'를 올리고, 그 아래 작은 흰 글씨로 '자연의 내음이 은은히 번지는 카페'를 넣었습니다. 글자 사이에는 원형 로고가 들어갑니다.", "간판 아래 차양 앞면에는 갈색 글씨로 같은 문구 '자연의 내음이 은은히 번지는 카페'를 인쇄해 넣었고, 출입문 유리에는 갈색 원형 'JAEUN CAFE' 로고를 붙였습니다. 외벽 띠 왼쪽 모서리에는 원형 로고가 들어간 작은 돌출 표찰이 달려 있습니다.", "매장 안 흰 벽에는 갈색 글씨로 '자은 카페'와 '자연의 내음이 은은히 번지는 카페', 원형 로고를 붙였고, 노란색 카운터 앞면에도 같은 원형 로고를 달았습니다."]}}, {"slug": "kkakdukine", "name": "깍둑이네", "region": "서울 강서구 마곡중앙6로", "industry": "음식점·주점", "tags": ["#아크릴큐브박스채널", "#큐브채널", "#채널간판", "#전면간판", "#간판천갈이", "#유리스티커", "#마곡", "#강서구"], "cover": "/assets/img/w104-t.jpg", "photos": 3, "href": "/works/kkakdukine/", "note": "큐브 박스 옆 안내 글, 모서리 간판 색 구성을 보태 늘렸습니다.", "now": {"tagline": "마곡 깍둑이네 아크릴 큐브 박스 채널간판과 전면 간판 천갈이", "summary": "서울 강서구 마곡중앙6로 깍둑이네에 아크릴 큐브 박스 채널간판을 달고 전면 간판 천갈이를 했습니다. 2층 나무결 외벽에는 '깍·둑·이·네'를 한 글자씩 검은 글씨로 넣은 흰 정사각 큐브 박스 네 개를 달았고, 출입문 유리에는 영업시간과 안내 아이콘 스티커를 붙였습니다.", "story": ["서울 강서구 마곡중앙6로, 마곡 테크노타워 건물에 있는 '깍둑이네' 간판을 시공한 현장입니다.", "건물 2층 나무결 외벽에는 '깍둑이네' 한 글자씩을 흰 정사각 박스에 담은 아크릴 큐브 박스 채널간판 네 개를 나란히 달았습니다. 건물 모서리에는 붉은 고기 모양 로고와 '깍둑이네 THE HAM' 영문이 들어간 전면 간판을 천갈이로 새로 단장했습니다.", "출입문 유리에는 '깍둑이네 OPEN HOURS'와 영업시간(오전 11시~오후 9시), 금연구역·외부음식·애완동물 안내, 와이파이·CCTV·포장가능 아이콘을 흰 글씨 스티커로 붙였습니다."]}, "proposal": {"tagline": "마곡 깍둑이네 아크릴 큐브 박스 채널간판과 전면 간판 천갈이", "summary": "서울 강서구 마곡중앙6로 깍둑이네에 아크릴 큐브 박스 채널간판을 달고 전면 간판 천갈이를 했습니다. 2층 나무결 외벽에는 '깍·둑·이·네'를 한 글자씩 검은 글씨로 넣은 흰 정사각 큐브 박스 네 개를 달았고, 출입문 유리에는 영업시간과 안내 아이콘 스티커를 붙였습니다.", "story": ["서울 강서구 마곡중앙6로, 마곡 테크노타워 건물에 있는 '깍둑이네' 간판을 시공한 현장입니다.", "건물 2층 나무결 외벽에는 '깍둑이네' 한 글자씩을 흰 정사각 박스에 담은 아크릴 큐브 박스 채널간판 네 개를 나란히 달았습니다. 글자는 검은색이고, 박스 오른쪽에는 '가맹문의' 안내 글이 작게 붙어 있습니다.", "건물 모서리에는 붉은 고기 모양 로고와 '깍둑이네 THE HAM' 영문이 들어간 전면 간판을 천갈이로 새로 단장했습니다. 흰 바탕에 검은 글씨와 붉은 로고입니다.", "출입문 유리에는 '깍둑이네 OPEN HOURS'와 영업시간(오전 11시~오후 9시), 금연구역·외부음식·애완동물 안내, 와이파이·CCTV·포장가능 아이콘을 흰 글씨 스티커로 붙였습니다."]}}]</script>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-logo">
+        <img src="/assets/img/logo.png" alt="(주)으랏차" width="480" height="176">
+        <p>인천 간판·광고 전문. 디자인 간판, 채널간판, 썬팅, 현수막, 네온사인을<br>
+        기획부터 디자인·제작·시공까지 직접 합니다.</p>
+      </div>
+      <div class="footer-col">
+        <h4>바로가기</h4>
+<a href="/works/">시공사례</a><a href="/works/#items">시공항목</a><a href="/works/#industries">업종별</a><a href="/about/">회사소개</a><a href="/inquiry/">견적문의</a>      </div>
+      <div class="footer-col">
+        <h4>연락처</h4>
+        <a href="tel:0324648984">T. 032-464-8984</a>
+        <a href="tel:01085960482">M. 010-8596-0482</a>
+        <a href="sms:01085960482">문자로 사진 보내기</a>
+        <a href="https://blog.naver.com/euratcha" target="_blank" rel="noopener">네이버 블로그</a>
+      </div>
+    </div>
+    <div class="footer-info">
+      <span><b>상호</b> (주)으랏차</span>
+      <span><b>대표</b> 김용식</span>
+      <span><b>사업자등록번호</b> 413-81-07533</span>
+      <span><b>주소</b> 인천광역시 서구 백범로 630번길 16 가좌G타워 301~2호</span>
+      <span><b>T</b> 032-464-8984</span>
+      <span><b>F</b> 032-469-8984</span>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 EURATCHA. ALL RIGHTS RESERVED.</span>
+      <span><a href="/admin/" rel="nofollow">관리자</a></span>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-bar">
+  <a href="tel:0324648984">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+    전화 상담
+  </a>
+  <a class="primary" href="/inquiry/">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v12H5.2L4 18V4Z"/></svg>
+    빠른 견적
+  </a>
+</div>
+
+<script src="/assets/js/main.js?v=20261229g" defer></script>
+<script src="/assets/js/proposals.js?v=20261229g" defer></script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+{% extends "base.html.j2" %}
+{% block head %}
+<style>
+  .pv-gate[hidden], .pv-list[hidden], .pv-card[hidden], .pv-actions [hidden], .pv-foot [hidden] { display: none !important; }
+  .pv-wrap { max-width: 1080px; }
+  .pv-intro { font-size: 1.12rem; line-height: 1.75; color: var(--text); margin-bottom: 18px; }
+  .pv-intro b { color: var(--accent); }
+  .pv-gate { border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; background: var(--surface); }
+  .pv-gate h2 { font-size: 1.25rem; margin-bottom: 12px; }
+  .pv-pw-form { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .pv-pw { font-size: 1.5rem !important; min-height: 58px; width: 180px; text-align: center; letter-spacing: 8px; }
+  .pv-btn { min-height: 56px; padding: 14px 22px; font-size: 1.08rem; font-weight: 700; }
+  .pv-msg { font-size: 1.02rem; margin-top: 10px; min-height: 1.2em; }
+  .pv-msg.ok { color: #2e9d57; }
+  .pv-msg.err { color: #e05a4f; }
+  .pv-note { font-size: 0.98rem; color: var(--muted); line-height: 1.6; margin-top: 8px; }
+  .pv-list { display: flex; flex-direction: column; gap: 26px; margin-top: 22px; }
+  .pv-card { border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; background: var(--surface); }
+  .pv-card.is-done { opacity: 0.85; }
+  .pv-card-head { display: flex; gap: 14px; align-items: center; margin-bottom: 14px; }
+  .pv-thumb { width: 96px; height: 96px; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); flex: none; }
+  .pv-name { font-size: 1.5rem; line-height: 1.3; }
+  .pv-region { font-size: 1.02rem; font-weight: 600; color: var(--muted); margin-left: 8px; }
+  .pv-reason { font-size: 0.98rem; color: var(--accent); margin-top: 4px; }
+  .pv-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 860px) { .pv-cols { grid-template-columns: 1fr; } }
+  .pv-box { border-radius: 12px; padding: 16px; }
+  .pv-now { background: rgba(255,255,255,0.03); border: 1px solid var(--line); }
+  .pv-new { background: rgba(255,107,53,0.06); border: 1px solid rgba(255,107,53,0.35); }
+  .pv-box h3 { font-size: 1.12rem; margin-bottom: 10px; }
+  .pv-box h3 span { font-size: 0.9rem; font-weight: 500; color: var(--muted); margin-left: 6px; }
+  .pv-tagline { font-size: 1.12rem; font-weight: 700; line-height: 1.55; margin-bottom: 6px; }
+  .pv-summary { font-size: 1.04rem; line-height: 1.7; margin-bottom: 10px; }
+  .pv-story p { font-size: 1.04rem; line-height: 1.8; margin-bottom: 10px; }
+  .pv-in { display: block; width: 100%; margin-top: 4px; margin-bottom: 12px; font: inherit; font-size: 1.1rem; line-height: 1.7;
+           color: var(--text); background: #0e0f12; border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+  .pv-in:focus { outline: none; border-color: var(--accent); }
+  textarea.pv-in { resize: vertical; }
+  .pv-in-story { min-height: 300px; }
+  .pv-in-summary { min-height: 110px; }
+  .pv-field-label { font-size: 1.02rem; font-weight: 700; }
+  .pv-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+  .pv-foot { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 26px; }
+  .pv-done-line { font-size: 1.05rem; color: #2e9d57; font-weight: 700; margin-top: 8px; }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="page-head compact">
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="위치"><a href="{{ url('') }}">홈</a><span>/</span><a href="{{ url('admin/') }}">관리자</a><span>/</span><span>수정안 보기</span></nav>
+    <h1>시공사례 수정안 보기</h1>
+    <p>짧게 쓴 현장 글을 사진 내용을 더 담아 길게 보강한 <b>수정안</b>입니다. 왼쪽(또는 위)의 <b>지금 글</b>과 <b>수정안</b>을 견주어 보시고, 그대로 올리시려면 <b>「이대로 올리기」</b>, 고쳐서 올리시려면 칸에서 글을 고친 뒤 <b>「이대로 올리기」</b>를 누르시면 홈페이지에 바로 반영됩니다. 마음에 드시지 않으면 <b>「놔두기」</b>를 누르시면 됩니다.</p>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="wrap pv-wrap">
+    <p class="pv-intro">수정안 <b>{{ proposals_count }}곳</b> · 짧은 현장(본문 300자 미만)만 골랐습니다. 사진과 안 맞던 곳과 과장된 문구는 이미 홈페이지에 사실대로 고쳐 올렸습니다.</p>
+
+    <div class="pv-gate" id="pv-gate">
+      <h2>관리자 비밀번호 4자리를 넣어 주세요</h2>
+      <form class="pv-pw-form" id="pv-pw-form" novalidate>
+        <input class="inbox-pw pv-pw" id="pv-pw" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="4자리 숫자" aria-label="관리자 비밀번호">
+        <button class="btn pv-btn" type="submit" id="pv-pw-btn">열기</button>
+      </form>
+      <p class="pv-msg" id="pv-pw-msg" role="status"></p>
+      <p class="pv-note">관리자 화면에서 비밀번호를 한 번 넣어 두신 탭에서는 다시 넣지 않아도 됩니다.</p>
+    </div>
+
+    <div class="pv-list" id="pv-list" hidden></div>
+
+    <div class="pv-foot">
+      <a class="btn ghost sm" href="{{ url('admin/') }}">← 관리자 화면으로</a>
+      <button class="btn ghost sm" type="button" id="pv-restore" hidden>놔둔 현장 다시 보기</button>
+    </div>
+  </div>
+</section>
+<script type="application/json" id="pv-data">{{ proposals_json|safe }}</script>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ asset('js/proposals.js') }}?v={{ v }}" defer></script>
+{% endblock %}

@@ -32,7 +32,7 @@ INQUIRY_ENDPOINT = os.environ.get(
 # 관리자 화면 '새 시공사진 등록'도 같은 Apps Script 웹앱(kind=photo)으로 사진을 드라이브·시트에 저장한다(메일 발송 없음).
 MAIL = "euratcha@naver.com"
 # _headers의 /assets/* 1년 immutable 캐시 때문에 JS·CSS를 바꿀 때는 이 버전 꼬리표를 올린다.
-ASSET_V = "20261229f"
+ASSET_V = "20261229g"
 
 env = Environment(loader=FileSystemLoader(TPL), autoescape=select_autoescape(["html"]),
                   trim_blocks=True, lstrip_blocks=True)
@@ -386,6 +386,31 @@ def main():
         page="admin", title=f"관리자 | {SITE['name']}", description="", og_image="",
         page_path="admin/", inquiry_api=INQUIRY_ENDPOINT,
         projects_meta_url=url("works/projects-meta.json"))))
+    # 짧은 현장의 길게 보강한 수정안 — 대표님이 보고 승인(버튼)해야만 라이브에 반영된다.
+    # (data/proposals.json은 수정안 원본이고, 승인 전에는 사이트 본문 어디에도 쓰이지 않는다.)
+    prop_file = ROOT / "data" / "proposals.json"
+    proposals_ctx = []
+    if prop_file.exists():
+        prop_data = json.loads(prop_file.read_text(encoding="utf-8"))
+        for it in prop_data.get("proposals", []):
+            pp = BY_SLUG.get(it.get("slug"))
+            if not pp:
+                continue
+            proposals_ctx.append(dict(
+                slug=it["slug"], name=pp["name"], region=pp.get("region") or "",
+                industry=pp.get("industry") or "", tags=pp.get("tags") or [],
+                cover=asset(f"img/{pp['cover']}-t.jpg"), photos=len(pp["photos"]),
+                href=url(f"works/{it['slug']}/"), note=it.get("note") or "",
+                now=dict(tagline=pp.get("tagline") or "", summary=pp.get("summary") or "",
+                         story=pp.get("story") or []),
+                proposal=dict(tagline=it.get("tagline") or pp.get("tagline") or "",
+                              summary=it.get("summary") or pp.get("summary") or "",
+                              story=it.get("story") or pp.get("story") or [])))
+    logs.append(write("admin/proposals/index.html", env.get_template("proposals.html.j2").render(
+        page="admin", title=f"시공사례 수정안 보기 | {SITE['name']}", description="", og_image="",
+        page_path="admin/proposals/", inquiry_api=INQUIRY_ENDPOINT,
+        proposals_json=json.dumps(proposals_ctx, ensure_ascii=False).replace("</", "<\\/"),
+        proposals_count=len(proposals_ctx))))
     logs.append(write("404.html", env.get_template("404.html.j2").render(
         page="", title=f"페이지를 찾을 수 없습니다 | {SITE['name']}", description="",
         og_image=absu("assets/img/og.jpg"), page_path="404.html")))
