@@ -32,7 +32,7 @@ INQUIRY_ENDPOINT = os.environ.get(
 # 관리자 화면 '새 시공사진 등록'도 같은 Apps Script 웹앱(kind=photo)으로 사진을 드라이브·시트에 저장한다(메일 발송 없음).
 MAIL = "euratcha@naver.com"
 # _headers의 /assets/* 1년 immutable 캐시 때문에 JS·CSS를 바꿀 때는 이 버전 꼬리표를 올린다.
-ASSET_V = "20261229b"
+ASSET_V = "20261229c"
 
 env = Environment(loader=FileSystemLoader(TPL), autoescape=select_autoescape(["html"]),
                   trim_blocks=True, lstrip_blocks=True)

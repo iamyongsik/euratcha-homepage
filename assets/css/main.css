@@ -1220,13 +1220,16 @@ body.menu-open .mobile-menu { opacity: 1; visibility: visible; transform: none; 
 .project-title-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px 18px; flex-wrap: wrap; }
 .project-title-row > div { flex: 1 1 auto; min-width: 0; }
 .ie-open {
-  flex: none; display: inline-flex; align-items: center; gap: 6px;
-  min-height: 40px; padding: 8px 14px; border-radius: 999px;
-  border: 1px solid var(--line); background: transparent; color: var(--muted);
-  font: inherit; font-size: 13px; cursor: pointer; opacity: 0.8;
+  position: fixed; right: clamp(14px, 2vw, 28px); bottom: clamp(14px, 2vw, 28px); z-index: 70;
+  display: inline-flex; align-items: center; gap: 8px;
+  min-height: 56px; padding: 0 24px; border-radius: 999px;
+  border: 0; background: var(--accent); color: #14100e;
+  font: inherit; font-size: 1.08rem; font-weight: 800; letter-spacing: -0.01em; cursor: pointer;
+  box-shadow: 0 16px 34px -14px rgba(0, 0, 0, 0.85);
+  opacity: 1;
 }
 .ie-open[hidden] { display: none; }
-.ie-open:hover, .ie-open:focus-visible { color: var(--text); border-color: var(--line-strong); opacity: 1; outline: none; }
+.ie-open:hover, .ie-open:focus-visible { background: var(--accent-soft); outline: none; }
 
 /* 편집 모드 상단 고정 바 */
 body.ie-editing { padding-top: 66px; }

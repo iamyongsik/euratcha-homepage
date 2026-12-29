@@ -798,7 +798,9 @@
         body.appendChild(el("span", "to-card-meta", (v.area ? v.area + " · " : "") + p.industry + (p.date ? " · " + p.date : "")));
         if (v.summary) body.appendChild(el("span", "to-card-sum", v.summary));
         card.appendChild(body);
-        card.addEventListener("click", function () { openEditor(p.slug); });
+        card.addEventListener("click", function () {
+          window.location.href = (p.href || ("/works/" + p.slug + "/")) + "?edit=1";
+        });
         var wrap = el("div", "to-card-wrap");
         wrap.appendChild(card);
         var big = document.createElement("a");
