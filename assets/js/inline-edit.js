@@ -172,6 +172,7 @@
         summary: p.summary || "",
         story: Array.isArray(p.story) ? p.story.slice() : [],
         tags: Array.isArray(p.tags) ? p.tags.slice() : [],
+        date: p.date || "",
         captions: caps
       };
       return orig;
@@ -208,6 +209,7 @@
       summary: ov ? (ov.summary || "") : orig.summary,
       story: (ov ? (Array.isArray(ov.story) ? ov.story : []) : orig.story).join("\n\n"),
       tags: (ov ? (Array.isArray(ov.tags) ? ov.tags : []) : orig.tags).join(" "),
+      date: (ov && ov.date) ? ov.date : orig.date,
       captions: {}
     };
     var ids = collectCaptionIds();
@@ -223,6 +225,7 @@
       summary: orig.summary,
       story: orig.story.join("\n\n"),
       tags: orig.tags.join(" "),
+      date: orig.date || "",
       captions: {}
     };
     var ids = collectCaptionIds();
@@ -236,7 +239,7 @@
     Object.keys(edits.captions).sort().forEach(function (k) { caps[k] = edits.captions[k]; });
     return JSON.stringify({
       name: edits.name, area: edits.area, tagline: edits.tagline, summary: edits.summary,
-      story: edits.story, tags: edits.tags, captions: caps
+      story: edits.story, tags: edits.tags, date: edits.date, captions: caps
     });
   }
 
@@ -409,6 +412,7 @@
     if (fieldEls.summary) fieldEls.summary.value = edits.summary;
     if (fieldEls.story) fieldEls.story.value = edits.story;
     if (fieldEls.tags) fieldEls.tags.value = edits.tags;
+    if (fieldEls.date) fieldEls.date.value = edits.date;
     for (var i = 0; i < captionInputs.length; i++) {
       var c = captionInputs[i];
       c.el.value = edits.captions[c.id] || "";
@@ -427,6 +431,7 @@
       summary: ov.summary || "",
       story: (Array.isArray(ov.story) ? ov.story : []).join("\n\n"),
       tags: (Array.isArray(ov.tags) ? ov.tags : []).join(" "),
+      date: (ov && ov.date) ? ov.date : orig.date,
       captions: {}
     };
     var ids = collectCaptionIds();
@@ -507,6 +512,22 @@
       anchorAfter.parentNode.insertBefore(sf.wrap, anchorAfter.nextSibling);
       register(sf.wrap);
       fieldEls.summary = sf.ctl;
+    }
+
+    // 시공 시기 — 현장 정보 위에 큰 입력칸을 하나 더 둔다(비우면 사진 올린 달 자동값).
+    var factsEl = document.querySelector(".project-info .detail-facts");
+    var dateRowEl = document.querySelector("[data-date-row]");
+    if (factsEl && belongs(factsEl)) {
+      var dplaceholder = orig.date ? ("원래 자동값: " + orig.date) : "예) 2026.11";
+      var df = makeField("시공 시기 (예: 2026.11 또는 2026년 11월 · 비워 두면 사진 올린 달로 자동 표시)", "ie-f-date", "input", "ie-date", edits.date, dplaceholder, 20);
+      df.ctl.addEventListener("input", function () {
+        edits.date = df.ctl.value;
+        markChanged();
+      });
+      factsEl.parentNode.insertBefore(df.wrap, factsEl);
+      if (dateRowEl) hideEl(dateRowEl);
+      register(df.wrap);
+      fieldEls.date = df.ctl;
     }
 
     var storyEl = document.querySelector("[data-to='story']");
@@ -650,6 +671,7 @@
       summary: String(edits.summary || "").trim(),
       story: String(edits.story || ""),
       tags: String(edits.tags || ""),
+      date: String(edits.date || "").trim(),
       captions: collectCaptionsPayload()
     };
     apiPost(payload, 45000).then(function (data) {
@@ -658,6 +680,7 @@
       var ov = (data && data.override) ? data.override : {
         name: payload.name, area: payload.area, tagline: payload.tagline, summary: payload.summary,
         story: storyArray(payload.story), tags: splitTags(payload.tags), captions: payload.captions,
+        date: payload.date,
         updatedAt: (data && data.updatedAt) || ""
       };
       savedOverride = ov;
@@ -683,7 +706,7 @@
     var pw = readPw();
     if (!pw) { showModal(); return; }
     var nm = String(edits.name || orig.name || "").trim();
-    if (!window.confirm("‘" + nm + "’ 현장의 글을 원래 글로 되돌릴까요?\n수정한 상호·요약·본문·사진 설명이 모두 처음 내용으로 돌아갑니다.")) return;
+    if (!window.confirm("‘" + nm + "’ 현장의 글을 원래 글로 되돌릴까요?\n수정한 상호·지역·시공 시기·요약·본문·사진 설명이 모두 처음 내용으로 돌아갑니다.")) return;
     busy = true;
     if (saveBtn) saveBtn.disabled = true;
     if (resetBtn) { resetBtn.disabled = true; resetBtn.textContent = "되돌리는 중…"; }

@@ -116,6 +116,22 @@
       return;
     }
 
+    if (kind === "date") {
+      // 시공 시기: 수정본이 비어 있으면 원래(사진 올린 달 자동값)를 그대로 둔다.
+      var dateRow = el.closest ? el.closest("[data-date-row]") : null;
+      var dval = (ov && ov.date) ? ov.date : "";
+      if (dval) {
+        remember(el);
+        el.textContent = dval;
+        el.hidden = false;
+        if (dateRow) dateRow.hidden = false;
+      } else {
+        restore(el);
+        if (dateRow && !String(el.textContent || "").trim()) dateRow.hidden = true;
+      }
+      return;
+    }
+
     if (!ov) { restore(el); return; }
 
     if (kind === "name") {
@@ -133,8 +149,13 @@
       else { remember(el); el.hidden = true; }
     } else if (kind === "meta") {
       remember(el);
-      var date = el.getAttribute("data-date") || "";
-      el.textContent = [ov.area || "", date].filter(Boolean).join(" · ");
+      if (!el.hasAttribute("data-orig-date")) {
+        el.setAttribute("data-orig-date", el.getAttribute("data-date") || "");
+      }
+      var origDate = el.getAttribute("data-orig-date") || "";
+      var mdate = (ov.date) ? ov.date : origDate;
+      el.setAttribute("data-date", mdate);
+      el.textContent = [ov.area || "", mdate].filter(Boolean).join(" · ");
     } else if (kind === "story") {
       remember(el);
       var lim = parseInt(el.getAttribute("data-limit") || "0", 10) || 0;
@@ -164,7 +185,7 @@
   function overrideTokens(ov) {
     if (!ov) return "";
     var caps = ov.captions || {};
-    return [ov.name, ov.area, ov.summary, ov.tagline, list(ov.story).join(" "),
+    return [ov.name, ov.area, ov.summary, ov.tagline, ov.date, list(ov.story).join(" "),
             list(ov.tags).join(" "), Object.keys(caps).map(function (k) { return caps[k]; }).join(" ")]
       .join(" ").toLowerCase();
   }

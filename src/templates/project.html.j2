@@ -44,7 +44,7 @@
           <div data-to="area-row"{% if not p.region %} hidden{% endif %}><dt>지역</dt><dd data-to="area">{{ p.region }}</dd></div>
           <div><dt>시공항목</dt><dd>{{ p['items']|join(' · ') }}</dd></div>
           <div><dt>사진</dt><dd>{{ p.photos|length }}컷</dd></div>
-          {% if date %}<div><dt>시공 시기</dt><dd>{{ date }}</dd></div>{% endif %}
+          <div data-date-row{% if not date %} hidden{% endif %}><dt>시공 시기</dt><dd data-to="date">{{ date }}</dd></div>
         </dl>
         <div class="story-block" data-to="story">
           {% for para in p.story %}<p>{{ para }}</p>{% endfor %}

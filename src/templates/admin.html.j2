@@ -84,7 +84,7 @@
 
     <div class="admin-panel" id="panel-texts" data-api="{{ inquiry_api }}" data-meta-url="{{ url('works/projects-meta.json') }}" hidden>
       <h3 class="inbox-title">시공사례 글 수정</h3>
-      <p class="inbox-desc">홈페이지 시공사례에 나오는 상호·지역·요약·본문·사진 설명을 직접 고칠 수 있습니다. 고친 내용은 <b>저장하기</b>를 누르면 홈페이지에 바로 반영됩니다.<br><b>큰 사진을 보면서 고치시려면 아래 목록의 「✏️ 큰 사진 보면서 고치기」</b>를 누르세요. 현장 페이지에서 사진을 바로 보며 글을 고칠 수 있습니다.</p>
+      <p class="inbox-desc">홈페이지 시공사례에 나오는 상호·지역·시공 시기·요약·본문·사진 설명을 직접 고칠 수 있습니다. 고친 내용은 <b>저장하기</b>를 누르면 홈페이지에 바로 반영됩니다.<br><b>큰 사진을 보면서 고치시려면 아래 목록의 「✏️ 큰 사진 보면서 고치기」</b>를 누르세요. 현장 페이지에서 사진을 바로 보며 글을 고칠 수 있습니다.</p>
       <form class="inbox-gate" id="texts-form" novalidate>
         <label class="inbox-label" for="texts-pw">관리자 비밀번호</label>
         <input class="inbox-pw" id="texts-pw" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="4자리 숫자">
@@ -123,6 +123,10 @@
               <label for="to-area">지역</label>
               <input type="text" id="to-area" maxlength="60" autocomplete="off" placeholder="예) 인천 서구">
             </div>
+          </div>
+          <div class="field">
+            <label for="to-date">시공 시기 <span class="hint">예) 2026.11 또는 2026년 11월 · 비워 두면 사진 올린 달로 자동 표시</span></label>
+            <input type="text" id="to-date" maxlength="20" autocomplete="off" placeholder="예) 2026.11">
           </div>
           <div class="field">
             <label for="to-tagline">한 줄 요약 <span class="hint">현장 제목 아래 크게 나오는 문구</span></label>

@@ -600,6 +600,7 @@
     var tEditForm = document.getElementById("to-form");
     var tName = document.getElementById("to-name");
     var tArea = document.getElementById("to-area");
+    var tDate = document.getElementById("to-date");
     var tTagline = document.getElementById("to-tagline");
     var tSummary = document.getElementById("to-summary");
     var tStory = document.getElementById("to-story");
@@ -723,6 +724,7 @@
         summary: ov ? (ov.summary || "") : (p.summary || ""),
         story: ov ? (ov.story || []) : (p.story || []),
         tags: ov ? (ov.tags || []) : (p.tags || []),
+        date: (ov && ov.date) ? ov.date : (p.date || ""),
         captions: (ov && ov.captions) ? ov.captions : {},
         changed: !!ov,
         updatedAt: ov ? (ov.updatedAt || "") : ""
@@ -777,7 +779,7 @@
       projects.forEach(function (p) {
         var v = merged(p);
         var hay = [v.name, v.area, p.industry, v.tagline, v.summary, v.story.join(" "),
-                   v.tags.join(" "), p.date].join(" ").toLowerCase();
+                   v.tags.join(" "), v.date].join(" ").toLowerCase();
         if (q && hay.indexOf(q) < 0) return;
         shown++;
         var card = el("button", "to-card" + (v.changed ? " is-edited" : ""));
@@ -795,7 +797,7 @@
         nameRow.appendChild(document.createTextNode(v.name));
         if (v.changed) nameRow.appendChild(el("span", "to-badge", "수정됨"));
         body.appendChild(nameRow);
-        body.appendChild(el("span", "to-card-meta", (v.area ? v.area + " · " : "") + p.industry + (p.date ? " · " + p.date : "")));
+        body.appendChild(el("span", "to-card-meta", (v.area ? v.area + " · " : "") + p.industry + (v.date ? " · " + v.date : "")));
         if (v.summary) body.appendChild(el("span", "to-card-sum", v.summary));
         card.appendChild(body);
         card.addEventListener("click", function () {
@@ -857,7 +859,7 @@
     }
 
     function editorSub(p, v) {
-      return (v.area ? v.area + " · " : "") + p.industry + (p.date ? " · " + p.date : "");
+      return (v.area ? v.area + " · " : "") + p.industry + (v.date ? " · " + v.date : "");
     }
 
     function openEditor(slug) {
@@ -873,6 +875,7 @@
       tEdSub.textContent = editorSub(p, v);
       tName.value = v.name;
       tArea.value = v.area;
+      if (tDate) tDate.value = v.date;
       tTagline.value = v.tagline;
       tSummary.value = v.summary;
       tStory.value = v.story.join("\n\n");
@@ -916,6 +919,7 @@
         summary: tSummary.value.trim(),
         story: tStory.value,
         tags: tTags.value,
+        date: tDate ? tDate.value.trim() : "",
         captions: captions
       };
       textSaving = true;
@@ -948,7 +952,7 @@
       if (!currentSlug || textSaving) return;
       var p = bySlug[currentSlug];
       var nm = merged(p).name;
-      if (!window.confirm("‘" + nm + "’ 현장의 글을 원래 글로 되돌릴까요?\n수정한 상호·요약·본문·사진 설명이 모두 처음 내용으로 돌아갑니다.")) return;
+      if (!window.confirm("‘" + nm + "’ 현장의 글을 원래 글로 되돌릴까요?\n수정한 상호·지역·시공 시기·요약·본문·사진 설명이 모두 처음 내용으로 돌아갑니다.")) return;
       textSaving = true;
       tSave.disabled = true;
       tReset.disabled = true;

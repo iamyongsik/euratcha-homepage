@@ -53,13 +53,15 @@ BASE=/euratcha-homepage/ python3 src/build.py
   시트 `시공사진접수` 탭(사진 파일 링크·사진 목록 JSON 포함)과 폴더 안 `_접수정보.json`에 기록됩니다. 메일은 보내지 않습니다.
 - **관리자 문의 확인**(`doGet?pw=...`): `Code.gs`의 `ADMIN_PW`와 같은 비밀번호일 때 최근 문의 100건을 JSON(또는 JSONP)으로 반환.
 - **시공사례 글 수정**(`doPost`, `kind=text_edit`, `action=save|reset`, `pw` 필요): 시트 `시공사례글수정` 탭에 현장(slug)별 한 줄 저장(같은 slug는 덮어씀, reset은 행 삭제).
-  컬럼: `slug · 수정시각 · 상호(name) · 지역(area) · 한줄요약(tagline) · 목록요약(summary) · 본문(story_json) · 태그(tags_json) · 사진캡션(captions_json)`.
+  컬럼: `slug · 수정시각 · 상호(name) · 지역(area) · 한줄요약(tagline) · 목록요약(summary) · 본문(story_json) · 태그(tags_json) · 사진캡션(captions_json) · 시공시기(date)`.
+  `시공시기(date)`는 첫 배포 뒤에 추가된 10번째 컬럼이라 예전 9열 시트에는 저장할 때 헤더 끝에 자동으로 붙습니다(기존 행은 그대로).
+  비워 두면 자동값(사진 `date` 중 가장 늦은 달, YYYY.MM)을 그대로 보여 줍니다.
   공개 읽기 `doGet?action=text_overrides`(비밀번호 불필요, JSONP 지원)를 `assets/js/text-overrides.js`가 읽어
   홈·`/works/`·현장·사진 페이지의 문구를 바꿔 끼웁니다(localStorage 1키 캐시 + 매번 새로 받아 갱신).
   관리자 화면의 현장 목록 원문은 빌드가 만드는 `works/projects-meta.json`입니다.
   ※ 시트에 수정본이 있는 현장은 `data/projects.json`을 고쳐 다시 빌드해도 시트 문구가 우선합니다(관리자에서 '원래 글로 되돌리기'하면 원문으로 돌아감).
 - **현장 페이지에서 바로 고치기**(`assets/js/inline-edit.js`): `/works/<slug>/`의 작은 `✏️ 글 수정` 버튼(또는 `?edit=1`, `/admin/` 목록의 `✏️ 큰 사진 보면서 고치기`)으로 편집 모드를 엽니다.
-  큰 사진 아래 캡션 입력칸·상호·지역·한줄요약·목록설명·본문·태그를 그 자리에서 고치고 `저장하기` / `원래 글로 되돌리기`를 누릅니다(같은 `kind:'text_edit'` API 사용, 비밀번호는 `check_pw`로 확인).
+  큰 사진 아래 캡션 입력칸·상호·지역·시공 시기·한줄요약·목록설명·본문·태그를 그 자리에서 고치고 `저장하기` / `원래 글로 되돌리기`를 누릅니다(같은 `kind:'text_edit'` API 사용, 비밀번호는 `check_pw`로 확인).
   확인한 비밀번호는 **sessionStorage**(탭을 닫으면 지워짐)에만 두어 `/admin/`·`/works/`·현장 페이지를 오가도 다시 묻지 않습니다. 편집 중에는 갤러리 사진을 큰 사진(l)으로 바꿔 2단(모바일 1단)으로 보여 주고, 라이트박스 안에서도 같은 사진 설명을 고칠 수 있습니다.
   공개 방문자에게는 작은 `✏️ 글 수정` 버튼만 보이고 편집 바·입력칸은 보이지 않습니다.
 - 다른 엔드포인트로 바꾸려면: `INQUIRY_ENDPOINT=... python3 src/build.py`.
