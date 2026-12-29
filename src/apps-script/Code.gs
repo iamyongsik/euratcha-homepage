@@ -9,8 +9,10 @@
  *       · 스프레드시트 '시공사진접수' 탭에 한 줄로 기록 (메일 발송 없음)
  *   - 시공사례 글 수정(kind:'text_edit'): action = save → '시공사례글수정' 탭에 현장(slug)별 한 줄 저장(있으면 덮어씀)
  *                                       action = reset → 해당 slug 행 삭제(원래 글로 되돌리기)
+ *   - 시공사진 자동 게시용 상태 변경(kind:'photo', action:'set_status', pw 필요): GitHub Actions가 게시 결과를 시트 '상태' 칸에 기록
  *  doGet  : ?pw=비밀번호 가 맞으면 최근 문의 목록을 JSON(또는 JSONP)으로 반환
  *           ?action=text_overrides → 공개: 수정된 시공사례 글 목록(비밀번호 불필요, JSONP callback 지원)
+ *           ?action=photo_queue → 공개: 자동 게시 대기(상태 '완료')·내리기 요청(상태 '내림…') 접수 건 목록(비밀번호 불필요)
  *           ?action=check_pw&pw=… → 관리자 비밀번호 확인용
  */
 var SHEET_ID = '1G20rW0kEFGujb1PsMxDbLK8Lq2nMu0dzXAtMoeek-hE';
@@ -186,6 +188,13 @@ function doGet(e) {
       return respond({ ok: false, error: String(err) });
     }
   }
+  if (action === 'photo_queue') {
+    try {
+      return respond({ ok: true, now: fmtNow_(), rows: readPhotoQueue_() });
+    } catch (err) {
+      return respond({ ok: false, error: String(err) });
+    }
+  }
   if (action === 'check_pw') {
     return respond(pw === ADMIN_PW
       ? { ok: true }
@@ -227,10 +236,97 @@ function handlePhoto_(p) {
     if (action === 'start') return photoStart_(p);
     if (action === 'upload') return photoUpload_(p);
     if (action === 'finish') return photoFinish_(p);
+    if (action === 'set_status') return photoSetStatus_(p);
     return jsonOut_({ ok: false, error: '알 수 없는 요청입니다.' });
   } catch (err) {
     return jsonOut_({ ok: false, error: '저장 중 문제가 생겼습니다: ' + String(err) });
   }
+}
+
+/** 시트 '시공사진접수'의 헤더 이름 → 열 번호(1부터) */
+function photoHeaderCols_(sheet) {
+  var lastCol = sheet.getLastColumn();
+  if (lastCol < 1) return {};
+  var hdr = sheet.getRange(1, 1, 1, lastCol).getValues()[0];
+  var cols = {};
+  for (var i = 0; i < hdr.length; i++) {
+    var k = str_(hdr[i]);
+    if (k && !cols[k]) cols[k] = i + 1;
+  }
+  return cols;
+}
+
+/**
+ * 자동 게시 대기 목록 — 비밀번호 없이 공개(GitHub Actions가 읽는다).
+ *  - 상태가 '완료'인 접수 건(아직 게시 안 됨 → 게시 대기)
+ *  - 상태가 '내림'으로 시작하는 접수 건(홈페이지에서 내리기 요청)
+ *  그 밖의 상태(업로드 중·게시됨·자동게시 실패)는 내보내지 않는다.
+ */
+function readPhotoQueue_() {
+  var ss = SpreadsheetApp.openById(SHEET_ID);
+  var sh = ss.getSheetByName(PHOTO_SHEET_NAME);
+  if (!sh) return [];
+  var last = sh.getLastRow();
+  if (last < 2) return [];
+  var cols = photoHeaderCols_(sh);
+  if (!cols['접수번호'] || !cols['상태']) return [];
+  var width = Math.max(sh.getLastColumn(), 1);
+  var values = sh.getRange(2, 1, last - 1, width).getValues();
+  var cell = function (r, h) { return cols[h] ? r[cols[h] - 1] : ''; };
+  var out = [];
+  for (var i = 0; i < values.length; i++) {
+    var r = values[i];
+    var token = str_(cell(r, '접수번호'));
+    var status = str_(cell(r, '상태'));
+    if (!token) continue;
+    if (status !== '완료' && status.indexOf('내림') !== 0) continue;
+    var photos = [];
+    var raw = cell(r, '사진 목록(JSON)');
+    try {
+      var arr = JSON.parse(str_(raw));
+      if (Array.isArray(arr)) {
+        for (var k = 0; k < arr.length; k++) {
+          var f = arr[k] || {};
+          photos.push({
+            index: parseInt(f.index, 10) || (k + 1),
+            fileName: str_(f.fileName),
+            caption: str_(f.caption, PHOTO_CAPTION_MAX),
+            fileId: str_(f.fileId)
+          });
+        }
+      }
+    } catch (err) {}
+    out.push({
+      token: token,
+      time: cellText_(cell(r, '접수시각')),
+      store: textCell_(cell(r, '상호')),
+      item: textCell_(cell(r, '시공항목')),
+      industry: textCell_(cell(r, '업종')),
+      area: textCell_(cell(r, '지역')),
+      desc: textCell_(cell(r, '설명')),
+      status: status,
+      photoCount: parseInt(cell(r, '사진수'), 10) || photos.length,
+      photos: photos
+    });
+  }
+  return out;
+}
+
+/** GitHub Actions가 게시 결과를 시트 '상태' 칸에 적는다(pw 필요). */
+function photoSetStatus_(p) {
+  if (str_(p.pw) !== ADMIN_PW) {
+    return jsonOut_({ ok: false, error: '비밀번호를 확인해 주세요.' });
+  }
+  var token = str_(p.token, 64);
+  var status = str_(p.status, 120);
+  if (!token || !status) return jsonOut_({ ok: false, error: '접수번호와 상태가 필요합니다.' });
+  var sheet = getPhotoSheet_();
+  var row = findPhotoRow_(sheet, token);
+  if (!row) return jsonOut_({ ok: false, error: '접수번호를 찾지 못했습니다.' });
+  var cols = photoHeaderCols_(sheet);
+  var col = cols['상태'] || 8;
+  sheet.getRange(row, col).setNumberFormat('@').setValue(safeCell_(status));
+  return jsonOut_({ ok: true, token: token, status: status });
 }
 
 function getPhotoSheet_() {
@@ -475,6 +571,9 @@ function photoUpload_(p) {
   var blob = Utilities.newBlob(bytes, type, filename);
   var file = folder.createFile(blob);
   try { if (caption) file.setDescription(caption); } catch (err) {}
+  // 자동 게시(GitHub Actions)가 사진을 내려받을 수 있게 '링크 있는 사람 누구나 보기'로 둔다.
+  // 홈페이지에 어차피 공개될 시공사진이다. 파일 주소(링크)를 아는 사람만 열 수 있다.
+  try { file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW); } catch (err) {}
   if (!meta.files) meta.files = {};
   meta.files[index] = {
     id: file.getId(),
@@ -501,6 +600,25 @@ function photoUpload_(p) {
   });
 }
 
+/**
+ * (선택) 업로드가 끝나면 GitHub Actions를 곧바로 깨운다 — repository_dispatch.
+ * 스크립트 속성에 GITHUB_DISPATCH_TOKEN(fine-grained PAT, 이 저장소 Contents: read and write)을
+ * 넣어 두면 동작하고, 없으면 아무 일도 하지 않는다. 없어도 5분마다 도는 자동 게시가 처리한다.
+ */
+function notifyGitHub_(eventType) {
+  try {
+    var token = PropertiesService.getScriptProperties().getProperty('GITHUB_DISPATCH_TOKEN');
+    if (!token) return;
+    UrlFetchApp.fetch('https://api.github.com/repos/iamyongsik/euratcha-homepage/dispatches', {
+      method: 'post',
+      contentType: 'application/json',
+      headers: { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json' },
+      payload: JSON.stringify({ event_type: eventType || 'photo_queue' }),
+      muteHttpExceptions: true
+    });
+  } catch (err) {}
+}
+
 function photoFinish_(p) {
   var token = str_(p.token, 64);
   var meta = loadPhotoSession_(token);
@@ -515,6 +633,7 @@ function photoFinish_(p) {
   meta.finished = true;
   savePhotoSession_(token, meta);
   writePhotoRow_(token, meta, complete ? '완료' : '일부만 저장 (' + list.length + '/' + meta.expected + ')');
+  if (complete) notifyGitHub_('photo_queue');
   return jsonOut_({
     ok: true,
     complete: complete,

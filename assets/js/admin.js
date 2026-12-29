@@ -267,13 +267,15 @@
 
     function showDone(d) {
       if (!doneBox) {
-        sayUpload("저장 완료! '" + d.store + "' 사진 " + d.count + "장이 저장됐습니다.", "ok");
+        sayUpload("저장 완료! '" + d.store + "' 사진 " + d.count + "장이 저장됐습니다. 잠시 뒤 홈페이지 시공사례에 자동으로 올라갑니다.", "ok");
         return;
       }
       doneTitle.textContent = "저장 완료!";
       var text = "'" + (d.store || "") + "' 사진 " + (d.count || 0) + "장이 드라이브에 저장되고, 목록 시트에 기록됐습니다.";
       if (d.expected && d.count < d.expected) {
         text += " (일부만 저장됨: " + d.count + "/" + d.expected + "장)";
+      } else {
+        text += " 잠시 뒤(보통 몇 분 안에) 홈페이지 시공사례에 자동으로 올라갑니다.";
       }
       doneText.textContent = text;
       if (d.folderUrl) {

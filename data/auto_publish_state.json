@@ -1,0 +1,119 @@
+{
+ "version": 1,
+ "updated": "2026-12-29 11:30",
+ "note": "관리자(/admin/)가 올린 시공사진의 자동 게시 결과. 접수번호(token) → 게시된 현장(slug)·상태. 자동 게시 스크립트(src/auto_publish.py)만 고친다.",
+ "items": {
+  "b4c88bbb1fd04041b9003f781aae4d4a": {
+   "status": "published",
+   "slug": "joyschool",
+   "store": "조이스쿨에듀케이션",
+   "at": "2026-12-28 수동 게시",
+   "note": "자동 게시 전에 손으로 올림(기준 기록)"
+  },
+  "b3abbe13aec748f29d8e564666032624": {
+   "status": "published",
+   "slug": "idfoodlab",
+   "store": "ID FOODLAB 아이디 푸드랩",
+   "at": "2026-12-28 수동 게시",
+   "note": "자동 게시 전에 손으로 올림(기준 기록) — 같은 상호 2건을 한 현장으로 묶음"
+  },
+  "b53f6ccb90e44c09acf8723ed52f086d": {
+   "status": "published",
+   "slug": "idfoodlab",
+   "store": "ID FOODLAB",
+   "at": "2026-12-28 수동 게시",
+   "note": "자동 게시 전에 손으로 올림(기준 기록) — 같은 상호 2건을 한 현장으로 묶음"
+  },
+  "57f88d117cef46878c0b403bc1478ceb": {
+   "status": "published",
+   "slug": "kangtaejo",
+   "store": "강태조영어학원",
+   "at": "2026-12-28 수동 게시",
+   "note": "자동 게시 전에 손으로 올림(기준 기록)"
+  },
+  "38565a624ec3413099411275d14ad636": {
+   "status": "published",
+   "slug": "geomdan3m",
+   "store": "검단쓰리엠타워",
+   "at": "2026-12-28 수동 게시",
+   "note": "자동 게시 전에 손으로 올림(기준 기록)"
+  },
+  "4d6c976685fe4d2bb7a705ac49d80ff0": {
+   "status": "published",
+   "slug": "gurodonkatsu",
+   "store": "구로수제돈까스",
+   "at": "2026-12-28 수동 게시",
+   "note": "자동 게시 전에 손으로 올림(기준 기록)"
+  },
+  "4a1cf0e048f445dea02afdff1f688cea": {
+   "status": "published",
+   "slug": "detailon",
+   "store": "디테일온",
+   "at": "2026-12-28 수동 게시",
+   "note": "자동 게시 전에 손으로 올림(기준 기록)"
+  },
+  "ca41871dc5384a9e88a1d746af0669a9": {
+   "status": "published",
+   "slug": "littledonghwa",
+   "store": "리틀동화어린이집",
+   "at": "2026-12-28 수동 게시",
+   "note": "자동 게시 전에 손으로 올림(기준 기록)"
+  },
+  "105d160dac6c4dc988cb429deb402b60": {
+   "status": "published",
+   "slug": "meoritjip",
+   "store": "원조 머리집",
+   "at": "2026-12-28 수동 게시",
+   "note": "자동 게시 전에 손으로 올림(기준 기록)"
+  },
+  "4a51b0e42e5f4e31b917a785cf64f164": {
+   "status": "published",
+   "slug": "bokdoen",
+   "store": "복된교회",
+   "at": "2026-12-28 수동 게시",
+   "note": "자동 게시 전에 손으로 올림(기준 기록)"
+  },
+  "d24ab486f8014406a39172c80f107fa9": {
+   "status": "published",
+   "slug": "sushiizakaya",
+   "store": "스시,이자카야",
+   "at": "2026-12-28 수동 게시",
+   "note": "자동 게시 전에 손으로 올림(기준 기록)"
+  },
+  "5b0f3168449e452c946f631d8defc481": {
+   "status": "published",
+   "slug": "singildon",
+   "store": "신길돈",
+   "at": "2026-12-28 수동 게시",
+   "note": "자동 게시 전에 손으로 올림(기준 기록)"
+  },
+  "ffb51ea98d664a959e78287fffcd14a5": {
+   "status": "published",
+   "slug": "kkakdukine",
+   "store": "깍둑이네",
+   "at": "2026-12-28 수동 게시",
+   "note": "자동 게시 전에 손으로 올림(기준 기록)"
+  },
+  "75549321867f4377affcca88ba2a0710": {
+   "status": "published",
+   "slug": "ajit",
+   "store": "아지트",
+   "at": "2026-12-28 수동 게시",
+   "note": "자동 게시 전에 손으로 올림(기준 기록)"
+  },
+  "b75198a9c27c4c509777aa6e5e10cfe4": {
+   "status": "published",
+   "slug": "annyeongdongtan",
+   "store": "안녕커튼앤블라인드 동탄점",
+   "at": "2026-12-28 수동 게시",
+   "note": "자동 게시 전에 손으로 올림(기준 기록)"
+  },
+  "c2c9b6d3c66e44739b075124a9286050": {
+   "status": "published",
+   "slug": "annyeongbundang",
+   "store": "안녕커튼앤블라인드 분당점",
+   "at": "2026-12-28 수동 게시",
+   "note": "자동 게시 전에 손으로 올림(기준 기록)"
+  }
+ }
+}
